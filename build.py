@@ -1,0 +1,441 @@
+from html import escape
+from pathlib import Path
+import re
+import struct
+import sys
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
+
+
+ROOT = Path(__file__).resolve().parent
+PROJECT_KEYS = (
+    "title", "headline", "slug", "order", "role", "period", "result", "cover", "cover_alt",
+)
+PROJECT_SECTIONS = (
+    "Tóm tắt 30 giây",
+    "Bài toán",
+    "Cách tôi làm",
+    "Kết quả và sản phẩm",
+    "Điều tôi học được",
+)
+INTERNAL_CODE = re.compile(r"\b(MS|TĐ|FR|BR|US|TC|NFR|KPI)-?\d+\b")
+PHONE = re.compile(r"(?<![\w+])(?:\+84|0)(?:[ .\u00a0-]*\d){9,10}(?![ .\u00a0-]*\d)")
+LINK = r"\[([^\]\n]+)\]\(([^\s)]+(?:\([^()\n]*\)[^\s)]*)*)\)"
+IMAGE = re.compile("!" + LINK)
+INLINE = re.compile(r"\*\*(.+?)\*\*|(?<!!)" + LINK)
+LIST_ITEM = re.compile(r"^(-|\d+\.)\s+(.+)$")
+TABLE_SEPARATOR = re.compile(r":?-{3,}:?")
+SLOT = re.compile(r"\{\{ (\w+) \}\}")
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class FrontMatterError(ValueError):
+    pass
+
+
+def read_content(path):
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        raise FrontMatterError(f"{path.relative_to(ROOT)}: thiếu dòng phân cách ---")
+    end = lines.index("---", 1)
+    data = {}
+    for number, line in enumerate(lines[1:end], start=2):
+        key, colon, value = line.partition(":")
+        if not colon or not re.fullmatch(r"[a-z][a-z_0-9]*", key) or key in data:
+            raise FrontMatterError(f"{path.relative_to(ROOT)}:{number}: sai cú pháp front matter")
+        data[key] = value.strip()
+    return data, lines[end + 1:]
+
+
+def fill(template, **values):
+    return SLOT.sub(lambda match: values[match[1]], template)
+
+
+def split_field(value):
+    return [item.strip() for item in value.split("|") if item.strip()]
+
+
+def sections(lines):
+    title, block = "", []
+    for line in lines:
+        if line.startswith("## "):
+            if title or any(block):
+                yield title, block
+            title, block = line[3:].strip(), []
+        else:
+            block.append(line)
+    if title or any(block):
+        yield title, block
+
+
+class Page:
+    def __init__(self, source, output, outputs, warnings):
+        self.source = source.relative_to(ROOT)
+        self.output = output
+        self.root = "../" * (len(output.parts) - 1)
+        self.outputs = outputs
+        self.warnings = warnings
+
+    def warn(self, message):
+        warning = f"{self.source}: {message}"
+        if warning not in self.warnings:
+            self.warnings.append(warning)
+
+    def link(self, value):
+        try:
+            url = urlsplit(value)
+        except ValueError:
+            self.warn(f"đường dẫn không hợp lệ: {value}")
+            return "#", None
+        if url.scheme or url.netloc:
+            if url.scheme.lower() in {"https", "http", "mailto"} or (not url.scheme and url.netloc):
+                return escape(value), None
+            self.warn(f"đường dẫn không hợp lệ: {value}")
+            return "#", None
+        if not url.path:
+            return escape(value), None
+
+        path = unquote(url.path).replace("\\", "/")
+        base = self.output.parent if path.startswith(("./", "../")) else Path()
+        target = (ROOT / base / path.lstrip("/")).resolve()
+        try:
+            relative = target.relative_to(ROOT)
+        except ValueError:
+            self.warn(f"đường dẫn nằm ngoài portfolio: {value}")
+            return "#", None
+        index = relative / "index.html"
+        if index in self.outputs or (target.is_dir() and (target / "index.html").is_file()):
+            relative = index
+            target = ROOT / relative
+        if relative not in self.outputs and not target.is_file():
+            self.warn(f"không tìm thấy file: {value}")
+            target = None
+        local_url = self.root + quote(relative.as_posix(), safe="/")
+        return escape(urlunsplit(("", "", local_url, url.query, url.fragment))), target
+
+    def inline(self, value):
+        parts = []
+        cursor = 0
+        for match in INLINE.finditer(value):
+            parts.append(escape(value[cursor:match.start()]))
+            bold, label, url = match.groups()
+            if bold is not None:
+                parts.append(f"<strong>{self.inline(bold)}</strong>")
+            else:
+                href, _ = self.link(url)
+                parts.append(f'<a href="{href}">{self.inline(label)}</a>')
+            cursor = match.end()
+        parts.append(escape(value[cursor:]))
+        return "".join(parts)
+
+    def figure(self, match):
+        caption, url = match.groups()
+        href, target = self.link(url)
+        dimensions = ""
+        if target and target.suffix.lower() == ".png":
+            with target.open("rb") as image:
+                header = image.read(24)
+            if len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR":
+                width, height = struct.unpack(">II", header[16:24])
+                dimensions = f' width="{width}" height="{height}"'
+            else:
+                self.warn(f"không đọc được kích thước PNG: {url}")
+        return (
+            f'<figure><a href="{href}"><img src="{href}" loading="lazy"{dimensions} '
+            f'alt="{escape(caption)}"></a><figcaption>{self.inline(caption)}</figcaption></figure>'
+        )
+
+    def markdown(self, lines):
+        rendered = []
+        paragraph = []
+        index = 0
+
+        def flush_paragraph():
+            if paragraph:
+                rendered.append(f'<p>{self.inline(" ".join(paragraph))}</p>')
+                paragraph.clear()
+
+        while index < len(lines):
+            line = lines[index].strip()
+            if not line:
+                flush_paragraph()
+            elif line.startswith(("## ", "### ")):
+                flush_paragraph()
+                marker, heading = line.split(" ", 1)
+                level = len(marker)
+                rendered.append(f"<h{level}>{self.inline(heading)}</h{level}>")
+            elif LIST_ITEM.match(line):
+                flush_paragraph()
+                kind, index, items = self.render_list(lines, index)
+                rendered.append(f"<{kind}>\n{items}\n</{kind}>")
+                continue
+            elif line.startswith("|") and line.endswith("|"):
+                flush_paragraph()
+                table, index = self.render_table(lines, index)
+                rendered.append(table)
+                continue
+            elif IMAGE.search(line):
+                cursor = 0
+                for match in IMAGE.finditer(line):
+                    before = line[cursor:match.start()].strip()
+                    if before:
+                        paragraph.append(before)
+                    flush_paragraph()
+                    rendered.append(self.figure(match))
+                    cursor = match.end()
+                if line[cursor:].strip():
+                    paragraph.append(line[cursor:].strip())
+            else:
+                paragraph.append(line)
+            index += 1
+        flush_paragraph()
+        return "\n".join(rendered)
+
+    def render_list(self, lines, index):
+        first = LIST_ITEM.match(lines[index].strip())
+        kind = "ul" if first[1] == "-" else "ol"
+        items = []
+        for line in lines[index:]:
+            item = LIST_ITEM.match(line.strip())
+            if not item or (item[1] == "-") != (kind == "ul"):
+                break
+            items.append(f"<li>{self.inline(item[2])}</li>")
+        return kind, index + len(items), "\n".join(items)
+
+    def render_table(self, lines, index):
+        rows = []
+        for line in lines[index:]:
+            row = line.strip()
+            if not (row.startswith("|") and row.endswith("|")):
+                break
+            rows.append([cell.strip() for cell in row[1:-1].split("|")])
+
+        def render_row(cells, tag):
+            attrs = ' scope="col"' if tag == "th" else ""
+            return "<tr>" + "".join(
+                f"<{tag}{attrs}>{self.inline(cell)}</{tag}>" for cell in cells
+            ) + "</tr>"
+
+        header = ""
+        body = rows
+        if len(rows) > 1 and all(TABLE_SEPARATOR.fullmatch(cell) for cell in rows[1]):
+            header = "<thead>" + render_row(rows[0], "th") + "</thead>"
+            body = rows[2:]
+        return (
+            '<div class="table-wrap" tabindex="0"><table>' + header + "<tbody>"
+            + "".join(render_row(row, "td") for row in body) + "</tbody></table></div>",
+            index + len(rows),
+        )
+
+    def check_text(self, text):
+        text = IMAGE.sub(r"\1", text)
+        text = re.sub(LINK, r"\1", text)
+        if INTERNAL_CODE.search(text):
+            self.warn("có mã nội bộ trong nội dung")
+        if PHONE.search(text):
+            self.warn("có chuỗi giống số điện thoại")
+
+    def project_body(self, lines):
+        chunks = list(sections(lines))
+        headings = tuple(title for title, _ in chunks if title)
+        missing = [heading for heading in PROJECT_SECTIONS if heading not in headings]
+        if missing:
+            self.warn(f"thiếu mục: {', '.join(missing)}")
+        if tuple(title for title in headings if title in PROJECT_SECTIONS) != tuple(
+            title for title in PROJECT_SECTIONS if title in headings
+        ):
+            self.warn("các mục bắt buộc chưa đúng thứ tự hoặc bị lặp")
+        body = "\n".join(lines)
+        plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", body))
+        if len(re.findall(r"\b\w+(?:[./–-]\w+)*\b", plain)) > 650:
+            self.warn("phần thân vượt 650 chữ")
+        if len(IMAGE.findall(body)) > 5:
+            self.warn("phần thân có hơn 5 ảnh")
+
+        output = []
+        for title, block in chunks:
+            if title:
+                output.append(f"<h2>{self.inline(title)}</h2>")
+            items = [LIST_ITEM.match(line.strip()) for line in block if line.strip()]
+            if title == PROJECT_SECTIONS[0] and len(items) == 3 and all(
+                item and item[1] == "-" for item in items
+            ):
+                boxes = "\n".join(
+                    f'<p class="summary-item">{self.inline(item[2])}</p>' for item in items
+                )
+                output.append(f'<div class="grid grid-three">{boxes}</div>')
+            else:
+                output.append(self.markdown(block))
+        return "\n".join(output)
+
+
+def tag_html(data):
+    tag = escape(data.get("tag", ""))
+    style = " bank" if data.get("tag_style") == "bank" else ""
+    return f'<span class="tag{style}">{tag}</span>' if tag else ""
+
+
+def project_meta(data):
+    return escape(" · ".join(data[key] for key in ("role", "org", "period") if data.get(key)))
+
+
+def project_card(page, project, compact=False):
+    data, _, _, output = project
+    headline = data.get("headline", "")
+    heading = escape(data.get("title", ""))
+    if headline:
+        heading += ": " + escape(headline[0].lower() + headline[1:])
+    cover = ""
+    if data.get("cover") and not compact:
+        url, _ = page.link(data["cover"])
+        diagram = ' class="diagram"' if data["cover"].lower().endswith(".svg") else ""
+        alt = escape(data.get("cover_alt", ""))
+        cover = (
+            f'<div class="cover"><img{diagram} src="{url}" alt="{alt}">'
+            f"{tag_html(data)}</div>"
+        )
+    result = f'<p class="result">{page.inline(data["result"])}</p>' if not compact and data.get("result") else ""
+    card_class = "card card-compact" if compact else "card"
+    return (
+        f'<a class="{card_class}" href="{page.root}{output.as_posix()}">\n{cover}'
+        f'<div class="card-body">{tag_html(data) if compact else ""}<h3>{heading}</h3>{result}'
+        f'<div class="card-meta"><span>{project_meta(data)}</span>'
+        '<span class="more">Xem dự án →</span></div></div></a>'
+    )
+
+
+def project_intro(page, data):
+    tools = " · ".join(split_field(data.get("tools", "")))
+    buttons = []
+    for item in split_field(data.get("downloads", "")):
+        label, equals, path = item.partition("=")
+        if not equals or not label.strip() or not path.strip():
+            page.warn(f"mục tải xuống sai định dạng: {item}")
+            continue
+        href, _ = page.link(path.strip())
+        buttons.append(f'<a class="btn btn-primary" href="{href}" download>{escape(label.strip())}</a>')
+    return {
+        "tag": tag_html(data),
+        "title": escape(data.get("title", "")),
+        "headline": escape(data.get("headline", "")),
+        "meta": project_meta(data),
+        "tools": f'<p class="project-meta">Công cụ: {escape(tools)}</p>' if tools else "",
+        "downloads": '<div class="actions">' + " ".join(buttons) + "</div>" if buttons else "",
+    }
+
+
+def layout(page, template, site, body, title, description, scripts=""):
+    cv, _ = page.link(site.get("cv", ""))
+    return fill(
+        template,
+        name=escape(site.get("name", "")),
+        email=escape(site.get("email", "")),
+        contact_text=escape(site.get("contact_text", "")),
+        cv=cv,
+        root=page.root,
+        home=f"{page.root}index.html" if page.root else "",
+        page=body,
+        page_title=escape(title),
+        description=escape(description),
+        scripts=scripts,
+    )
+
+
+def build():
+    site_source = ROOT / "content/site.md"
+    site, skills = read_content(site_source)
+    templates = {
+        name: (ROOT / f"templates/{name}.html").read_text(encoding="utf-8")
+        for name in ("base", "home", "project")
+    }
+    home_path = Path("index.html")
+    outputs = {home_path}
+    warnings = []
+    projects = []
+    for source in sorted((ROOT / "content/projects").glob("*.md")):
+        data, lines = read_content(source)
+        slug = data.get("slug", "")
+        if not SLUG.fullmatch(slug):
+            slug = re.sub(r"[^a-z0-9]+", "-", source.stem.lower()).strip("-") or "du-an"
+        output = Path("du-an") / slug / "index.html"
+        if output in outputs:
+            warnings.append(f"{source.relative_to(ROOT)}: slug bị trùng: {slug}")
+            continue
+        outputs.add(output)
+        projects.append((data, lines, source, output))
+    projects.sort(key=lambda project: order_value(project[0]))
+
+    home = Page(site_source, home_path, outputs, warnings)
+    home.check_text("\n".join(site.values()) + "\n" + "\n".join(skills))
+    cv, _ = home.link(site.get("cv", ""))
+    home_body = fill(
+        templates["home"],
+        **{key: escape(site.get(key, "")) for key in (
+            "name", "eyebrow", "role", "lead", "projects_title", "projects_note",
+        )},
+        cv=cv,
+        facts="".join(f"<span>{home.inline(fact)}</span>" for fact in split_field(site.get("facts", ""))),
+        cards="\n".join(project_card(home, project) for project in projects),
+        skills="\n".join(
+            f'<div class="skill"><h3>{home.inline(title)}</h3>{home.markdown(block)}</div>'
+            for title, block in sections(skills)
+        ),
+    )
+    redirect = """<script>
+    if (location.hash === '#vay-so') {
+      location.replace(location.protocol === 'file:'
+        ? 'du-an/vay-tin-chap-so/index.html'
+        : 'du-an/vay-tin-chap-so/');
+    }
+  </script>"""
+    pages = {home_path: layout(
+        home, templates["base"], site, home_body, f'{site.get("name", "")} – Business Analyst',
+        site.get("lead", ""), redirect,
+    )}
+    for project in projects:
+        data, lines, source, output = project
+        page = Page(source, output, outputs, warnings)
+        for key in PROJECT_KEYS:
+            if not data.get(key):
+                page.warn(f"thiếu khoá front matter bắt buộc: {key}")
+        if data.get("slug") and not SLUG.fullmatch(data["slug"]):
+            page.warn(f"slug không hợp lệ, dùng {output.parent.name}")
+        if data.get("order") and order_value(data) == float("inf"):
+            page.warn("order phải là số nguyên")
+        visible_keys = ("title", "headline", "tag", "role", "org", "period", "result", "cover_alt", "tools")
+        download_labels = [item.partition("=")[0] for item in split_field(data.get("downloads", ""))]
+        page.check_text("\n".join([data.get(key, "") for key in visible_keys] + download_labels + lines))
+        project_body = fill(
+            templates["project"],
+            root=page.root,
+            **project_intro(page, data),
+            body=page.project_body(lines),
+            cards="\n".join(project_card(page, other, compact=True) for other in projects if other is not project),
+        )
+        pages[output] = layout(
+            page, templates["base"], site, project_body, f'{data.get("title", "")} – {site.get("name", "")}',
+            data.get("headline", ""), f'<script src="{page.root}assets/js/lightbox.js" defer></script>',
+        )
+
+    for output, html in pages.items():
+        target = ROOT / output
+        target.parent.mkdir(parents=True, exist_ok=True)
+        clean_html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
+        target.write_text(clean_html, encoding="utf-8")
+    for warning in warnings:
+        print(f"CẢNH BÁO: {warning}")
+    print(f"{len(pages)} trang, {len(warnings)} cảnh báo")
+
+
+def order_value(data):
+    try:
+        return int(data.get("order", ""))
+    except ValueError:
+        return float("inf")
+
+
+if __name__ == "__main__":
+    try:
+        build()
+    except FrontMatterError as error:
+        print(f"LỖI: {error}", file=sys.stderr)
+        sys.exit(1)

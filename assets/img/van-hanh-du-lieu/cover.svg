@@ -1,0 +1,11 @@
+<svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" width="520" height="200" preserveAspectRatio="xMidYMid meet">
+  <rect width="520" height="200" fill="#EEF2F7"/>
+  <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#0F172A">
+    <rect x="40" y="56" width="120" height="120" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="100" y="80" text-anchor="middle" font-weight="600">Đối soát</text>
+    <path d="M60 86h80M60 106h80M60 126h56" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+    <rect x="200" y="40" width="120" height="120" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="260" y="64" text-anchor="middle" font-weight="600">SQL 3 nguồn</text>
+    <circle cx="240" cy="110" r="22" fill="none" stroke="#1E3A8A" stroke-width="2"/><circle cx="270" cy="110" r="22" fill="none" stroke="#A16207" stroke-width="2"/><circle cx="255" cy="132" r="22" fill="none" stroke="#64748B" stroke-width="2"/>
+    <rect x="360" y="40" width="120" height="120" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="420" y="64" text-anchor="middle" font-weight="600">Khảo sát</text>
+    <rect x="382" y="120" width="14" height="28" fill="#1E3A8A"/><rect x="402" y="104" width="14" height="44" fill="#1E3A8A"/><rect x="422" y="92" width="14" height="56" fill="#A16207"/><rect x="442" y="112" width="14" height="36" fill="#1E3A8A"/>
+  </g>
+</svg>

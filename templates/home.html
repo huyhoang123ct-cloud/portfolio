@@ -1,0 +1,30 @@
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ eyebrow }}</p>
+    <h1>{{ name }}</h1>
+    <p class="role">{{ role }}</p>
+    <p class="lead">{{ lead }}</p>
+    <div class="facts">{{ facts }}</div>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ cv }}" download><span aria-hidden="true">↓</span> Tải CV (PDF)</a>
+      <a class="btn btn-ghost" href="#du-an">Xem dự án</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="du-an">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2>{{ projects_title }}</h2>
+      <p>{{ projects_note }}</p>
+    </div>
+    <div class="grid">{{ cards }}</div>
+  </div>
+</section>
+
+<section class="block skills" id="ky-nang">
+  <div class="wrap">
+    <div class="section-heading"><h2>Kỹ năng</h2></div>
+    <div class="grid grid-three">{{ skills }}</div>
+  </div>
+</section>

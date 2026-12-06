@@ -1,0 +1,21 @@
+<article>
+  <header class="hero project-hero">
+    <div class="wrap">
+      <a class="back-link" href="{{ root }}index.html">← Trang chủ</a>
+      {{ tag }}
+      <h1>{{ title }}</h1>
+      <p class="role">{{ headline }}</p>
+      <p class="project-meta">{{ meta }}</p>
+      {{ tools }}
+      {{ downloads }}
+    </div>
+  </header>
+  <div class="wrap block prose">{{ body }}</div>
+</article>
+
+<section class="block related">
+  <div class="wrap">
+    <div class="section-heading"><h2>Dự án khác</h2></div>
+    <div class="grid grid-three">{{ cards }}</div>
+  </div>
+</section>

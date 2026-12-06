@@ -1,846 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giáp Huy Hoàng Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE work: a BA's case file read by a hiring manager who may know nothing about e-commerce
-   IDEA a process binder: each case is one dossier in five fixed tabs, requirements in ruled tables
-   PICTURE the hero route Hiện trạng → Pilot; each case has its own working diagram (pipeline, approval chain, month strip, beta bars)
-   COLOUR stone ground, black ink, brick accent, white panels; night #171513
-   TYPE Schibsted Grotesk 800 titles, Schibsted Grotesk text
-   LAYOUT laptop: name band + route, then a primer, then dossiers with text beside diagrams. phone: one column, routes turn vertical */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#57524c,#a8a29a);--panel:light-dark(#ffffff,#211e1b);--rule:light-dark(#141210,#ece8e2);--hair:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#ef6a4f);--brickbg:light-dark(#f6ddd6,#3a201a);--ok:light-dark(#2f6b3a,#7cc48a);--okbg:light-dark(#e2efe3,#1f2e21)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Schibsted Grotesk",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
-nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule);padding:10px max(5vw,16px)}
-nav.top .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
-nav.top b{margin-right:auto;font-weight:800}
-nav.top a{text-decoration:none;font-size:15px;padding:6px 0}
-nav.top a:hover{color:var(--brick)}
-h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0;font-weight:800}
-h2{font-size:clamp(28px,3.4vw,42px);line-height:1.06;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
-h3{font-size:22px;line-height:1.2;margin:40px 0 12px;font-weight:800;letter-spacing:-.01em;padding-top:14px;border-top:2px solid var(--rule)}
-h4{font-size:17px;margin:20px 0 8px;font-weight:700}
-p{margin:0 0 12px;max-width:70ch}
-.lede{font-size:19px;max-width:60ch;margin-top:14px}
-.small{font-size:14px;color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--rule)}
-.facts div{padding:10px 0;border-bottom:1px solid var(--hair)}
-.facts strong{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800}
-.facts span{font-size:14px;color:var(--mute)}
-.panel{background:var(--panel);border:1px solid var(--hair);padding:18px}
-.panel.strong{border:2px solid var(--rule)}
-.panel h4:first-child{margin-top:0}
-.route{margin-top:34px;padding:22px 18px 18px}
-.route-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:16px;font-size:14px;color:var(--mute)}
-.stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.stops::before{content:"";position:absolute;left:8%;right:8%;top:21px;height:4px;background:var(--rule)}
-.stop{position:relative;text-align:center;padding:0 6px}
-.dot{width:46px;height:46px;border-radius:50%;margin:0 auto 10px;background:var(--panel);border:4px solid var(--rule);display:grid;place-items:center;font-weight:800;font-size:17px;position:relative}
-.stop:last-child .dot{border-width:7px}
-.stop b{display:block;font-size:16px;line-height:1.2}
-.stop em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin:4px 0 8px;line-height:1.35}
-.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.tag{font-size:13px;font-weight:600;padding:2px 7px;border:1.5px solid var(--rule);white-space:nowrap}
-.tag.on{background:var(--brick);border-color:var(--brick);color:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--hair);font-size:14px}
-.legend b{margin-right:5px}
-.note{border-left:4px solid var(--brick);padding:8px 12px;background:var(--panel);font-size:14px;max-width:none}
-.eco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 6px}
-.eco div{position:relative;border:2px solid var(--rule);margin-right:-2px;padding:14px 12px 12px;background:var(--panel)}
-.eco div.me{background:var(--ink);color:var(--bg)}
-.eco b{display:block;font-size:17px}
-.eco span{font-size:14px;opacity:.85}
-.eco div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:12px;z-index:2;background:var(--bg);color:var(--ink);font-weight:800;padding:0 3px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-size:14px;font-weight:700;border-bottom:2px solid var(--rule);padding:6px 12px 6px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--hair);padding:9px 12px 9px 0;vertical-align:top}
-td:first-child{font-weight:600}
-.tw{overflow-x:auto}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.status{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;background:var(--brickbg);color:var(--brick);white-space:nowrap}
-.status.done{background:var(--okbg);color:var(--ok)}
-.status.plain{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
-.index td{font-weight:400}
-.index td:first-child a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--brick)}
-.dossier{border-top:6px solid var(--rule)}
-.case-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start;margin-bottom:18px}
-.role{font-size:15px;font-weight:600;border:2px solid var(--rule);padding:4px 10px;white-space:nowrap}
-.parts{display:flex;flex-wrap:wrap;gap:0;margin:0 0 6px;border:2px solid var(--rule);width:fit-content;max-width:100%}
-.parts a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 12px;border-right:2px solid var(--rule);background:var(--panel)}
-.parts a:last-child{border-right:0}
-.parts a:hover{background:var(--ink);color:var(--bg)}
-.exec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--rule);background:var(--panel);margin-top:14px}
-.exec>div{padding:16px 18px;border-right:2px solid var(--rule)}
-.exec>div:last-child{border-right:0}
-.exec b{display:block;font-size:14px;margin-bottom:6px;color:var(--brick)}
-.exec p{margin:0;font-size:15.5px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 44px}
-.cols.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-ul{margin:0 0 12px;padding-left:20px}
-li{margin-bottom:6px}
-.bank{background:var(--ink);color:var(--bg);padding:16px 18px;margin-top:16px}
-.bank b{display:block;margin-bottom:6px}
-.bank ul{margin:0}
-.bars .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin-bottom:8px;font-size:14px}
-.bars .track{height:20px;background:color-mix(in srgb,var(--ink) 8%,transparent);position:relative}
-.bars .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--ink) 50%,transparent)}
-.bars .hi .fill{background:var(--brick)}
-.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.asis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0}
-.asis div{background:var(--panel);border:2px solid var(--rule);padding:12px}
-.asis div.pain{border-color:var(--brick);background:var(--brickbg)}
-.asis b{display:block;font-size:15px;margin-bottom:4px}
-.asis span{font-size:14px}
-.alt td:nth-child(n+2){font-weight:400}
-.alt tr.pick td{background:var(--okbg)}
-.score{display:block;font-weight:700;white-space:nowrap}
-.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 8px}
-.pipe div{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:10px 4px;text-align:center;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%)}
-.pipe div:first-child{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
-.pipe div.run{background:var(--brick);color:#fff}
-.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:0;margin:6px 0}
-.chain div{border:2px solid var(--rule);margin:0 -2px -2px 0;padding:10px;background:var(--panel);font-size:14px}
-.chain div b{display:block;font-size:14px}
-.chain div.k{background:var(--ink);color:var(--bg)}
-.us{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.story{background:var(--panel);border:1px solid var(--hair);padding:16px}
-.story .id{font-size:13px;font-weight:700;color:var(--brick)}
-.story p{font-size:15.5px;margin:4px 0 10px}
-.story ul{font-size:14.5px;margin:0;padding-left:18px}
-.story ul li{margin-bottom:4px}
-.mock{background:var(--panel);border:2px solid var(--rule);font-size:14px}
-.mock-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:2px solid var(--rule);font-weight:700}
-.mock-top span{font-weight:400;color:var(--mute)}
-.mock-tabs{display:flex;gap:0;border-bottom:1px solid var(--hair)}
-.mock-tabs span{padding:7px 12px;font-weight:600;font-size:13px;border-right:1px solid var(--hair)}
-.mock-tabs span.on{background:var(--ink);color:var(--bg)}
-.mock table{font-size:13px}
-.mock th,.mock td{padding:7px 8px;border-bottom:1px solid var(--hair)}
-.mock th{border-bottom:1px solid var(--rule);font-size:12.5px}
-.mock td:first-child{font-weight:600}
-.mock .foot{padding:8px 12px;font-size:13px;color:var(--mute)}
-.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.ledger table{font-size:14px}
-.ledger td,.ledger th{padding:5px 8px 5px 0}
-.bad{color:var(--brick);font-weight:700}
-.cal{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;margin:8px 0 10px}
-.cal div{aspect-ratio:1/1.25;display:grid;place-items:center;font-size:13px;border:1px solid var(--hair);background:var(--panel)}
-.cal .p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cal .x{background:var(--brick);color:#fff;border-color:var(--brick)}
-.cal .c{background:var(--brickbg);border-color:var(--brick)}
-.cal .n{border:2px solid var(--rule);font-weight:800}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
-.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--rule)}
-.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
-.order span{border:2px solid var(--rule);padding:3px 9px;font-weight:700;font-size:14px;background:var(--panel)}
-.order i{font-style:normal;color:var(--mute)}
-.funnel div{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:14px}
-.funnel span.bar{height:26px;background:var(--ink);flex:none}
-.funnel span.bar.keep{background:var(--brick)}
-.beta .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 8em;gap:10px;align-items:center;margin-bottom:8px;font-size:14px}
-.beta .track{height:22px;background:color-mix(in srgb,var(--ink) 8%,transparent);position:relative}
-.beta .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--ink) 45%,transparent)}
-.beta .sig .fill{background:var(--brick)}
-.beta .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.metric td:nth-child(n+2){font-weight:400}
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--rule)}
-.principles div{padding:14px 18px 14px 0;border-bottom:1px solid var(--hair)}
-.principles b{display:block;margin-bottom:4px}
-footer{background:var(--ink);color:var(--bg)}
-footer .cols{align-items:end}
-.contact{font-size:18px;line-height:1.9}
-.fig{margin:10px 0 8px;background:var(--panel);border:1px solid var(--hair);padding:10px}
-.fig img{display:block;width:100%;height:auto;background:#fff}
-.fig figcaption{font-size:13px;color:var(--mute);margin-top:8px}
-.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}
-.phones img{border:2px solid var(--rule)}
-.dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
-.dl a{font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--rule);padding:8px 14px;background:var(--panel)}
-.dl a:hover{background:var(--ink);color:var(--bg)}
-.dl a span{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
-@media(max-width:900px){.hero,.cols,.cols.wide{grid-template-columns:minmax(0,1fr)}.principles{grid-template-columns:repeat(2,minmax(0,1fr))}.asis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:14px}.stops::before{left:21px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.stop{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;text-align:left;padding:0}.stop .dot{grid-row:span 3;margin:0}.stop em{margin:2px 0 6px}.tags{justify-content:flex-start}.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}.pipe div,.pipe div:first-child{clip-path:none}.eco{grid-template-columns:minmax(0,1fr)}.eco div{margin:0 0 -2px 0}.eco div:not(:last-child)::after{content:"↓";right:auto;left:14px;top:auto;bottom:-14px}.exec{grid-template-columns:minmax(0,1fr)}.exec>div{border-right:0;border-bottom:2px solid var(--rule)}.exec>div:last-child{border-bottom:0}.us{grid-template-columns:minmax(0,1fr)}.ledger{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:repeat(10,minmax(0,1fr))}.case-h{grid-template-columns:minmax(0,1fr)}.role{justify-self:start}}
-@media(max-width:600px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13.5px}.principles,.asis{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:minmax(0,1fr) 4em}.bars .row .track{grid-column:1/-1;grid-row:2}.beta .row{grid-template-columns:minmax(0,1fr) 7.5em}.beta .row .track{grid-column:1/-1;grid-row:2}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--hair)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute)}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tôi phân tích quy trình, viết yêu cầu và thiết kế kiểm thử cho các hệ thống có duyệt nhiều cấp, hạn mức tín dụng và đối soát số liệu.">
+  <title>Giáp Huy Hoàng – Business Analyst</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='21' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    if (location.hash === '#vay-so') {
+      location.replace(location.protocol === 'file:'
+        ? 'du-an/vay-tin-chap-so/index.html'
+        : 'du-an/vay-tin-chap-so/');
+    }
+  </script>
 </head>
 <body>
-
-<nav class="top"><div class="wrap">
-  <b>Giáp Huy Hoàng</b>
-  <a href="#vay-so">Vay tín chấp số</a>
-  <a href="#boi-canh">Bối cảnh</a>
-  <a href="#campaign">Campaign Hub</a>
-  <a href="#outright">Mua hàng Outright</a>
-  <a href="#livestream">Livestream</a>
-  <a href="#survey">Khảo sát dữ liệu</a>
-  <a href="#skills">Kỹ năng</a>
-  <a href="#contact">Liên hệ</a>
-</div></nav>
-
-<header class="band"><div class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Giáp Huy Hoàng<br>Business Analyst</h1>
-      <p class="lede">Tôi giúp một tổ chức đi từ “mỗi người làm một kiểu” tới quy trình, tài liệu và hệ thống mà nhiều phòng ban dùng chung được. Trang có năm case study: một dự án cá nhân về quy trình cho vay số ngân hàng, và bốn case từ thực tập tại UpBase và khóa luận tại Đại học Kinh tế Quốc dân. Mỗi case đi đủ 5 phần: tóm tắt, bối cảnh, phân tích và chọn phương án, thiết kế yêu cầu, lộ trình và cách đo.</p>
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="index.html">Giáp Huy Hoàng</a>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links">
+          <li><a href="#du-an">Dự án</a></li>
+          <li><a href="#ky-nang">Kỹ năng</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+          <li><a class="nav-cv" href="files/CV_GiapHuyHoang_BA.pdf" download>Tải CV</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="facts">
-      <div><strong>5</strong><span>case study BA · BO · DX · DA</span></div>
-      <div><strong>25+</strong><span>tài liệu nghiệp vụ tôi sở hữu trên Lark</span></div>
-      <div><strong>1</strong><span>web app làm Product Owner</span></div>
-      <div><strong>123</strong><span>phiếu khảo sát hợp lệ đã phân tích</span></div>
-    </div>
-  </div>
-
-  <div class="panel strong route" aria-label="Cách tôi làm một dự án">
-    <div class="route-h"><span><b style="color:var(--ink)">Cách tôi làm một dự án</b>, mỗi trạm ghi các case study đã đi qua nó</span><span>Ô đỏ: trạm trọng tâm của case đó</span></div>
-    <div class="stops" id="stops"></div>
-    <div class="legend"><span><b>VT</b>Vay tín chấp số</span><span><b>CH</b>Campaign Hub</span><span><b>OR</b>Mua hàng Outright</span><span><b>LS</b>Livestream</span><span><b>DA</b>Khảo sát định lượng</span></div>
-  </div>
-  <p class="note" style="margin-top:18px">Cách đọc số trong trang: <b>“Kết quả”</b> là việc đã xảy ra; <b>“Mục tiêu”</b> lấy từ tài liệu dự án; <b>“Đề xuất”</b> là chỉ số tôi đặt ra để đo, chưa có số đo. Tên brand, tên cá nhân và mọi số tiền thật đã được ẩn; bảng minh họa dùng số giả và có ghi rõ.</p>
-</div></header>
-
-<!-- ================= DỰ ÁN 2: VAY TÍN CHẤP SỐ ================= -->
-<section class="band dossier" id="vay-so" style="background:var(--panel)"><div class="wrap">
-  <div class="case-h">
-    <div><h2>Dự án 2: BA quy trình vay tín chấp số</h2>
-    <p class="small">Dự án cá nhân · 12/2026 · Dữ liệu công khai, “Ngân hàng X” giả định · BPMN 2.0, BRD, Jira, Confluence</p></div>
-    <span class="role">Business Analyst</span>
-  </div>
-  <div class="parts"><a href="#vs-1">Tóm tắt</a><a href="#vs-2">Bối cảnh</a><a href="#vs-3">Phân tích AS-IS</a><a href="#vs-4">Thiết kế TO-BE</a><a href="#vs-5">Backlog & kiểm thử</a></div>
-
-  <div class="exec" id="vs-1">
-    <div><b>Vấn đề</b><p>Vay tiêu dùng tín chấp trên app: khách chưa biết hạn mức khi bắt đầu điền hồ sơ, có bước chứng thư số riêng, và chờ mà không biết hồ sơ đang ở đâu. Tôi liệt kê 9 điểm ma sát, mỗi điểm ghi nguồn công khai.</p></div>
-    <div><b>Giải pháp</b><p>9 thay đổi TO-BE trên BPMN 2.0, mỗi thay đổi trỏ về một điểm ma sát và ghi rõ ngân hàng phải chịu gì. BRD 22 yêu cầu chức năng, 17 quy tắc nghiệp vụ; 15 user story trên Jira; wireframe HTML 8 màn bấm thử được.</p></div>
-    <div><b>Trạng thái</b><p>Bộ hồ sơ đủ, Sprint 1 đã lập trên Jira. Chưa chạy UAT, chưa có số nền đo trực tiếp; mục tiêu KPI là giả định để cho thấy cách đo.</p></div>
-  </div>
-  <div class="dl">
-    <a href="du-an-2/03-brd.docx" download>Tải BRD <span>Word · v1.2</span></a>
-    <a href="du-an-2/08-deck.pptx" download>Tải deck <span>PowerPoint · 10 slide</span></a>
-  </div>
-
-  <h3 id="vs-2">Bối cảnh: một quy trình đủ nhỏ để làm trọn</h3>
-  <div class="cols wide">
-    <div>
-      <p>Tin tuyển BA ngân hàng tôi đọc yêu cầu bốn việc: phân tích và đặc tả yêu cầu, mô hình hóa quy trình, giám sát kiểm thử, làm việc theo Agile. Tôi chọn luồng vay tiêu dùng tín chấp hoàn toàn trên app, từ lúc khách mở mục Vay đến lúc nhận tiền, để đi đủ bốn việc đó.</p>
-      <p>Đây không phải quy trình nội bộ của ngân hàng nào. Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank; phần hậu trường (chấm điểm, thẩm định, tra CIC, core banking) là thiết kế của tôi cho một “Ngân hàng X” giả định.</p>
-    </div>
-    <div class="panel">
-      <h4>Tôi làm gì</h4>
-      <ul style="margin:0">
-        <li>Làm một mình, đóng vai BA và kiêm người chốt quyết định nghiệp vụ</li>
-        <li>Tự soát BRD lần lượt theo góc nhìn chủ sản phẩm, rủi ro, pháp chế</li>
-        <li>Nhập backlog vào Jira, lập Sprint 1, đưa BRD lên Confluence</li>
-        <li>AI (Claude, Codex) soạn nháp, dựng wireframe và deck theo đặc tả của tôi; tôi duyệt từng sản phẩm</li>
-      </ul>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    <section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Đang tìm vị trí BA · 2027</p>
+    <h1>Giáp Huy Hoàng</h1>
+    <p class="role">Business Analyst · Ngân hàng – Tài chính</p>
+    <p class="lead">Tôi phân tích quy trình, viết yêu cầu và thiết kế kiểm thử cho các hệ thống có duyệt nhiều cấp, hạn mức tín dụng và đối soát số liệu.</p>
+    <div class="facts"><span><strong>NEU</strong> · Quản trị Kinh doanh Số, 2027</span><span><strong>GPA</strong> 3.45/4.00</span><span><strong>IELTS</strong> 6.5</span><span>Hà Nội</span></div>
+    <div class="actions">
+      <a class="btn btn-primary" href="files/CV_GiapHuyHoang_BA.pdf" download><span aria-hidden="true">↓</span> Tải CV (PDF)</a>
+      <a class="btn btn-ghost" href="#du-an">Xem dự án</a>
     </div>
   </div>
+</section>
 
-  <h3 id="vs-3">Phân tích AS-IS: ghi nguồn từng bước, không đoán</h3>
-  <ul>
-    <li>Không chụp app, không nộp hồ sơ thật. Luồng 13 bước lấy từ hai bài hướng dẫn về app MB và ba bài trên trang VPBank; bước nào nguồn không nêu thì ghi “nguồn không nêu”.</li>
-    <li>Nguồn mâu thuẫn nhau (nhận tiền “trong ngày” hay “vài tuần”) thì giữ cả hai và ghi lại.</li>
-    <li>Mỗi điểm ma sát ghi thêm hai ý: vì sao ngân hàng có thể giữ nó, và cần dữ liệu gì để xác nhận. Nhiều ma sát là kiểm soát rủi ro hoặc tuân thủ, không thể chỉ “bỏ đi”.</li>
-  </ul>
-  <figure class="fig">
-    <img src="du-an-2/customer-journey-as-is.png" alt="Hành trình khách hàng AS-IS khi vay tín chấp trên app, theo nguồn công khai" loading="lazy">
-    <figcaption>Hành trình khách hàng AS-IS, dựng từ nguồn công khai; ô đỏ là điểm ma sát. <a href="du-an-2/customer-journey-as-is.png">Mở ảnh lớn</a>.</figcaption>
-  </figure>
-
-  <h3 id="vs-4">Thiết kế TO-BE: mỗi thay đổi có cái giá của nó</h3>
-  <div class="tw"><table class="stack">
-    <thead><tr><th>Điểm ma sát (AS-IS)</th><th>Thay đổi (TO-BE)</th><th>Ngân hàng phải chịu</th></tr></thead>
-    <tbody>
-      <tr><td>MS2 · Chưa biết hạn mức trước khi nhập hồ sơ</td><td>TĐ2 · Hạn mức sơ bộ trước khi nhập hồ sơ</td><td>Khách có thể hiểu nhầm là cam kết; hạn mức chính thức thấp hơn sẽ gây phàn nàn</td></tr>
-      <tr><td>MS5 · Trong lúc chờ, khách không biết hồ sơ ở bước nào</td><td>TĐ5 · Phân luồng tự động, chỉ vùng xám tới người; trạng thái hồ sơ trên app</td><td>Rủi ro mô hình chấm điểm; phải giữ đúng mốc đã hiện cho khách</td></tr>
-      <tr><td>MS9 · Đồng ý tra CIC và xử lý dữ liệu có thể nằm chung điều khoản</td><td>TĐ9 · Tách các ô đồng ý, không tick sẵn, lưu nhật ký đồng ý</td><td>Thêm một màn, có thể tăng bỏ dở; chi phí lưu nhật ký</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small">3 trong 9 thay đổi. Sơ đồ cấp 1 có 15 tác vụ; thẩm định và giải ngân mở ở cấp 2.</p>
-  <figure class="fig">
-    <img src="du-an-2/bpmn-to-be-l1.png" alt="Sơ đồ BPMN 2.0 TO-BE cấp 1 của quy trình vay tín chấp số" loading="lazy">
-    <figcaption>BPMN 2.0 TO-BE cấp 1, vẽ trên draw.io. <a href="du-an-2/bpmn-to-be-l1.png">Mở ảnh lớn</a>.</figcaption>
-  </figure>
-  <div class="cols">
-    <div>
-      <h4>Wireframe bấm thử được</h4>
-      <p>Đặc tả 6 màn chính và 2 màn phụ, mỗi màn có trạng thái bình thường, chờ và lỗi. Dựng thành một file HTML với 62 khung, đặt tên trùng với test case để soát chéo.</p>
-      <p>Màn 3 tách từng mục đồng ý thay vì một ô “đồng ý tất cả”. Màn 6 hiện đề nghị chính thức với lãi, phí, tổng phải trả; đề nghị hết hạn sau 7 ngày, và nút “Không vay” giữ lại để ngân hàng biết lý do khách từ chối.</p>
+<section class="block" id="du-an">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2>Dự án tiêu biểu</h2>
+      <p>Xếp theo mức gần với nghiệp vụ ngân hàng</p>
     </div>
-    <div class="phones">
-      <figure class="fig" style="margin:0"><img src="du-an-2/wireframe-man-3.png" alt="Wireframe màn 3: thông tin và từng mục đồng ý" loading="lazy"><figcaption>Màn 3 · Thông tin và đồng ý</figcaption></figure>
-      <figure class="fig" style="margin:0"><img src="du-an-2/wireframe-man-6.png" alt="Wireframe màn 6: đề nghị vay chính thức" loading="lazy"><figcaption>Màn 6 · Đề nghị chính thức</figcaption></figure>
-    </div>
+    <div class="grid"><a class="card" href="du-an/vay-tin-chap-so/index.html">
+<div class="cover"><img src="assets/img/vay-tin-chap-so/cover.png" alt="Wireframe màn đề nghị vay chính thức"><span class="tag bank">Ngân hàng · Dự án cá nhân</span></div><div class="card-body"><h3>Vay tín chấp số: thiết kế lại luồng vay trên app ngân hàng</h3><p class="result">Bộ hồ sơ BA trọn vẹn: quy trình BPMN, <strong>BRD 22 yêu cầu</strong>, <strong>15 user story</strong> trên Jira, <strong>30 test case</strong> UAT.</p><div class="card-meta"><span>Business Analyst · 12/2026</span><span class="more">Xem dự án →</span></div></div></a>
+<a class="card" href="du-an/mua-hang-cong-no/index.html">
+<div class="cover"><img class="diagram" src="assets/img/mua-hang-cong-no/cover.svg" alt="Sơ đồ duyệt nhiều cấp và kiểm tra dư nợ theo hạn mức"><span class="tag bank">Gần ngân hàng · Tín dụng</span></div><div class="card-body"><h3>Mua hàng – công nợ: hạn mức tín dụng và duyệt nhiều cấp</h3><p class="result">Tìm ra <strong>khoảng 10 điểm lệch</strong> trước khi xây, gồm nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.</p><div class="card-meta"><span>Business Analyst · UpBase · 11/2026</span><span class="more">Xem dự án →</span></div></div></a>
+<a class="card" href="du-an/campaign-hub/index.html">
+<div class="cover"><img class="diagram" src="assets/img/campaign-hub/cover.svg" alt="Các bước theo dõi chiến dịch từ đăng ký đến báo cáo"><span class="tag">Kiểm soát thay đổi</span></div><div class="card-body"><h3>Campaign Hub: web app duyệt và theo dõi chiến dịch</h3><p class="result">Đã sẵn sàng pilot với <strong>4 brand</strong> và đã bàn giao; <strong>khoảng 120 thay đổi</strong> đều qua bước duyệt, không mất dữ liệu.</p><div class="card-meta"><span>Product Owner kiêm BA · UpBase · 09–12/2026</span><span class="more">Xem dự án →</span></div></div></a>
+<a class="card" href="du-an/van-hanh-du-lieu/index.html">
+<div class="cover"><img class="diagram" src="assets/img/van-hanh-du-lieu/cover.svg" alt="Minh họa đối soát, đối chiếu SQL từ ba nguồn và khảo sát"><span class="tag">Vận hành · Dữ liệu</span></div><div class="card-body"><h3>Vận hành và dữ liệu: quy trình, đối soát, khảo sát</h3><p class="result">Quy trình livestream v3.0 ban hành 10/2026, <strong>6 bên</strong> cùng đối soát cuối tháng; SQL đối chiếu 3 nguồn; khảo sát <strong>123 phiếu</strong>.</p><div class="card-meta"><span>Vận hành, phân tích dữ liệu · UpBase, khoá luận · 2026</span><span class="more">Xem dự án →</span></div></div></a></div>
   </div>
+</section>
 
-  <h3 id="vs-5">Backlog, truy vết và kiểm thử</h3>
-  <div class="cols">
-    <div>
-      <ul>
-        <li><b>BRD:</b> 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ, 12 rủi ro, 15 KPI, 12 câu hỏi mở cho rủi ro, pháp chế, CNTT.</li>
-        <li><b>Backlog:</b> 4 epic, 15 user story, ưu tiên MoSCoW, tiêu chí Given/When/Then có cả luồng lỗi. Sprint 1 trên Jira: 5 story, 26 điểm.</li>
-        <li><b>UAT:</b> 30 test case trên Excel phủ cả 15 story: 13 luồng chuẩn, 13 luồng lỗi (OTP sai, CIC không phản hồi, giải ngân thất bại, đề nghị hết hạn), 4 trường hợp biên.</li>
-      </ul>
-      <h4>Một dòng truy vết</h4>
-      <div class="order"><span>MS6</span><i>→</i><span>TĐ6</span><i>→</i><span>FR-14</span><i>→</i><span>US-12</span><i>→</i><span>Màn 7</span><i>→</i><span>TC-24</span><i>→</i><span>KPI-01</span></div>
-      <p class="small">Điểm ma sát → thay đổi → yêu cầu → story → màn hình → test case → chỉ số đo.</p>
-    </div>
-    <div>
-      <figure class="fig" style="margin-top:0"><img src="du-an-2/jira-backlog.png" alt="Backlog Jira: Sprint 1 và các story còn lại, gắn epic và nhãn MoSCoW" loading="lazy"><figcaption>Backlog trên Jira: mỗi story gắn epic, nhãn MoSCoW và mã điểm ma sát.</figcaption></figure>
-      <figure class="fig"><img src="du-an-2/confluence-brd.png" alt="Trang BRD v1.2 trên Confluence" loading="lazy"><figcaption>BRD v1.2 trên Confluence, có nhúng backlog Jira.</figcaption></figure>
-    </div>
+<section class="block skills" id="ky-nang">
+  <div class="wrap">
+    <div class="section-heading"><h2>Kỹ năng</h2></div>
+    <div class="grid grid-three"><div class="skill"><h3>Phân tích nghiệp vụ</h3><ul>
+<li>BRD, SRS</li>
+<li>User story, tiêu chí nghiệm thu</li>
+<li>Sơ đồ quy trình BPMN</li>
+<li>Phân quyền, duyệt nhiều cấp</li>
+</ul></div>
+<div class="skill"><h3>Kiểm thử và triển khai</h3><ul>
+<li>Thiết kế test case UAT</li>
+<li>Agile/Scrum, Jira, Confluence</li>
+<li>Kiểm soát thay đổi</li>
+<li>Đối soát số liệu</li>
+</ul></div>
+<div class="skill"><h3>Dữ liệu và công cụ</h3><ul>
+<li>SQL (truy vấn chỉ đọc)</li>
+<li>Excel: Pivot, XLOOKUP, SUMIFS</li>
+<li>SPSS, Power BI cơ bản</li>
+<li>draw.io, Lark</li>
+</ul></div></div>
   </div>
-  <h4>Giới hạn tôi ghi rõ</h4>
-  <ul>
-    <li>AS-IS chỉ dựa trên nguồn công khai, phần lớn là nguồn thứ cấp; điểm ma sát là giả thuyết cần dữ liệu nội bộ để xác nhận.</li>
-    <li>Ngưỡng (hạn mức, tỉ lệ nợ trên thu nhập, hạn 4 giờ, 7 ngày) và mục tiêu KPI do tôi đặt, không lấy từ ngân hàng nào. Quy định pháp lý mới đọc qua tóm tắt, gắn nhãn cần kiểm.</li>
-    <li>Chưa chạy UAT; bộ test mới ở mức thiết kế.</li>
-  </ul>
-</div></section>
+</section>
 
-<section class="band" id="boi-canh" style="background:var(--panel)"><div class="wrap">
-  <h2>Bối cảnh trong một phút, cho người chưa làm thương mại điện tử</h2>
-  <p>UpBase là một <b>e-commerce enabler</b>: brand mỹ phẩm, thực phẩm, mẹ và bé… giao cho UpBase vận hành gian hàng của họ trên Shopee, TikTok Shop, Lazada. UpBase lo nhập hàng, chạy quảng cáo, livestream, thuê KOL/KOC làm video và báo cáo doanh số cho brand. Tôi làm ở phòng Vận hành, nơi xây quy trình và hệ thống cho các đội đó.</p>
-  <div class="eco" aria-label="Chuỗi giá trị">
-    <div><b>Brand</b><span>Có sản phẩm, đặt mục tiêu doanh số</span></div>
-    <div class="me"><b>UpBase</b><span>Vận hành thay: hàng, quảng cáo, live, KOL, báo cáo</span></div>
-    <div><b>Sàn TMĐT</b><span>Shopee, TikTok Shop, Lazada</span></div>
-    <div><b>Người mua</b><span>Xem video, live, đặt hàng</span></div>
-  </div>
-  <h4>Thuật ngữ dùng trong trang</h4>
-  <div class="tw"><table class="stack">
-    <thead><tr><th>Thuật ngữ</th><th>Nghĩa</th><th>Gần giống ở ngân hàng</th></tr></thead>
-    <tbody>
-      <tr><td>Campaign</td><td>Chiến dịch marketing cho một brand, có mục tiêu, ngân sách, thời gian</td><td>Chương trình ưu đãi, chiến dịch bán sản phẩm</td></tr>
-      <tr><td>BAU</td><td>Bán hàng thường ngày, khi không có campaign</td><td>Doanh số nền, không có khuyến mại</td></tr>
-      <tr><td>PIC</td><td>Người chịu trách nhiệm chính một việc</td><td>Cán bộ phụ trách hồ sơ</td></tr>
-      <tr><td>KOL/KOC</td><td>Người nổi tiếng / người dùng thật làm video giới thiệu sản phẩm</td><td>Kênh bán qua đối tác</td></tr>
-      <tr><td>Outright</td><td>UpBase mua đứt hàng của brand rồi tự bán, nên chịu tồn kho và công nợ</td><td>Mua tài sản, phát sinh nợ phải trả</td></tr>
-      <tr><td>PO</td><td>Đơn mua hàng gửi brand</td><td>Lệnh giao dịch, hợp đồng mua</td></tr>
-      <tr><td>Hạn mức tín dụng</td><td>Mức công nợ tối đa brand cho UpBase nợ</td><td>Hạn mức tín dụng</td></tr>
-      <tr><td>Đối soát, nghiệm thu</td><td>Hai bên đối chiếu số liệu và xác nhận trước khi thanh toán</td><td>Đối soát giao dịch cuối ngày</td></tr>
-    </tbody>
-  </table></div>
-
-  <h4>Bốn case study tại UpBase và khóa luận</h4>
-  <div class="tw"><table class="index stack">
-    <thead><tr><th>Case</th><th>Bài toán</th><th>Vai trò</th><th>Trạng thái</th></tr></thead>
-    <tbody>
-      <tr><td><a href="#campaign">Campaign Hub</a></td><td>Lead không biết campaign nào đang lệch kế hoạch vì báo cáo là văn bản dài</td><td>Product Owner</td><td><span class="status">Pilot dự kiến 18/12/2026</span></td></tr>
-      <tr><td><a href="#outright">Mua hàng Outright</a></td><td>Dữ liệu PO sai làm cảnh báo hạn mức tín dụng bật sai</td><td>Business Analyst</td><td><span class="status">Chờ duyệt thiết kế</span></td></tr>
-      <tr><td><a href="#livestream">Livestream</a></td><td>Xếp lịch và đối soát với brand, cộng tác viên chưa có mốc chung</td><td>Chuẩn hóa quy trình</td><td><span class="status done">Đã ban hành v3.0</span></td></tr>
-      <tr><td><a href="#survey">Khảo sát dữ liệu</a></td><td>Điều gì khiến nhân sự chịu dùng hệ thống mới</td><td>Phân tích dữ liệu</td><td><span class="status done">Đã phân tích</span></td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<!-- ================= CASE 1 ================= -->
-<section class="band dossier" id="campaign"><div class="wrap">
-  <div class="case-h">
-    <div><h2>Campaign Hub: từ báo cáo chữ dài tới một màn hình có cảnh báo</h2>
-    <p class="small">UpBase · Phòng Vận hành · 09–12/2026 · Chuyển đổi số + Business Analysis</p></div>
-    <span class="role">Product Owner</span>
-  </div>
-  <div class="parts"><a href="#ch-1">Tóm tắt</a><a href="#ch-2">Bối cảnh</a><a href="#ch-3">Phân tích & phương án</a><a href="#ch-4">Thiết kế</a><a href="#ch-5">Lộ trình & đo lường</a></div>
-
-  <div class="exec" id="ch-1">
-    <div><b>Vấn đề</b><p>Đội Growth điều hành campaign của nhiều brand nhưng dữ liệu nằm rải rác: Lark Base 90 cột bị bỏ, báo cáo viết tay trên Google Sheet. Lead phải đọc hàng nghìn dòng mỗi tuần và phát hiện lệch kế hoạch khi đã muộn.</p></div>
-    <div><b>Giải pháp</b><p>Chuẩn hóa quy trình campaign rồi đóng gói thành web app: một pipeline 7 bước, phiếu đăng ký chung, phân quyền theo vai trò, checklist tự sinh và cảnh báo “Cần chú ý”.</p></div>
-    <div><b>Mục tiêu (từ tài liệu dự án)</b><p>Ít nhất 2 campaign pilot chạy hoàn toàn trên app; từ brief tới chốt timeline ≤ 4 tuần; ≤ 2 vòng sửa Master Plan; ≥ 95% kế hoạch chi tiết nộp đúng hạn.</p></div>
-  </div>
-
-  <h3 id="ch-2">Bối cảnh: campaign nhiều, nhưng không ai thấy toàn cảnh</h3>
-  <div>
-    <div>
-      <p><b>Sản phẩm:</b> dịch vụ campaign tổng thể cho brand: KOL/KOC, livestream, quảng cáo, voucher, chạy cùng lúc trên nhiều sàn. Mỗi campaign cần 4–5 đội cùng làm: Account, Growth, B2C (nội dung, KOL), Media (quảng cáo) và brand duyệt.</p>
-      <p><b>Mục tiêu kinh doanh:</b> đóng gói campaign thành gói dịch vụ “Campaign-driven Growth” bán được cho nhiều brand, thay vì vài campaign đạt chuẩn mỗi năm.</p>
-      <p><b>Người dùng hệ thống:</b> Lead Growth và Lead Marketing (duyệt, theo dõi), PIC Campaign (điều phối), Team dự án, nhân sự vận hành, Admin.</p>
-      <h4>Bằng chứng vấn đề</h4>
-      <ul>
-        <li>Nhật ký vận hành của 14 brand: KOL/KOC trễ lịch ở mọi brand trong mẫu, có brand phải hủy chiến dịch chủ lực vì kho không đủ hàng.</li>
-        <li>Nhân sự nói muốn có framework, case study và “hệ thống kiểm soát realtime để đo hiệu quả campaign”.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 id="ch-3">Phân tích: bốn nguyên nhân gốc, ba phương án</h3>
-  <h4>Hiện trạng (As-is)</h4>
-  <div class="asis">
-    <div><b>1. Nhận brief</b><span>Qua chat, mỗi đội ghi một nơi</span></div>
-    <div class="pain"><b>2. Lập kế hoạch</b><span>Tính doanh số, không kiểm tồn kho và lịch KOL</span></div>
-    <div class="pain"><b>3. Triển khai</b><span>Không có mốc neo, timeline trôi theo KOL trễ</span></div>
-    <div class="pain"><b>4. Báo cáo</b><span>Văn bản dài trên Sheet, không cảnh báo, không so sánh được</span></div>
-  </div>
-  <p class="small">Ô đỏ: điểm nghẽn tìm thấy khi đối chiếu nhật ký 14 brand.</p>
-  <div class="tw"><table class="stack">
-    <thead><tr><th>Nguyên nhân gốc</th><th>Biểu hiện</th><th>Cách xử lý trong thiết kế</th></tr></thead>
-    <tbody>
-      <tr><td>KOL/KOC trễ lịch</td><td>Một KOL dời lịch kéo cả nhóm KOC trôi theo</td><td>Lấy ngày đăng của KOL chính làm mốc neo cho cả timeline</td></tr>
-      <tr><td>Hàng và quà tặng</td><td>Kế hoạch chỉ tính doanh số, không kiểm năng lực kho</td><td>Thêm bước kiểm cung ứng vào checklist trước khi chốt plan</td></tr>
-      <tr><td>Phối hợp liên phòng</td><td>Account, Growth, B2C “chưa nắm được việc của nhau”</td><td>RACI và SLA cho 15 bước lập kế hoạch</td></tr>
-      <tr><td>Lẫn campaign với BAU</td><td>Không tách được doanh thu do campaign mang lại</td><td>Quy tắc doanh thu nền và mã campaign gắn vào link, voucher, video</td></tr>
-    </tbody>
-  </table></div>
-
-  <h4>Các phương án đã cân nhắc</h4>
-  <div class="tw"><table class="alt stack">
-    <thead><tr><th>Phương án</th><th>Đáp ứng nhu cầu</th><th>Chi phí, thời gian</th><th>Phụ thuộc kỹ thuật</th><th>Rủi ro</th></tr></thead>
-    <tbody>
-      <tr><td>A. Sửa lại Lark Base cũ</td><td><span class="score">Thấp</span> người dùng đã bỏ vì quá nặng</td><td><span class="score">Thấp</span></td><td><span class="score">Thấp</span></td><td>Lặp lại lý do bị bỏ</td></tr>
-      <tr><td>B. Sheet mẫu chung + AI tóm tắt (đề xuất 30/10)</td><td><span class="score">Trung bình</span> có mẫu chung, chưa có luồng duyệt và phân quyền</td><td><span class="score">Thấp</span> 6–8 tuần</td><td><span class="score">Thấp</span></td><td>Dữ liệu thật trên file dễ lộ, khó khóa quyền</td></tr>
-      <tr class="pick"><td>C. Web app riêng (Campaign Hub)</td><td><span class="score">Cao</span> pipeline, duyệt, phân quyền, cảnh báo</td><td><span class="score">Trung bình</span> 8 tuần, 4 gate</td><td><span class="score">Cao</span> cần CTO cấp dữ liệu</td><td>Chậm nếu chưa có quyền truy cập dữ liệu</td></tr>
-    </tbody>
-  </table></div>
-  <p><b>Chọn C</b> vì chỉ C giải được cả bốn nguyên nhân gốc: luồng duyệt có người chịu trách nhiệm, phân quyền chặn ngay trong database, cảnh báo tự động. Rủi ro phụ thuộc dữ liệu được xử lý bằng cách làm phần quy trình trước với dữ liệu giả. Ngày 17/11 phạm vi được thu hẹp: ưu tiên chuẩn hóa tài liệu, app chạy pilot nội bộ, chưa nối dữ liệu bán hàng.</p>
-
-  <h3 id="ch-4">Thiết kế: mỗi thành phần trả lời một nguyên nhân gốc</h3>
-  <div class="cols">
-    <div>
-      <div class="panel">
-        <h4>Pipeline 7 bước</h4>
-        <div class="pipe"><div>New</div><div>Qualifi&shy;cation</div><div>Kick off</div><div>Plan</div><div>Pitching</div><div class="run">Running</div><div>Report</div></div>
-        <p class="small" style="margin:0">Lùi bước: chỉ Lead và PIC, mỗi lần 1 bước, bắt buộc ghi lý do. Đã Running thì chỉ tạm hoãn hoặc hủy.</p>
-      </div>
-      <h4>Tài liệu tôi viết</h4>
-      <ul>
-        <li>Quy trình triển khai Campaign v1.0: 15 bước lập kế hoạch có người làm, SLA, đầu vào/đầu ra</li>
-        <li>BRD và SRS bản prototype; tài liệu “lý do, nguyên tắc, kế hoạch triển khai”</li>
-        <li>Chuẩn hóa 13 loại campaign nhóm S/M/L và thư viện 266 đầu việc checklist</li>
-        <li>Đề xuất kết nối Data Warehouse: dữ liệu cần lấy, luồng một chiều, kiểm soát bảo mật</li>
-      </ul>
-    </div>
-    <div>
-      <div class="mock" aria-label="Wireframe màn hình hàng chờ duyệt">
-        <div class="mock-top">Hàng chờ <span>Wireframe tái hiện · dữ liệu giả</span></div>
-        <div class="mock-tabs"><span class="on">Chờ duyệt (3)</span><span>Chờ bổ nhiệm PIC (1)</span></div>
-        <div class="tw"><table>
-          <thead><tr><th>Campaign</th><th>Nhóm</th><th>Mục đích</th><th class="num">Đã chờ</th><th>Cảnh báo</th></tr></thead>
-          <tbody>
-            <tr><td>Brand A · Hero SKU</td><td>M</td><td>Sale/Conversion</td><td class="num">4 ngày</td><td><span class="status">Chờ Lead quá lâu</span></td></tr>
-            <tr><td>Brand B · Holiday</td><td>S</td><td>Holiday</td><td class="num">1 ngày</td><td><span class="status">Sát ngày chạy</span></td></tr>
-            <tr><td>Brand C · Launch</td><td>L</td><td>Launching</td><td class="num">0 ngày</td><td>–</td></tr>
-          </tbody>
-        </table></div>
-        <div class="foot">Lead bấm vào một dòng để Duyệt, Yêu cầu bổ sung hoặc Từ chối (bắt buộc lý do).</div>
-      </div>
-    </div>
-  </div>
-
-  <h4>User story và tiêu chí nghiệm thu tiêu biểu</h4>
-  <p class="small">Viết lại theo mẫu user story từ chức năng và quy tắc trong SRS.</p>
-  <div class="us">
-    <div class="story"><span class="id">US-01 · Đăng ký campaign</span>
-      <p>Là <b>PIC</b>, tôi muốn đăng ký campaign bằng một phiếu chung để Lead duyệt nhanh và các brand so sánh được với nhau.</p>
-      <ul><li>Phiếu có: brand, loại và nhóm S/M/L, mục đích, ngành hàng, nguồn đăng ký, ngày chạy dự kiến, chỉ số chính, ngân sách, ROI mong muốn</li><li>Trạng thái: Nháp → Chờ Lead duyệt → Cần bổ sung / Đã duyệt / Đã từ chối</li><li>Từ chối hoặc yêu cầu bổ sung phải có lý do</li></ul></div>
-    <div class="story"><span class="id">US-02 · Lùi bước có kiểm soát</span>
-      <p>Là <b>Lead</b>, tôi muốn đưa campaign về bước trước khi kế hoạch cần làm lại, mà vẫn biết vì sao.</p>
-      <ul><li>Chỉ Lead và PIC thấy nút lùi bước</li><li>Mỗi lần lùi đúng 1 bước, ô lý do bắt buộc, ghi vào nhật ký</li><li>Campaign đang Running không lùi được, chỉ Tạm hoãn hoặc Hủy</li></ul></div>
-    <div class="story"><span class="id">US-03 · Checklist tự sinh</span>
-      <p>Là <b>PIC</b>, khi Kick off tôi muốn có sẵn danh sách việc theo loại campaign để không sót bước.</p>
-      <ul><li>Kick off tự tạo 68 việc chung, cộng việc riêng theo loại campaign</li><li>Mỗi việc có mã, bước, mức ưu tiên, người làm gợi ý, SLA, tiêu chuẩn hoàn thành</li><li>Việc quá hạn đưa campaign vào danh sách “Cần chú ý”</li></ul></div>
-    <div class="story"><span class="id">US-04 · Cần chú ý</span>
-      <p>Là <b>Lead</b>, tôi muốn mở một màn hình là thấy campaign nào cần can thiệp.</p>
-      <ul><li>Báo khi: kẹt ở một bước, sát ngày chạy chưa chốt, chờ Lead quá lâu, chưa có PIC, checklist quá hạn, KPI có nguy cơ không đạt</li><li>Thiếu số liệu thì hiện “Chưa có dữ liệu”, không hiện 0</li></ul></div>
-  </div>
-
-  <h3 id="ch-5">Lộ trình theo gate và cách đo</h3>
-  <div class="tw"><table class="stack">
-    <thead><tr><th>Mốc</th><th>Thời gian</th><th>Phạm vi</th><th>Trạng thái</th></tr></thead>
-    <tbody>
-      <tr><td>Đăng nhập, phân quyền</td><td class="num">04/11/2026</td><td>Chạy trên Production, sớm hơn kế hoạch 1 tuần</td><td><span class="status done">Kết quả</span></td></tr>
-      <tr><td>Gate 1</td><td class="num">10/11/2026</td><td>Lead duyệt đặc tả, wireframe; demo Đăng ký → Duyệt → Bổ nhiệm PIC</td><td><span class="status done">Đã qua</span></td></tr>
-      <tr><td>Gate 2</td><td class="num">30/11–06/12</td><td>Demo đầu–cuối: kế hoạch, việc của tôi</td><td><span class="status plain">Mục tiêu</span></td></tr>
-      <tr><td>Gate 3</td><td class="num">18/12/2026</td><td>Pilot 4 brand, ngừng nhập sheet cho 4 brand này</td><td><span class="status">Mục tiêu</span></td></tr>
-      <tr><td>Gate 4</td><td class="num">01/01/2027</td><td>Nghiệm thu theo tiêu chí thành công</td><td><span class="status">Mục tiêu</span></td></tr>
-    </tbody>
-  </table></div>
-  <h4>Chỉ số thành công</h4>
-  <div class="tw"><table class="metric stack">
-    <thead><tr><th>Chỉ số</th><th>Cách tính</th><th>Nguồn dữ liệu</th><th>Khi nào đo</th><th>Ngưỡng</th></tr></thead>
-    <tbody>
-      <tr><td>Campaign pilot chạy hoàn toàn trên app</td><td>Số campaign đi hết 7 bước không cần sheet ngoài</td><td>Nhật ký chuyển bước</td><td>Gate 4</td><td>≥ 2 (mục tiêu)</td></tr>
-      <tr><td>Thời gian brief → chốt timeline</td><td>Ngày chốt timeline − ngày nhận brief</td><td>Mốc bước Kick off và Plan</td><td>Mỗi campaign</td><td>≤ 4 tuần (mục tiêu)</td></tr>
-      <tr><td>Vòng sửa Master Plan</td><td>Số lần brand trả về kế hoạch tổng</td><td>Lý do lùi bước</td><td>Mỗi campaign</td><td>≤ 2 (mục tiêu)</td></tr>
-      <tr><td>Kế hoạch chi tiết đúng hạn</td><td>Số plan nộp đúng SLA ÷ tổng plan</td><td>Checklist</td><td>Hằng tuần</td><td>≥ 95% (mục tiêu)</td></tr>
-      <tr><td>Thời gian chờ Lead duyệt</td><td>Trung vị số giờ từ “Chờ Lead duyệt” tới quyết định</td><td>Nhật ký trạng thái phiếu</td><td>Hằng tuần</td><td>Đề xuất, chưa đặt ngưỡng</td></tr>
-    </tbody>
-  </table></div>
-  <div class="bank"><b>Nếu ở ngân hàng</b><ul><li>Pipeline có điều kiện chuyển và lùi bước giống luồng phê duyệt hồ sơ tín dụng: ai được trả hồ sơ, trả mấy bước, phải ghi lý do.</li><li>Cảnh báo “Cần chú ý” tương đương cảnh báo hồ sơ quá SLA cho trưởng phòng.</li></ul></div>
-</div></section>
-
-<!-- ================= CASE 2 ================= -->
-<section class="band dossier" id="outright" style="background:var(--panel)"><div class="wrap">
-  <div class="case-h">
-    <div><h2>Mua hàng Outright: sửa gốc dữ liệu trước khi dựng app</h2>
-    <p class="small">UpBase · 11/2026 · Business Analysis cho nghiệp vụ dòng tiền, công nợ, tồn kho</p></div>
-    <span class="role">Business Analyst</span>
-  </div>
-  <div class="parts"><a href="#or-1">Tóm tắt</a><a href="#or-2">Bối cảnh</a><a href="#or-3">Phân tích & phương án</a><a href="#or-4">Thiết kế</a><a href="#or-5">Lộ trình & đo lường</a></div>
-
-  <div class="exec" id="or-1">
-    <div><b>Vấn đề</b><p>Quy trình mua hàng chạy trên Lark Base và một app cũ. Cấu trúc bảng PO sai khiến dư nợ bị cộng lặp, cờ “vượt hạn mức tín dụng” bật sai; nhiều bước gửi brand, duyệt, đối chiếu hóa đơn còn làm tay.</p></div>
-    <div><b>Giải pháp</b><p>Sửa cấu trúc dữ liệu trước, rồi dựng hệ thống mua hàng trên BaseApp theo 59 tính năng, nối với phần mềm bán hàng để tạo PO tự động, không trùng.</p></div>
-    <div><b>Kết quả mong đợi (đề xuất)</b><p>Dư nợ và cờ hạn mức tính đúng; PO tạo tự động từ đơn đã duyệt; mỗi bước có người giữ và hạn xử lý. Chạy song song 2 tuần trước khi bỏ cách cũ.</p></div>
-  </div>
-
-  <h3 id="or-2">Bối cảnh: mua đứt nghĩa là gánh tồn kho và công nợ</h3>
-  <div class="cols wide">
-    <div>
-      <p>Với một số brand, UpBase không chỉ vận hành hộ mà <b>mua đứt hàng</b> rồi tự bán. Mỗi kỳ, Account lập kế hoạch nhập theo quý và tháng, brand xác nhận, hai cấp quản lý duyệt, rồi đặt hàng theo từng đợt. Mỗi đợt kéo theo một PO, một khoản nợ phải trả theo điều khoản hợp đồng, một lượng hàng vào kho.</p>
-      <p><b>Mục tiêu kinh doanh:</b> không nhập thừa (đọng vốn) hoặc thiếu (mất doanh số), trả đúng hạn, không vượt hạn mức tín dụng với brand.</p>
-      <p><b>Người dùng:</b> Account (lập kế hoạch, đặt hàng), Growth (kế hoạch bán), Account Manager và CEO (duyệt), Kế toán (duyệt đơn, công nợ, thanh toán, hóa đơn), Quản trị viên.</p>
-      <h4>Bốn kiểu thanh toán trong hợp đồng khung</h4>
-      <div class="tw"><table class="stack">
-        <thead><tr><th>Kiểu</th><th>Cách tính</th></tr></thead>
-        <tbody>
-          <tr><td>Trả khi nhận hàng</td><td>Thanh toán theo số thực nhận</td></tr>
-          <tr><td>Công nợ N ngày</td><td>Nợ được ghi vào dư nợ, đối chiếu với hạn mức tín dụng</td></tr>
-          <tr><td>Trả trước một phần</td><td>Trả trước = % × giá trị PO; còn lại = giá trị PO − đã trả</td></tr>
-          <tr><td>Gộp hóa đơn</td><td>Một hóa đơn có thể gộp nhiều PO, phải đối chiếu giá vốn</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-    <div class="bank" style="margin-top:0;align-self:start"><b>Vì sao case này gần với ngân hàng</b><ul><li><b>Hạn mức tín dụng và dư nợ</b>: cùng logic một ngân hàng theo dõi hạn mức của khách hàng.</li><li><b>Duyệt nhiều cấp</b> (Account lập, brand xác nhận, AM duyệt, CEO duyệt): mô hình maker–checker.</li><li><b>Đối chiếu PO – phiếu nhận – hóa đơn</b> trước khi chi tiền: đối soát ba chiều.</li><li><b>Tích hợp có chống trùng</b>: gọi lại API không được tạo hai PO, giống chống ghi nợ hai lần một giao dịch.</li></ul></div>
-  </div>
-
-  <h3 id="or-3">Phân tích: lỗi nằm ở cấu trúc dữ liệu, không phải ở giao diện</h3>
-  <div class="cols">
-    <div>
-      <h4>Hiện trạng và phát hiện</h4>
-      <ul>
-        <li><b>Dư nợ cộng lặp:</b> bảng đơn mua lưu mỗi dòng là một SKU nhưng cột tiền chứa giá trị cả PO. Dư nợ bị tính cao hơn nhiều lần giá trị đơn thật, nên cờ vượt hạn mức tín dụng bật sai.</li>
-        <li><b>Thiếu mã liên kết:</b> phần lớn brand chưa có mã nối sang phần mềm bán hàng, nên chưa tạo PO tự động được.</li>
-        <li><b>Rủi ro bảo mật:</b> thông tin truy cập tích hợp cần tách khỏi tài liệu và quản lý riêng.</li>
-        <li><b>Thiếu dữ liệu đầu vào:</b> chưa có nguồn tồn kho và dự báo cho bước Kế toán duyệt đặt hàng.</li>
-      </ul>
-    </div>
-    <div class="panel" style="background:var(--bg)">
-      <h4>Minh họa lỗi dư nợ cộng lặp</h4>
-      <div class="ledger">
-        <div>
-          <p class="small" style="margin:0 0 4px"><b>Trước</b></p>
-          <table><thead><tr><th>PO</th><th>SKU</th><th class="num">Tiền PO</th></tr></thead>
-          <tbody><tr><td>PO-01</td><td>A</td><td class="num">100</td></tr><tr><td>PO-01</td><td>B</td><td class="num">100</td></tr><tr><td>PO-01</td><td>C</td><td class="num">100</td></tr><tr><td colspan="2">Dư nợ tính ra</td><td class="num bad">300</td></tr></tbody></table>
-        </div>
-        <div>
-          <p class="small" style="margin:0 0 4px"><b>Sau: đầu phiếu + dòng hàng</b></p>
-          <table><thead><tr><th>Bảng</th><th>Nội dung</th><th class="num">Tiền</th></tr></thead>
-          <tbody><tr><td>Đầu phiếu</td><td>PO-01</td><td class="num">100</td></tr><tr><td>Dòng</td><td>A, B, C</td><td class="num">40+35+25</td></tr><tr><td colspan="2">Dư nợ tính ra</td><td class="num">100</td></tr></tbody></table>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Liên hệ</h2>
+        <p>Tôi đang tìm vị trí Business Analyst trong ngân hàng – tài chính, bắt đầu từ năm 2027.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+          <a class="btn btn-ghost" href="files/CV_GiapHuyHoang_BA.pdf" download><span aria-hidden="true">↓</span> Tải CV (PDF)</a>
         </div>
       </div>
-      <p class="small" style="margin:10px 0 0">Số giả, đơn vị tùy ý.</p>
-    </div>
-  </div>
-  <h4>Các phương án nền tảng</h4>
-  <div class="tw"><table class="alt stack">
-    <thead><tr><th>Phương án</th><th>Đáp ứng nhu cầu</th><th>Chi phí, thời gian</th><th>Phụ thuộc kỹ thuật</th><th>Rủi ro</th></tr></thead>
-    <tbody>
-      <tr><td>A. Vá app cũ, giữ bảng PO</td><td><span class="score">Thấp</span> lỗi dữ liệu vẫn còn</td><td><span class="score">Thấp</span></td><td><span class="score">Trung bình</span> thêm một nền tảng phải bảo trì</td><td>Cờ hạn mức tiếp tục sai</td></tr>
-      <tr class="pick"><td>B. BaseApp trên Lark Base, sửa cấu trúc PO</td><td><span class="score">Cao</span> đủ 59 tính năng</td><td><span class="score">Trung bình</span></td><td><span class="score">Thấp</span> dữ liệu và phân quyền đã ở Lark</td><td>Đổi bảng ảnh hưởng automation đang chạy</td></tr>
-      <tr><td>C. Viết web app riêng</td><td><span class="score">Cao</span></td><td><span class="score">Cao</span></td><td><span class="score">Cao</span> cần đội dev</td><td>Tách khỏi nơi mọi người đang làm việc</td></tr>
-    </tbody>
-  </table></div>
-  <p><b>Chọn B</b> vì dữ liệu, người dùng và phân quyền đều đã nằm trên Lark, nên không thêm nền tảng mới. Rủi ro ảnh hưởng automation được xử lý bằng cách đưa việc đổi cấu trúc bảng vào bước duyệt riêng trước khi dựng app.</p>
-
-  <h3 id="or-4">Thiết kế: 8 khu, 59 tính năng, mỗi bước có người giữ</h3>
-  <div class="cols">
-    <div>
-      <h4>Chuỗi duyệt kế hoạch nhập</h4>
-      <div class="chain"><div class="k"><b>Account lập</b>kế hoạch quý, tháng</div><div><b>Brand xác nhận</b>qua email, bắt buộc đính kèm</div><div><b>AM duyệt</b>cấp 1</div><div><b>CEO duyệt</b>cấp cuối, báo Kế toán ngân sách</div></div>
-      <p class="small">Từ chối ở cấp nào cũng trả về Account và lưu lý do.</p>
-      <h4>Trạng thái của một đợt nhập</h4>
-      <div class="order"><span>Chưa đến kỳ</span><i>→</i><span>Đã gửi brand</span><i>→</i><span>Brand phản hồi</span><i>→</i><span>Chờ Kế toán duyệt</span><i>→</i><span>Đã duyệt</span><i>→</i><span>Đã tạo PO</span></div>
-      <h4>Quy tắc nghiệp vụ chính</h4>
-      <ul>
-        <li>Gợi ý nhập = kế hoạch bán − tồn hiện có, làm tròn lên số lượng đặt tối thiểu. Chỉ là gợi ý.</li>
-        <li>Ngày gửi yêu cầu cho brand = ngày cần hàng về − thời gian giao − 2 ngày chờ phản hồi.</li>
-        <li>Ngân sách tháng tăng hơn 30% so với tháng trước: cảnh báo, không chặn.</li>
-        <li>Dư nợ = phần chưa trả của các PO. Vượt hạn mức: cảnh báo cho Kế toán.</li>
-        <li>Hợp đồng sắp hết hạn 30 ngày: giao việc gia hạn cho Account.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Mỗi vai trò thấy gì</h4>
-      <div class="tw"><table class="stack">
-        <thead><tr><th>Vai trò</th><th>Làm gì</th><th>Không thấy</th></tr></thead>
-        <tbody>
-          <tr><td>Account</td><td>Kế hoạch, đơn hàng, tồn kho của brand mình phụ trách</td><td>Quản trị</td></tr>
-          <tr><td>Growth</td><td>Kế hoạch bán, theo dõi hàng về</td><td>Đơn chờ duyệt, thanh toán, hợp đồng</td></tr>
-          <tr><td>Kế toán</td><td>Duyệt đơn, PO, công nợ, thanh toán, hóa đơn; sửa hạn mức</td><td>Kế hoạch bán, quản trị</td></tr>
-          <tr><td>AM</td><td>Duyệt kế hoạch cấp 1, xem hạn mức và hợp đồng</td><td>Mảng đơn hàng</td></tr>
-          <tr><td>CEO</td><td>Duyệt cấp cuối; xem đơn, công nợ ở chế độ chỉ xem</td><td>Quản trị kỹ thuật</td></tr>
-        </tbody>
-      </table></div>
-      <div class="mock" style="margin-top:14px" aria-label="Wireframe danh sách đơn hàng">
-        <div class="mock-top">Đơn hàng <span>Wireframe tái hiện · dữ liệu giả</span></div>
-        <div class="tw"><table>
-          <thead><tr><th>Đợt nhập</th><th>Brand</th><th>Trạng thái</th><th>Người giữ</th></tr></thead>
-          <tbody>
-            <tr><td>Đợt 2 · 19/11</td><td>Brand A</td><td>Đã gửi brand</td><td><span class="status">Quá 24h</span></td></tr>
-            <tr><td>Đợt 1 · 05/12</td><td>Brand B</td><td>Chờ Kế toán · vòng 2</td><td>Kế toán</td></tr>
-            <tr><td>Đợt 1 · 05/01</td><td>Brand C</td><td>Chờ Kế toán</td><td>Kế toán</td></tr>
-          </tbody>
-        </table></div>
-        <div class="foot">Kế toán duyệt hoặc yêu cầu điều chỉnh ngay trong ngăn chi tiết; mỗi lần đổi trạng thái giao việc cho người giữ bước tiếp.</div>
-      </div>
-    </div>
-  </div>
-  <h4>User story tiêu biểu</h4>
-  <div class="us">
-    <div class="story"><span class="id">US-11 · Duyệt đơn có cảnh báo hạn mức</span>
-      <p>Là <b>Kế toán</b>, tôi muốn thấy dư nợ và hạn mức tín dụng của brand ngay khi duyệt đơn, để không duyệt vượt hạn mức mà không biết.</p>
-      <ul><li>Dư nợ tính từ phần chưa trả của các PO, mỗi PO đếm một lần</li><li>Vượt hạn mức: hiện cảnh báo đỏ, vẫn cho duyệt (theo quyết định nghiệp vụ)</li><li>Duyệt hoặc yêu cầu điều chỉnh ngay trong chi tiết đơn, có ghi lý do</li></ul></div>
-    <div class="story"><span class="id">US-12 · Tạo PO không trùng</span>
-      <p>Là <b>Account</b>, tôi muốn PO tự tạo sang phần mềm bán hàng khi đơn được duyệt, để không phải nhập lại.</p>
-      <ul><li>Đơn “Đã duyệt” gọi API tạo PO đúng một lần, kể cả khi gọi lại</li><li>Callback trùng hoặc sai thứ tự không làm đổi trạng thái sai</li><li>Brand thiếu mã liên kết: báo lỗi rõ, không tạo PO</li></ul></div>
-  </div>
-
-  <h3 id="or-5">Lộ trình và cách đo</h3>
-  <div class="cols">
-    <div>
-      <ol>
-        <li>Lead xem brief, wireframe và phản hồi 8 việc cần duyệt.</li>
-        <li>Sửa Base: tách PO thành đầu phiếu + dòng, sửa công thức dư nợ và automation liên quan. <b>Điểm chặn</b>: chưa sửa thì chưa dựng app.</li>
-        <li>Thử phân quyền theo brand trên Base.</li>
-        <li>Dựng từng khu, duyệt xong khu này mới sang khu khác.</li>
-        <li>Nối tích hợp khi có mã liên kết, khóa API mới và cơ chế callback.</li>
-        <li>Chạy song song 2 tuần với cách cũ rồi chuyển hẳn.</li>
-      </ol>
-      <p><span class="status">Trạng thái</span> Đã chốt nghiệp vụ và wireframe, đang chờ duyệt bước 1–2. Chưa dựng app.</p>
-    </div>
-    <div class="tw"><table class="metric stack">
-      <thead><tr><th>Chỉ số (đề xuất)</th><th>Cách tính</th><th>Khi nào đo</th></tr></thead>
-      <tbody>
-        <tr><td>Cờ hạn mức sai</td><td>Số brand bị cờ vượt hạn mức nhưng dư nợ thật dưới hạn mức</td><td>Sau khi sửa Base, mục tiêu 0</td></tr>
-        <tr><td>PO trùng</td><td>Số PO có cùng đợt nhập</td><td>Hằng tuần khi chạy song song</td></tr>
-        <tr><td>Đơn duyệt → PO</td><td>Trung vị giờ từ “Đã duyệt” tới “Đã tạo PO”</td><td>So 2 tuần song song với cách cũ</td></tr>
-        <tr><td>Hóa đơn khớp PO</td><td>Hóa đơn khớp giá trị PO ÷ tổng hóa đơn</td><td>Hằng tháng</td></tr>
-        <tr><td>Gửi brand đúng hạn</td><td>Đợt nhập gửi trước ngày yêu cầu ÷ tổng đợt</td><td>Hằng tháng</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</div></section>
-
-<!-- ================= CASE 3 ================= -->
-<section class="band dossier" id="livestream"><div class="wrap">
-  <div class="case-h">
-    <div><h2>Livestream: một lịch tháng mà sáu bên cùng tuân theo</h2>
-    <p class="small">UpBase · 09–11/2026 · Business Operations</p></div>
-    <span class="role">Chuẩn hóa quy trình</span>
-  </div>
-  <div class="parts"><a href="#ls-1">Tóm tắt</a><a href="#ls-2">Bối cảnh</a><a href="#ls-3">Phân tích & phương án</a><a href="#ls-4">Thiết kế</a><a href="#ls-5">Lộ trình & đo lường</a></div>
-
-  <div class="exec" id="ls-1">
-    <div><b>Vấn đề</b><p>Order phiên live, xếp lịch và đối soát sau phiên chưa có mốc chung giữa brand, Growth, team live, Kế toán và cộng tác viên. Rủi ro: thiếu người, trùng lịch, trễ hạn, sai lệch quỹ lương và doanh thu.</p></div>
-    <div><b>Giải pháp</b><p>Bộ quy trình v2.0–v3.0 với mốc cố định trong tháng, thêm bước nghiệm thu – đối soát; tài liệu hóa luật xếp lịch tự động và hướng dẫn sử dụng cho từng vai trò.</p></div>
-    <div><b>Kết quả</b><p>Quy trình ban hành v3.0 ngày 30/10/2026 sau khi Kế toán thống nhất cách đối soát với cộng tác viên. Bộ tài liệu đặt trong một mục lục chung trên Lark.</p></div>
-  </div>
-
-  <h3 id="ls-2">Bối cảnh: bán hàng qua livestream ở hai thành phố</h3>
-  <p>UpBase có phòng live tại Hà Nội và TP.HCM, hơn 100 cộng tác viên dẫn live. Brand đặt số giờ live mỗi tháng; Growth lập order; team livestream xếp phiên và người; sau phiên, số giờ và doanh số được đối soát với brand (để thu tiền) và với cộng tác viên (để trả lương).</p>
-
-  <h3 id="ls-3">Phân tích: tài liệu cũ không còn khớp hệ thống</h3>
-  <div class="cols">
-    <div>
-      <ul>
-        <li>Logic xếp lịch tự động đã đổi ở nhiều điểm từ 20/10, nhưng tài liệu hướng dẫn vẫn mô tả bản cũ.</li>
-        <li>Quy trình v1.0 chưa có bước nghiệm thu – đối soát, nên mỗi bên chốt số theo cách riêng.</li>
-        <li>Không có mốc chung: brand gửi order bổ sung bất kỳ lúc nào, cộng tác viên không biết hạn chốt lịch.</li>
-      </ul>
-      <h4>Quyết định chính</h4>
-      <div class="tw"><table class="stack">
-        <thead><tr><th>Câu hỏi</th><th>Đã chọn</th><th>Lý do</th></tr></thead>
-        <tbody>
-          <tr><td>Viết lại hay vá tài liệu cũ</td><td>Viết lại, đọc thẳng logic đang chạy trên database</td><td>Tài liệu phải khớp hệ thống tại một ngày chốt</td></tr>
-          <tr><td>Một quy trình lớn hay nhiều quy trình con</td><td>5 quy trình con + 1 mục lục</td><td>Mỗi bên chỉ đọc phần của mình</td></tr>
-          <tr><td>Khu vực của một phiên xác định theo gì</td><td>Theo phòng live, không theo cờ cấu hình</td><td>Hệ thống đã bỏ qua cờ từ 22/10; tài liệu ghi đúng như vậy</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-    <div class="panel">
-      <h4>Các mốc hệ thống trong một tháng</h4>
-      <div class="cal" id="cal"></div>
-      <div class="key"><span><i style="background:var(--ink)"></i>Growth gửi kế hoạch (18–22)</span><span><i style="background:var(--brick);border-color:var(--brick)"></i>Xếp lịch (23–25)</span><span><i style="background:var(--brickbg);border-color:var(--brick)"></i>Cộng tác viên chốt lịch (trước 27)</span><span><i style="border-width:2px"></i>Chốt nghiệm thu (mùng 2 tháng sau)</span></div>
-    </div>
-  </div>
-
-  <h3 id="ls-4">Thiết kế: bộ quy trình con, phân vai và luật xếp lịch</h3>
-  <div class="cols">
-    <div>
-      <h4>Bộ tài liệu</h4>
-      <ul>
-        <li>Order phiên live hằng tháng; order bổ sung</li>
-        <li>Đăng ký lịch rảnh của cộng tác viên</li>
-        <li>Nghiệm thu và đối soát với brand; với cộng tác viên ngoài bằng biên bản</li>
-        <li>Luật xếp lịch theo khu vực Hà Nội / TP.HCM</li>
-        <li>Hướng dẫn sử dụng cho quản lý live và cho cộng tác viên trên điện thoại</li>
-      </ul>
-      <h4>Luật xếp lịch, đã tài liệu hóa</h4>
-      <ul>
-        <li>Số phiên cần xếp = giờ order ÷ 3, làm tròn xuống</li>
-        <li>Thứ tự ngày: ngày đôi → ngày 15 → ngày 25 → các ngày trước 16 → còn lại; rải đều mỗi ngày một khung</li>
-        <li>Luật cứng: không trùng giờ, giới hạn ca mỗi ngày, không ca đêm nối ca sáng, tối đa 6 phiên một gian hàng mỗi ngày</li>
-      </ul>
-    </div>
-    <div class="tw"><table class="stack">
-      <thead><tr><th>Bên</th><th>Trách nhiệm chính</th></tr></thead>
-      <tbody>
-        <tr><td>Brand</td><td>Duyệt kế hoạch, tạo order bổ sung, nghiệm thu số liệu</td></tr>
-        <tr><td>Account</td><td>Đầu mối với brand</td></tr>
-        <tr><td>Growth</td><td>Lập order tháng, điều phối giữa brand và team live</td></tr>
-        <tr><td>Livestream Manager</td><td>Phân bổ nhân sự, chạy xếp lịch</td></tr>
-        <tr><td>Kế toán</td><td>Thống nhất đối soát, quỹ lương cộng tác viên</td></tr>
-        <tr><td>Cộng tác viên</td><td>Đăng ký lịch rảnh, chốt lịch, xác nhận nghiệm thu</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <h3 id="ls-5">Cách đo hiệu quả quy trình</h3>
-  <div class="tw"><table class="metric stack">
-    <thead><tr><th>Chỉ số (đề xuất)</th><th>Cách tính</th><th>Nguồn</th><th>Khi nào đo</th></tr></thead>
-    <tbody>
-      <tr><td>Xếp lịch đúng hạn</td><td>Số order tháng được xếp xong trước ngày 25 ÷ tổng order</td><td>Hệ thống xếp lịch</td><td>Hằng tháng</td></tr>
-      <tr><td>Phiên thiếu người</td><td>Số phiên chưa đủ cộng tác viên sau ngày 27</td><td>Hệ thống xếp lịch</td><td>Hằng tháng</td></tr>
-      <tr><td>Nghiệm thu đúng mốc</td><td>Số brand chốt nghiệm thu trước mùng 2 ÷ tổng brand</td><td>Biên bản nghiệm thu</td><td>Đầu tháng</td></tr>
-      <tr><td>Chênh lệch đối soát</td><td>Số phiên có số giờ lệch giữa hệ thống và xác nhận của cộng tác viên</td><td>Bảng đối soát</td><td>Đầu tháng</td></tr>
-    </tbody>
-  </table></div>
-  <div class="bank"><b>Nếu ở ngân hàng</b><ul><li>Mốc chốt cố định trong tháng và bước đối soát hai bên giống quy trình đối soát giao dịch với đối tác thanh toán.</li><li>Viết lại tài liệu từ logic đang chạy là việc BA làm khi hệ thống core thay đổi mà tài liệu không theo kịp.</li></ul></div>
-</div></section>
-
-<!-- ================= CASE 4 ================= -->
-<section class="band dossier" id="survey" style="background:var(--panel)"><div class="wrap">
-  <div class="case-h">
-    <div><h2>Khảo sát 123 người làm vận hành: sự ủng hộ của tổ chức quyết định việc dùng hệ thống</h2>
-    <p class="small">Khóa luận tốt nghiệp · 11–12/2026 · Data Analysis, mô hình UTAUT</p></div>
-    <span class="role">Phân tích dữ liệu</span>
-  </div>
-  <div class="parts"><a href="#da-1">Tóm tắt</a><a href="#da-2">Bối cảnh</a><a href="#da-3">Phân tích</a><a href="#da-4">Hàm ý thiết kế</a><a href="#da-5">Áp dụng & đo lường</a></div>
-
-  <div class="exec" id="da-1">
-    <div><b>Câu hỏi</b><p>Điều gì làm nhân sự vận hành thương mại điện tử muốn dùng một hệ thống quản trị chiến dịch trong 3 tháng tới?</p></div>
-    <div><b>Cách làm</b><p>Khảo sát định lượng 151 phiếu, giữ 123 phiếu hợp lệ; kiểm định 4 yếu tố của mô hình UTAUT bằng SPSS.</p></div>
-    <div><b>Kết quả</b><p>Chỉ ảnh hưởng xã hội có ý nghĩa (Beta 0,431; p &lt; 0,001). Mô hình giải thích 60,7% biến thiên ý định sử dụng.</p></div>
-  </div>
-
-  <h3 id="da-2">Bối cảnh: hệ thống tốt vẫn có thể không ai dùng</h3>
-  <p>Lark Base cũ của đội Campaign bị bỏ dùng dù có đủ chức năng. Trước khi pilot Campaign Hub, tôi muốn biết yếu tố nào thật sự khiến người làm vận hành chịu dùng một hệ thống mới. Tôi dùng mô hình UTAUT (Venkatesh và cộng sự, 2003) với 4 yếu tố: hiệu quả kỳ vọng, nỗ lực kỳ vọng, ảnh hưởng xã hội, điều kiện thuận lợi.</p>
-
-  <h3 id="da-3">Phân tích: làm sạch theo luật ghi trước, báo cáo cả phần không như kỳ vọng</h3>
-  <div class="cols">
-    <div>
-      <ul>
-        <li>Bảng hỏi 19 câu, thang 5 mức, có câu sàng lọc và câu kiểm tra chú ý.</li>
-        <li>Độ tin cậy Cronbach’s alpha 0,845–0,901 cho 5 thang đo; không câu nào bị loại.</li>
-        <li>EFA: KMO 0,947. Theo tiêu chí eigenvalue chỉ ra 2 nhân tố; ép 4 nhân tố thì tách đúng lý thuyết nhưng giá trị phân biệt yếu. Tôi báo cáo cả hai.</li>
-        <li>Hồi quy bội, hồi quy phân cấp có biến kiểm soát, t-test và ANOVA theo nhóm.</li>
-      </ul>
-      <div class="funnel" aria-label="Làm sạch dữ liệu">
-        <div><span class="bar" style="width:min(100%,302px)"></span><span>151 phiếu thu về</span></div>
-        <div><span class="bar" style="width:min(87%,264px)"></span><span>−19 không làm vận hành</span></div>
-        <div><span class="bar" style="width:min(82%,248px)"></span><span>−7 sai câu kiểm tra, −2 chọn một mức</span></div>
-        <div><span class="bar keep" style="width:min(81%,246px)"></span><span><b>123 hợp lệ (81,5%)</b></span></div>
-      </div>
-    </div>
-    <div>
-      <div class="panel beta" style="background:var(--bg)">
-        <h4>Hệ số Beta chuẩn hóa lên ý định sử dụng</h4>
-        <div id="beta"></div>
-        <p class="small" style="margin:6px 0 0">R² = 0,607 (hiệu chỉnh 0,594), F(4, 118) = 45,62, p &lt; 0,001. VIF 2,0–3,1. Đỏ: có ý nghĩa ở mức 5%.</p>
-      </div>
-      <h4>Hạn chế tôi ghi rõ</h4>
-      <ul>
-        <li>Kiểm tra Harman: một nhân tố giải thích 54,5% phương sai, vượt ngưỡng 50%, nên có thể có sai lệch do cùng một bảng hỏi.</li>
-        <li>Nhân sự UpBase có ý định cao hơn nơi khác (4,10 so với 3,63), nhưng đây là khác biệt mô tả, không phải quan hệ nhân quả.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 id="da-4">Hàm ý: triển khai hệ thống là việc của lãnh đạo, không chỉ của tính năng</h3>
-  <p>Vì ảnh hưởng xã hội là yếu tố duy nhất có ý nghĩa, kế hoạch pilot Campaign Hub cần Lead trực tiếp yêu cầu dùng, dùng app trong họp tuần và ngừng nhận báo cáo qua sheet cho các brand pilot. Đây cũng là lý do Gate 3 ghi rõ “ngừng nhập sheet cho 4 brand pilot”.</p>
-
-  <h3 id="da-5">Áp dụng và đo lường</h3>
-  <div class="tw"><table class="metric stack">
-    <thead><tr><th>Việc (đề xuất)</th><th>Chỉ số</th><th>Khi nào đo</th></tr></thead>
-    <tbody>
-      <tr><td>Lead họp tuần trên app</td><td>Số cuộc họp tuần dùng màn hình app thay sheet</td><td>Hằng tuần trong pilot</td></tr>
-      <tr><td>Ngừng nhận báo cáo sheet cho brand pilot</td><td>Số báo cáo còn gửi qua sheet</td><td>Hằng tuần</td></tr>
-      <tr><td>Đo lại ý định sau pilot</td><td>Điểm trung bình 3 câu ý định sử dụng, cùng thang đo</td><td>Sau 1 tháng pilot</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="band" id="skills"><div class="wrap">
-  <h2>Kỹ năng, kèm chỗ tôi đã dùng</h2>
-  <div class="tw"><table class="stack">
-    <thead><tr><th>Nhóm</th><th>Kỹ năng</th><th>Bằng chứng</th></tr></thead>
-    <tbody>
-      <tr><td>Business Analysis</td><td>Thu thập yêu cầu, BRD, SRS, User Story, Acceptance Criteria, business rule</td><td>Campaign Hub, Outright; hệ thống thu chi nội bộ (Big Lead, 05–07/2026)</td></tr>
-      <tr><td>Phân tích nguyên nhân</td><td>As-is, root cause, so sánh phương án theo tiêu chí</td><td>14 brand Campaign; lỗi dư nợ Outright</td></tr>
-      <tr><td>Mô hình hóa</td><td>BPMN, flowchart, RACI, Operation Journey, ERD</td><td>Quy trình Campaign v1.0; 59 tính năng Outright; bộ quy trình Livestream</td></tr>
-      <tr><td>Thiết kế giải pháp</td><td>Wireframe, phân quyền theo vai trò, luồng duyệt nhiều cấp</td><td>Phân quyền 5 vai trò; chuỗi duyệt 4 cấp</td></tr>
-      <tr><td>Kiểm thử</td><td>Test scenario, checklist, UAT trên môi trường Preview</td><td>Duyệt từng bản phát hành Campaign Hub</td></tr>
-      <tr><td>Dữ liệu</td><td>Excel, SQL cơ bản, Power BI, SPSS</td><td>Khảo sát 123 phiếu; rà dữ liệu PO</td></tr>
-      <tr><td>Quản lý dự án</td><td>Backlog, roadmap theo gate, SDLC, Agile/Scrum</td><td>Roadmap 8 tuần, 4 gate của Campaign Hub</td></tr>
-      <tr><td>Công cụ</td><td>Lark (Docs, Base, Wiki, Approval), Figma, Trello, MS Project, Claude/ChatGPT</td><td>Toàn bộ tài liệu tại UpBase</td></tr>
-    </tbody>
-  </table></div>
-  <h3>Nguyên tắc tôi ghi trong tài liệu thiết kế</h3>
-  <div class="principles">
-    <div><b>Người có thẩm quyền chốt quy tắc</b>Cách tính, ngưỡng cảnh báo, KPI do Lead duyệt. Phần chưa duyệt ghi rõ “tạm tính”.</div>
-    <div><b>Con số đến từ công thức</b>AI chỉ tóm tắt và nhắc việc; số do AI ước tính phải ghi là ước tính.</div>
-    <div><b>Sửa dữ liệu trước, dựng app sau</b>App chỉ hiển thị lại số mà dữ liệu nguồn tính.</div>
-    <div><b>Thử nhỏ, rồi nhân rộng</b>Pilot vài brand, chạy song song với cách cũ trước khi bỏ.</div>
-    <div><b>Dữ liệu an toàn trước</b>Bản thử chỉ dùng số giả; khóa bí mật không nằm trong tài liệu.</div>
-    <div><b>Không có số thì nói là không có</b>Hiện “Chưa có dữ liệu” thay vì 0, để không ai đọc nhầm.</div>
-  </div>
-</div></section>
-
-<footer class="band" id="contact"><div class="wrap">
-  <div class="cols">
-    <div>
-      <h2>Đang tìm vị trí Business Analyst</h2>
-      <p>Sinh viên năm cuối Quản trị Kinh doanh Số, Đại học Kinh tế Quốc dân. GPA 3,45/4,00 · IELTS 6.5. Quan tâm đặc biệt tới ngân hàng số.</p>
-    </div>
-    <div class="contact">huyhoang123ct@gmail.com<br>Hà Nội, Việt Nam</div>
-  </div>
-</div></footer>
-
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stops=[
-  ["1","Hiện trạng","Nhật ký vận hành, dữ liệu, phỏng vấn",["VT","CH","OR","LS","DA"],["CH","OR"]],
-  ["2","Nguyên nhân gốc","Gom điểm nghẽn, tìm lỗi dữ liệu",["VT","CH","OR","DA"],["CH","OR"]],
-  ["3","Quy trình","Bước, người làm, SLA, RACI",["VT","CH","OR","LS"],["VT","LS"]],
-  ["4","Đặc tả","BRD, SRS, business rule, phân quyền",["VT","CH","OR"],["VT","CH","OR"]],
-  ["5","Thiết kế & test","Wireframe, kiểm thử bản Preview",["VT","CH","OR"],["VT","CH"]],
-  ["6","Pilot & đo","Chạy thử, khảo sát, đo kết quả",["CH","LS","DA"],["DA"]]
-];
-document.getElementById('stops').innerHTML=stops.map(([n,t,d,tags,on])=>`<div class="stop"><div class="dot">${n}</div><b>${esc(t)}</b><em>${esc(d)}</em><div class="tags">${tags.map(g=>`<span class="tag${on.includes(g)?' on':''}">${g}</span>`).join('')}</div></div>`).join('');
-
-
-const days=[];
-for(let d=14;d<=30;d++){let c='';if(d>=18&&d<=22)c='p';else if(d>=23&&d<=25)c='x';else if(d===26)c='c';days.push(`<div class="${c}">${d}</div>`)}
-days.push('<div>1</div>','<div class="n">2</div>');
-document.getElementById('cal').innerHTML=days.join('');
-
-const beta=[["Ảnh hưởng xã hội",0.431,"< 0,001",1],["Nỗ lực kỳ vọng",0.154,"0,062",0],["Điều kiện thuận lợi",0.150,"0,114",0],["Hiệu quả kỳ vọng",0.141,"0,106",0]];
-document.getElementById('beta').innerHTML=beta.map(([n,b,p,s])=>`<div class="row${s?' sig':''}"><span>${esc(n)}</span><span class="track"><span class="fill" style="width:${(b/0.5*100).toFixed(1)}%"></span></span><span class="v">${b.toFixed(3).replace('.',',')} · p ${esc(p)}</span></div>`).join('');
-}
-</script>
+    </section>
+  </main>
+  <footer>© 2026 Giáp Huy Hoàng</footer>
 </body>
 </html>
