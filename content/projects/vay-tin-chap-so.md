@@ -8,7 +8,7 @@ tag_style: bank
 role: Business Analyst
 period: 12/2026
 org:
-result: Bộ hồ sơ BA trọn vẹn: sơ đồ quy trình, **BRD 22 yêu cầu**, **15 user story** trên Jira, **30 test case** UAT.
+result: Bộ hồ sơ BA trọn vẹn: sơ đồ quy trình, **BRD 22 yêu cầu chức năng**, **15 user story** trên Jira, **30 test case** UAT.
 cover: assets/img/vay-tin-chap-so/cover.png
 cover_alt: Wireframe màn đề nghị vay chính thức
 tools: BPMN 2.0 (draw.io) | Jira | Confluence | Word | Excel
@@ -35,18 +35,18 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 
 **3. Yêu cầu và backlog.** BRD gồm 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ và 15 chỉ số đo. Tôi chia thành 15 user story (yêu cầu viết từ góc nhìn người dùng, kèm tiêu chí nghiệm thu), nhập vào Jira và lập Sprint 1.
 
-![Backlog trên Jira.](assets/img/vay-tin-chap-so/jira-backlog.png)
+![Một user story trên Jira: tiêu chí nghiệm thu dạng Given–When–Then và dòng truy vết tới yêu cầu, quy tắc nghiệp vụ.](assets/img/vay-tin-chap-so/jira-story.png)
 
 **4. Wireframe và kiểm thử.** Wireframe 8 màn bấm thử được, mỗi màn có trạng thái chờ và lỗi. 30 test case UAT (kiểm thử chấp nhận) phủ cả 15 story, gồm 13 luồng lỗi như sai OTP hay CIC không phản hồi.
 
-![Màn đồng ý: từng mục tách riêng, không chọn sẵn.](assets/img/vay-tin-chap-so/wireframe-dong-y.png)
+![Màn thông tin (bước 3/4): dữ liệu điền sẵn có nút sửa, tách khỏi phần khách cần bổ sung; thông tin cá nhân được che.](assets/img/vay-tin-chap-so/wireframe-dong-y.png)
 
 ## Kết quả và sản phẩm
 - Sơ đồ quy trình, BRD (Word và Confluence), backlog Jira, wireframe 8 màn, 30 test case, deck 10 slide.
 - Giới hạn: quy trình hiện tại chỉ dựa trên nguồn công khai; các ngưỡng và mục tiêu chỉ số do tôi đặt; bộ test chưa chạy.
 - AI (Claude, Codex) soạn nháp và dựng wireframe, deck theo đặc tả của tôi; tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.
 
-![BRD trên Confluence, có nhúng backlog Jira.](assets/img/vay-tin-chap-so/confluence-brd.png)
+![BRD trên Confluence, bản 1.2.](assets/img/vay-tin-chap-so/confluence-brd.png)
 
 ## Điều tôi học được
 - Mỗi đề xuất cần một câu "ngân hàng phải chịu gì", nếu không nó chỉ là danh sách mong muốn.

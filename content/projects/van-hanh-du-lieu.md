@@ -5,9 +5,9 @@ slug: van-hanh-du-lieu
 order: 4
 tag: Vận hành · Dữ liệu
 tag_style: default
-role: Vận hành, phân tích dữ liệu
+role: Chuẩn hóa quy trình, đối soát số liệu
 org: UpBase, khoá luận
-period: 2026
+period: 09–12/2026
 result: Quy trình livestream v3.0 ban hành 10/2026, **6 bên** cùng đối soát cuối tháng; SQL đối chiếu 3 nguồn; khảo sát **123 phiếu**.
 cover: assets/img/van-hanh-du-lieu/cover.svg
 cover_alt: Minh họa đối soát, đối chiếu SQL từ ba nguồn và khảo sát

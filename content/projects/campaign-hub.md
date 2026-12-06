@@ -25,7 +25,7 @@ Mỗi chiến dịch cho brand cần 4–5 đội cùng làm, đi từ đăng k�
 Trưởng nhóm phải đọc báo cáo dài mới biết chiến dịch nào lệch kế hoạch, thường khi đã muộn. Ai có link là xem được hết.
 
 ## Cách tôi làm
-**1. Chuẩn hóa trước khi số hóa.** Từ tài liệu quy trình và file mẫu của các đội, tôi viết BRD, SRS và tiêu chí nghiệm thu cho từng module, tổng cộng hơn 30 tài liệu nghiệp vụ, trưởng nhóm duyệt ở từng cổng. Quy trình chốt 7 giai đoạn; 13 loại chiến dịch gắn với thư viện 266 đầu việc, checklist tự sinh khi kick off.
+**1. Chuẩn hóa trước khi số hóa.** Từ tài liệu quy trình và file mẫu của các đội, tôi viết BRD, SRS và tiêu chí nghiệm thu cho từng module; trưởng nhóm duyệt ở từng cổng. Quy trình chốt 7 giai đoạn; 13 loại chiến dịch gắn với thư viện 266 đầu việc, checklist tự sinh khi kick off.
 
 **2. Duyệt và trả lại có kiểm soát.** Chỉ trưởng nhóm và người phụ trách được đưa chiến dịch lùi bước, mỗi lần một bước và bắt buộc ghi lý do. Chiến dịch đang chạy thì chỉ tạm hoãn hoặc hủy. Logic này giống luồng trả hồ sơ tín dụng: ai được trả, trả mấy bước, vì sao.
 
