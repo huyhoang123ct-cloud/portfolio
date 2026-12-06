@@ -185,9 +185,16 @@ footer { padding: 20px; color: var(--muted-fg); font-size: 13px; text-align: cen
 .prose img { max-width: 100%; height: auto; }
 .prose figcaption { color: var(--muted-fg); }
 .table-wrap { max-width: 100%; overflow-x: auto; }
-.prose table { border-collapse: collapse; background: var(--card); }
-.prose th, .prose td { padding: 8px 12px; text-align: left; border: 1px solid var(--border); }
+.prose table { border-collapse: collapse; background: var(--card); font-size: 15px; }
+.prose th, .prose td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
 .prose th { background: var(--muted); }
+.prose .table-wrap + p { margin-top: 8px; color: var(--muted-fg); font-size: 15px; }
 
 .lightbox {
   width: fit-content;

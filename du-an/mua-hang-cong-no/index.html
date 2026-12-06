@@ -36,20 +36,38 @@
       <h1>Mua hàng – công nợ</h1>
       <p class="role">Hạn mức tín dụng và duyệt nhiều cấp</p>
       <p class="project-meta"><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></p>
-
+      <p class="project-meta">Công cụ: Lark Base · Lark Docs, Sheets · Lark Whiteboard · Wireframe HTML</p>
 
     </div>
   </header>
   <div class="wrap block prose"><h2>Tóm tắt 30 giây</h2>
-<p>Nội dung đang cập nhật.</p>
+<div class="grid grid-three"><p class="summary-item"><strong>Bài toán:</strong> Phân hệ mua hàng sắp được xây, nhưng tài liệu quy trình, tài liệu giải pháp và dữ liệu thật chưa ai kiểm xem có khớp nhau không.</p>
+<p class="summary-item"><strong>Tôi làm:</strong> Đọc hết tài liệu và cấu trúc dữ liệu, gộp thành một tài liệu nguồn, đặc tả tính năng, chuỗi duyệt nhiều cấp, phân quyền và wireframe.</p>
+<p class="summary-item"><strong>Kết quả:</strong> Khoảng 10 điểm lệch được nêu trước khi xây, trong đó có nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.</p></div>
 <h2>Bài toán</h2>
-<p>Nội dung đang cập nhật.</p>
+<p>Với một số brand, công ty mua đứt hàng rồi tự bán, nên gánh tồn kho và công nợ. Brand cho công ty nợ tới một hạn mức tín dụng; mỗi đợt nhập làm tăng dư nợ.</p>
+<p>Quy trình có ba giai đoạn: lập kế hoạch nhập, đặt hàng, đối chiếu hàng nhận với hóa đơn rồi thanh toán. Tài liệu do nhiều người viết ở nhiều thời điểm. Câu hỏi cho tôi: đã đủ để xây chưa, còn thiếu gì?</p>
 <h2>Cách tôi làm</h2>
-<p>Nội dung đang cập nhật.</p>
+<p><strong>1. Đọc đủ rồi mới kết luận.</strong> Tôi đọc ba tài liệu gốc kèm mọi bình luận và năm sơ đồ liên kết, rồi so với cấu trúc bảng dữ liệu thật (chỉ đọc). Tài liệu tổng hợp có cột &quot;trạng thái đọc&quot; cho từng nguồn, để người đọc biết phần nào đã kiểm.</p>
+<p><strong>2. Tách &quot;đã kiểm&quot; và &quot;nghi vấn&quot;.</strong> Bảng đơn mua lưu mỗi dòng là một mặt hàng nhưng cột tiền chứa giá trị cả đơn. Nếu công thức cộng theo dòng, dư nợ bị tính gấp nhiều lần và cảnh báo vượt hạn mức bật sai. Vì mới đọc từ cấu trúc, tôi ghi đây là nghi vấn cần xác nhận trên dữ liệu, kèm đề xuất tách đơn thành đầu phiếu và dòng hàng.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Cách lưu</th><th scope="col">Đơn</th><th scope="col">Dòng hàng</th><th scope="col">Dư nợ tính ra</th></tr></thead><tbody><tr><td>Hiện tại</td><td>1 đơn, giá trị 100</td><td>3 dòng, mỗi dòng ghi 100</td><td>300</td></tr><tr><td>Đề xuất</td><td>Đầu phiếu ghi 100</td><td>3 dòng: 40, 35, 25</td><td>100</td></tr></tbody></table></div>
+<p>Số giả, đơn vị tùy ý.</p>
+<p><strong>3. Đặt lại thứ tự kiểm soát.</strong> Một bình luận của tài chính cho thấy sơ đồ ngược thực tế: đặt hàng rồi mới kiểm hạn mức thì phải hủy đơn khi vượt. Tôi đề xuất kiểm hạn mức trước khi đặt hàng và thêm bước đối chiếu giá vốn theo hóa đơn.</p>
+<p><strong>4. Đặc tả và wireframe.</strong> 59 tính năng; chuỗi duyệt nhiều cấp, từ chối ở cấp nào cũng trả về người lập kèm lý do; ma trận phân quyền. Luồng tạo đơn tự động sang phần mềm bán hàng chống tạo trùng: gọi lại nhiều lần vẫn chỉ ra một đơn. Wireframe qua nhiều vòng góp ý.</p>
 <h2>Kết quả và sản phẩm</h2>
-<p>Nội dung đang cập nhật.</p>
+<ul>
+<li>Một tài liệu nguồn thay cho ba tài liệu và nhiều sơ đồ rời.</li>
+<li>Khoảng 10 điểm lệch và việc còn mở: lệch giữa tài liệu, lệch với dữ liệu thật, nghi vấn công thức, thông tin tích hợp còn thiếu.</li>
+<li>Đặc tả 59 tính năng, chuỗi duyệt, phân quyền, wireframe.</li>
+<li>Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai. Tài liệu nội bộ không đưa lên đây.</li>
+</ul>
 <h2>Điều tôi học được</h2>
-<p>Nội dung đang cập nhật.</p></div>
+<ul>
+<li>Đọc hết, kể cả bình luận, trước khi kết luận: phát hiện về thứ tự kiểm hạn mức nằm trong một bình luận.</li>
+<li>Ghi rõ đâu là nghi vấn cho tới khi xác nhận trên dữ liệu.</li>
+<li>Sửa cấu trúc dữ liệu trước, dựng app sau.</li>
+<li>Logic này gần với ngân hàng: hạn mức và dư nợ, duyệt nhiều cấp kiểu người lập – người duyệt, đối chiếu đơn – phiếu nhận – hóa đơn trước khi chi tiền.</li>
+</ul></div>
 </article>
 
 <section class="block related">
