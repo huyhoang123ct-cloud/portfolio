@@ -131,16 +131,19 @@ class Page:
         caption, url = match.groups()
         href, target = self.link(url)
         dimensions = ""
+        figure_class = ""
         if target and target.suffix.lower() == ".png":
             with target.open("rb") as image:
                 header = image.read(24)
             if len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR":
                 width, height = struct.unpack(">II", header[16:24])
                 dimensions = f' width="{width}" height="{height}"'
+                if height > width:
+                    figure_class = ' class="portrait"'
             else:
                 self.warn(f"không đọc được kích thước PNG: {url}")
         return (
-            f'<figure><a href="{href}"><img src="{href}" loading="lazy"{dimensions} '
+            f'<figure{figure_class}><a href="{href}"><img src="{href}" loading="lazy"{dimensions} '
             f'alt="{escape(caption)}"></a><figcaption>{self.inline(caption)}</figcaption></figure>'
         )
 
@@ -275,7 +278,8 @@ def tag_html(data):
 
 
 def project_meta(data):
-    return escape(" · ".join(data[key] for key in ("role", "org", "period") if data.get(key)))
+    parts = [escape(data[key]) for key in ("role", "org", "period") if data.get(key)]
+    return " · ".join(f'<span class="nowrap">{part}</span>' for part in parts)
 
 
 def project_card(page, project, compact=False):

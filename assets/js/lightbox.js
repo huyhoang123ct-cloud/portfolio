@@ -11,8 +11,23 @@ if (figures.length && typeof HTMLDialogElement !== "undefined" && HTMLDialogElem
   closeButton.setAttribute("aria-label", "Đóng");
   closeButton.textContent = "×";
 
+  const zoomButton = document.createElement("button");
+  zoomButton.type = "button";
+  zoomButton.className = "btn btn-ghost";
+  zoomButton.textContent = "Kích thước gốc";
+  zoomButton.setAttribute("aria-pressed", "false");
+
+  const actions = document.createElement("div");
+  actions.className = "lightbox-actions";
+  actions.append(zoomButton, closeButton);
+
+  const viewport = document.createElement("div");
+  viewport.className = "lightbox-view";
+  viewport.tabIndex = 0;
+
   const preview = document.createElement("img");
-  dialog.append(closeButton, preview);
+  viewport.append(preview);
+  dialog.append(actions, viewport);
   document.body.append(dialog);
 
   let opener;
@@ -30,11 +45,17 @@ if (figures.length && typeof HTMLDialogElement !== "undefined" && HTMLDialogElem
     });
   });
 
+  zoomButton.addEventListener("click", () => {
+    const zoomed = viewport.classList.toggle("is-zoomed");
+    zoomButton.setAttribute("aria-pressed", String(zoomed));
+  });
   closeButton.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    viewport.classList.remove("is-zoomed");
+    zoomButton.setAttribute("aria-pressed", "false");
     preview.removeAttribute("src");
     opener?.focus();
   });
