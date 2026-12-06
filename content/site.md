@@ -23,5 +23,5 @@ projects_note: Xếp theo mức gần với nghiệp vụ ngân hàng
 ## Dữ liệu và công cụ
 - SQL (truy vấn chỉ đọc)
 - Excel: Pivot, XLOOKUP, SUMIFS
-- SPSS, Power BI cơ bản
+- SPSS
 - draw.io, Lark
