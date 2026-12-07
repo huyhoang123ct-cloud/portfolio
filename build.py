@@ -339,11 +339,12 @@ class Page:
         body = "\n".join(lines)
         plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", body))
         plain = re.sub(r"(?m)^:::nhung\s+([^=\n]+)=.*$", r"\1", plain)
-        plain = re.sub(r"(?m)^(?::::truoc-sau|```[a-zA-Z0-9_-]*)$", "", plain)
+        plain = re.sub(r"(?m)^(?::::truoc-sau|:::xem-them|:::|```[a-zA-Z0-9_-]*)$", "", plain)
         if len(re.findall(r"\b\w+(?:[./–-]\w+)*\b", plain)) > 650:
             self.warn("phần thân vượt 650 chữ")
-        if len(IMAGE.findall(CODE_BLOCK.sub("", body))) > 8:
-            self.warn("phần thân có hơn 8 ảnh")
+        visible = re.sub(r"(?ms)^:::xem-them$.*?^:::$", "", CODE_BLOCK.sub("", body))
+        if len(IMAGE.findall(visible)) > 5:
+            self.warn("phần thân có hơn 5 ảnh hiện sẵn; đưa phần còn lại vào khối :::xem-them")
 
         output = []
         for title, block in chunks:
@@ -364,17 +365,34 @@ class Page:
         return "\n".join(output)
 
     def evidence(self, lines):
-        images = [IMAGE.fullmatch(line.strip()) for line in lines if line.strip()]
-        if not all(images):
+        lines = [line.strip() for line in lines if line.strip()]
+        extra = []
+        if ":::xem-them" in lines:
+            start = lines.index(":::xem-them")
+            end = lines.index(":::", start) if ":::" in lines[start:] else len(lines)
+            if end == len(lines):
+                self.warn("thiếu dòng đóng ::: cho khối xem thêm")
+            extra = lines[start + 1:end]
+            lines = lines[:start] + lines[end + 1:]
+        images = [IMAGE.fullmatch(line) for line in lines]
+        more = [IMAGE.fullmatch(line) for line in extra]
+        if not all(images) or not all(more):
             self.warn("mục Bằng chứng chỉ chấp nhận mỗi dòng một ảnh")
         images = [image for image in images if image]
+        more = [image for image in more if image]
         if not 3 <= len(images) <= 4:
-            self.warn("mục Bằng chứng cần 3–4 ảnh")
-        if any(len(image[1]) > 140 for image in images):
+            self.warn("mục Bằng chứng cần 3–4 ảnh hiện sẵn")
+        if any(len(image[1]) > 140 for image in images + more):
             self.warn("chú thích ảnh Bằng chứng dài quá 140 ký tự")
         figures = "".join(self.figure(image, plain_caption=True) for image in images)
-        return f'<div class="image-grid evidence-grid">{figures}</div>'
-
+        output = f'<div class="image-grid evidence-grid">{figures}</div>'
+        if more:
+            hidden = "".join(self.figure(image, plain_caption=True) for image in more)
+            output += (
+                f'<details class="more-evidence"><summary>Xem thêm bằng chứng ({len(more)} hình)</summary>'
+                f'<div class="image-grid evidence-grid">{hidden}</div></details>'
+            )
+        return output
 
 def image_dimensions(size):
     return f' width="{size[0]}" height="{size[1]}"' if size else ""

@@ -141,3 +141,13 @@ Hai bảng mẫu tổng hợp theo các mốc thời gian khác nhau.
 ## Điều tôi học được
 Thống nhất mốc ghi nhận trước khi so sánh tổng.
 ```
+
+## Xem thêm bằng chứng
+
+Mỗi trang hiện sẵn tối đa 5 hình (gồm cả cặp trước/sau). Hình còn lại đặt cuối mục `## Bằng chứng`, trong khối thu gọn:
+
+```
+:::xem-them
+![Chú thích](assets/img/<slug>/hinh.png)
+:::
+```

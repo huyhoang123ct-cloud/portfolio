@@ -24,7 +24,9 @@ downloads: BRD (Word)=files/vay-tin-chap-so/brd.docx | Deck (PowerPoint)=files/v
 ![Tôi vẽ BPMN cấp 2 bước thẩm định trên draw.io, gồm luồng tra CIC và mốc báo trễ hạn.](assets/img/vay-tin-chap-so/bpmn-tham-dinh.png)
 ![Tôi viết user story trên Jira, kèm tiêu chí nghiệm thu và liên kết về yêu cầu nghiệp vụ.](assets/img/vay-tin-chap-so/jira-story.png)
 ![Tôi đặc tả màn thông tin, tách dữ liệu có sẵn khỏi phần khách cần bổ sung.](assets/img/vay-tin-chap-so/wireframe-dong-y.png)
+:::xem-them
 ![Tôi tổng hợp và duyệt yêu cầu trong BRD bản 1.2 trên Confluence.](assets/img/vay-tin-chap-so/confluence-brd.png)
+:::
 
 ## Bài toán
 Tin tuyển BA ngân hàng yêu cầu phân tích yêu cầu, mô hình hóa quy trình, giám sát kiểm thử và làm Agile. Tôi chọn một quy trình đủ nhỏ để làm trọn cả bốn: vay tín chấp hoàn toàn trên app, từ lúc mở mục Vay đến lúc nhận tiền.

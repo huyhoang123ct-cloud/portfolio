@@ -24,7 +24,11 @@ downloads:
 ![Tôi đặt luật trả lại: ai được lùi, lùi mấy bước và khi nào phải ghi lý do.](assets/img/campaign-hub/luong-duyet.png)
 ![Tôi kiểm quyền bằng tài khoản đúng vai và so từng kết quả với kỳ vọng.](assets/img/campaign-hub/ma-tran-quyen.png)
 ![Tôi yêu cầu phương án hoàn tác, soát độc lập và duyệt từng lệnh trước khi áp.](assets/img/campaign-hub/kiem-soat-thay-doi-db.png)
+:::xem-them
+![Tôi chia dự án theo cổng duyệt; mỗi cổng có tiêu chí qua cổng.](assets/img/campaign-hub/lo-trinh-cong-duyet.png)
+![Wireframe bảng theo dõi của Lead cho giai đoạn sau pilot: so thực hiện với kế hoạch theo từng chỉ số.](assets/img/campaign-hub/wireframe-bang-lead.png)
 ![Tôi tổ chức tài liệu từ yêu cầu, đặc tả và phiếu việc đến chạy thử và bàn giao.](assets/img/campaign-hub/bo-tai-lieu.png)
+:::
 
 ## Bài toán
 Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo cáo. Quy trình nằm rải rác trên Base đăng ký cũ và nhiều bảng tính. Trưởng nhóm phải đọc báo cáo dài mới thấy việc trễ.
@@ -37,8 +41,6 @@ Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo 
 ## Cách tôi làm
 **1. Chuẩn hóa quy trình.** Tôi viết yêu cầu, đặc tả và tiêu chí nghiệm thu từ tài liệu và file mẫu của các đội. Trưởng nhóm duyệt ở từng cổng. Quy trình có 7 giai đoạn, 13 loại chiến dịch và thư viện 266 đầu việc để tự sinh checklist khi kick off.
 
-![Tôi chia dự án theo cổng duyệt; mỗi cổng có tiêu chí qua cổng.](assets/img/campaign-hub/lo-trinh-cong-duyet.png)
-
 **2. Đặt luật duyệt và trả lại.** Trưởng nhóm và người phụ trách được lùi từng bước, bắt buộc ghi lý do. Chiến dịch đang chạy chỉ được tạm hoãn hoặc huỷ.
 
 **3. Kiểm quyền của 6 vai trò.** Tôi đặt yêu cầu chặn quyền ở database và kiểm từng quyền đọc, thêm, sửa, xoá bằng tài khoản đúng vai.
@@ -46,8 +48,6 @@ Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo 
 **4. Kiểm soát thay đổi.** Một agent viết theo phiếu tôi soạn, agent khác soát. Mỗi thay đổi database có phương án hoàn tác và được thử trong giao dịch luôn huỷ. Tôi duyệt từng lệnh trước khi áp vì môi trường thử và thật dùng chung database.
 
 **5. Chốt phạm vi pilot.** Tôi giữ checklist, duyệt và nhập số dạng bảng. Bảng điều khiển tự động và dữ liệu bán hàng để sau pilot. Màn hình dùng số giả trong lúc chờ phê duyệt dữ liệu.
-
-![Wireframe bảng theo dõi của Lead cho giai đoạn sau pilot: so thực hiện với kế hoạch theo từng chỉ số.](assets/img/campaign-hub/wireframe-bang-lead.png)
 
 ## Kết quả và sản phẩm
 - App chạy trên môi trường thật, đã sẵn sàng pilot với 4 brand; luồng từ đăng ký tới báo cáo chạy được trên app.
