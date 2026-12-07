@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MB và 4 ngân hàng, 2021-2025</title>
+  <link rel="stylesheet" href="plex-fonts.css">
+  <style>
+    :root {
+      --background: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #020617;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --accent: #1E3A8A;
+      --accent-light: #EFF6FF;
+      --font: "IBM Plex Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 16px/1.5 var(--font); }
+    main { max-width: 1328px; margin: 0 auto; padding: clamp(16px, 4vw, 48px); }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.12; letter-spacing: -.035em; }
+    header p { margin-top: 12px; color: var(--muted); }
+    header { margin-bottom: 28px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; min-width: 0; }
+    .filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 24px; padding: 16px; }
+    .filter-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select { color: inherit; font: inherit; font-size: 14px; min-height: 40px; cursor: pointer; }
+    .chip, select { border: 1px solid var(--border); background: var(--card); transition: background-color 200ms, border-color 200ms; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 12px; color: var(--muted); }
+    .chip[aria-pressed="true"] { border-color: var(--bank-color); background: var(--accent-light); color: var(--text); font-weight: 600; }
+    .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; }
+    .chip[aria-pressed="true"]::before { background: var(--bank-color); border-color: var(--bank-color); }
+    .chip:hover, select:hover { border-color: var(--accent); }
+    .chip[aria-disabled="true"] { cursor: default; }
+    select { border-radius: 8px; padding: 6px 10px; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .kpi-heading { margin: 24px 0 10px; font-size: 18px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: 10px; }
+    .kpi { padding: 12px; display: flex; flex-direction: column; }
+    .kpi-label { font-size: 13px; line-height: 1.3; color: var(--muted); font-weight: 600; flex: 1; }
+    .kpi-value { display: block; font-size: clamp(22px, 2.3vw, 31px); font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .kpi-period { color: var(--muted); font-size: 12px; }
+    .charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+    .chart { padding: clamp(12px, 2vw, 20px); }
+    .chart h2 { font-size: 17px; font-weight: 600; line-height: 1.3; margin-bottom: 12px; }
+    .plot { height: 300px; position: relative; }
+    .legend { display: flex; flex-wrap: wrap; gap: 5px 12px; list-style: none; margin: 10px 0 0; padding: 0; color: var(--muted); font-size: 12px; }
+    .legend li { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-mark { width: 9px; height: 9px; border-radius: 2px; background: var(--series-color); }
+    .legend-mark.diamond { transform: rotate(45deg); border-radius: 0; }
+    .legend-mark.line { width: 16px; height: 3px; border-radius: 2px; }
+    .legend-mark.line.thick { height: 5px; }
+    .legend li[hidden] { display: none; }
+    .notice { margin-top: 16px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); margin-top: 28px; padding-top: 16px; color: var(--muted); font-size: 13px; }
+
+    @media (min-width: 900px) {
+      .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpis { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button, select { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MB và 4 ngân hàng, 2021-2025</h1>
+      <p>Số liệu từ báo cáo tài chính hợp nhất đã kiểm toán. Tỉ lệ tự tính.</p>
+    </header>
+
+    <section class="filters panel" aria-label="Bộ lọc">
+      <div>
+        <span class="filter-label" id="bank-label">Ngân hàng</span>
+        <div class="chips" id="banks" role="group" aria-labelledby="bank-label"></div>
+      </div>
+      <div>
+        <label class="filter-label" for="period">Kỳ</label>
+        <select id="period"></select>
+      </div>
+    </section>
+    <section aria-labelledby="kpi-heading" aria-live="polite">
+      <h2 class="kpi-heading" id="kpi-heading"></h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+    <p class="notice" id="chart-error" role="status" hidden>Chưa tải được biểu đồ. Hãy kiểm tra kết nối mạng và tải lại trang.</p>
+    <div class="charts" id="charts"></div>
+
+    <footer>
+      Nguồn: báo cáo tài chính hợp nhất đã kiểm toán 2021-2025 của MB, Vietcombank, Techcombank, ACB, VPBank (số trình bày lại nếu có); CAR từ báo cáo thường niên. Tỉ lệ do tác giả tự tính. Các tỉ lệ trên tài sản, kể cả thu nhập lãi thuần / TS bình quân (xấp xỉ NIM), chia cho tổng tài sản bình quân, không phải tài sản sinh lãi. MB không hợp nhất MBV.
+      <p><a href="../../../du-an/so-sanh-ngan-hang/">← Về trang dự án</a></p>
+    </footer>
+  </main>
+
+  <script src="chart.umd.min.js"></script>
+  <script>
+    const data =
+/*DATA-START*/
+{"years":[2021,2022,2023,2024,2025],"banks":[{"code":"MBB","name":"MB","color":"#1E3A8A","byYear":{"2021":{"roe":0.23626566468435978,"roa":0.023992679630978363,"nim":0.04754381128136962,"cir":0.3351118512562429,"leverage":10.254083092507807,"npl":0.008989113051898881,"coverage":2.6798011649202045,"creditCost":0.024265406464635816,"loanGrowth":0.21876786799415937,"depositGrowth":0.2371099725465324,"roaInterest":0.04754381128136962,"roaNonInterest":0.019480490074452073,"roaOperatingCost":-0.022460637706505717,"roaProvision":-0.014571974367341268,"roaTax":-0.005999009650996344,"car":null},"2022":{"roe":0.25800218646258405,"roa":0.027185078723981376,"nim":0.0539400401292295,"cir":0.32495667884882695,"leverage":9.855623297344044,"npl":0.010923953012229627,"coverage":2.3802743389672716,"creditCost":0.01953013293084631,"loanGrowth":0.2668640597538784,"depositGrowth":0.15314448770082145,"roaInterest":0.0539400401292295,"roaNonInterest":0.014329112724787764,"roaOperatingCost":-0.022184517179264365,"roaProvision":-0.012050371989609263,"roaTax":-0.006849184961162254,"car":0.1153},"2023":{"roe":0.24514954290262655,"roa":0.025161599005249648,"nim":0.046231456611522934,"cir":0.3152437630509172,"leverage":9.92064945340855,"npl":0.016045621100362797,"coverage":1.1698075547357185,"creditCost":0.011360394892193237,"loanGrowth":0.3267101280700132,"depositGrowth":0.27936285832327495,"roaInterest":0.046231456611522934,"roaNonInterest":0.010304494848502805,"roaOperatingCost":-0.017822606085922513,"roaProvision":-0.007274673290024086,"roaTax":-0.006277073078829491,"car":0.1075},"2024":{"roe":0.22093919689779842,"roa":0.02213498441051395,"nim":0.039688608262405764,"cir":0.306916822125954,"leverage":10.121468089078478,"npl":0.016204602921116952,"coverage":0.9224841070215151,"creditCost":0.013802115628072398,"loanGrowth":0.2710241929437947,"depositGrowth":0.2583497546080073,"roaInterest":0.039688608262405764,"roaNonInterest":0.013753799315074441,"roaOperatingCost":-0.016402373900440227,"roaProvision":-0.009236043193309177,"roaTax":-0.005669006073216851,"car":0.118},"2025":{"roe":0.2157115251682553,"roa":0.019954330183288658,"nim":0.03760895967619588,"cir":0.2907412677659578,"leverage":11.054102996772684,"npl":0.012940263235333148,"coverage":0.9374868472605518,"creditCost":0.01477258267239405,"loanGrowth":0.39574894605519767,"depositGrowth":0.2901524237307206,"roaInterest":0.03760895967619588,"roaNonInterest":0.011719815755472351,"roaOperatingCost":-0.014341910706345457,"roaProvision":-0.010015069094798542,"roaTax":-0.00501746544723558,"car":0.11}},"average":{"roe":0.2352136232231248,"roa":0.023685734390802397,"nim":0.04500257519214474,"cir":0.3145940766095798,"leverage":10.241185385822313,"npl":0.01302071066418828,"coverage":1.6179708025810522,"creditCost":0.016746126517628364,"loanGrowth":0.29582303896340867,"depositGrowth":0.24362389938187134,"roaInterest":0.04500257519214474,"roaNonInterest":0.013917542543657886,"roaOperatingCost":-0.018642409115695657,"roaProvision":-0.010629626387016467,"roaTax":-0.0059623478422881045,"car":0.1127}},{"code":"VCB","name":"Vietcombank","color":"#64748B","byYear":{"2021":{"roe":0.21659868987467343,"roa":0.016063550030969445,"nim":0.030842200386393362,"cir":0.31195365718566737,"leverage":13.496264043013575,"npl":0.006371197800368359,"coverage":4.205153690626957,"creditCost":0.01274974104742912,"loanGrowth":0.14403832444140344,"depositGrowth":0.09999902074729727,"roaInterest":0.030842200386393362,"roaNonInterest":0.01047519944550338,"roaOperatingCost":-0.012889113982962669,"roaProvision":-0.008374529063211473,"roaTax":-0.003990206754753156,"car":0.0931},"2022":{"roe":0.2444157477632626,"roa":0.018532607010934274,"nim":0.032982194272932475,"cir":0.31212737204294166,"leverage":13.197256532408156,"npl":0.0068296668424206895,"coverage":3.1685529461904927,"creditCost":0.00898864580634187,"loanGrowth":0.19184626971957547,"depositGrowth":0.09525436464580131,"roaInterest":0.032982194272932475,"roaNonInterest":0.009190000268672453,"roaOperatingCost":-0.013163096255554835,"roaProvision":-0.005862372281550424,"roaTax":-0.004614118993565399,"car":0.0995},"2023":{"roe":0.22027393494684686,"roa":0.01813160630389532,"nim":0.02934930777391601,"cir":0.32326613858743314,"leverage":12.156413950717306,"npl":0.009804289042328032,"coverage":2.302840866619719,"creditCost":0.003750848399255878,"loanGrowth":0.10941966720266186,"depositGrowth":0.12242299949718628,"roaInterest":0.02934930777391601,"roaNonInterest":0.0077458552777254185,"roaOperatingCost":-0.011991610119975347,"roaProvision":-0.0024797578976922746,"roaTax":-0.0044921887300784875,"car":0.1139},"2024":{"roe":0.1873799033959643,"roa":0.017247367811405,"nim":0.028227920353869788,"cir":0.33578110257769433,"leverage":10.871239348227453,"npl":0.009635678035386086,"coverage":2.233109691812111,"creditCost":0.002437894761702183,"loanGrowth":0.14077900693109419,"depositGrowth":0.08523854885354533,"roaInterest":0.028227920353869788,"roaNonInterest":0.006711212266177177,"roaOperatingCost":-0.011731900474267656,"roaProvision":-0.0016889136028470273,"roaTax":-0.004270950731527283,"car":0.1216},"2025":{"roe":0.16727367395470402,"roa":0.015546269052842504,"nim":0.025958228023427465,"cir":0.3483945993121046,"leverage":10.765933148396309,"npl":0.005777954377664388,"coverage":2.5829191725989458,"creditCost":0.002044487705754353,"loanGrowth":0.15479364230458195,"depositGrowth":0.10422767518504177,"roaInterest":0.025958228023427465,"roaNonInterest":0.00604361775885416,"roaOperatingCost":-0.011149270238565772,"roaProvision":-0.0014099286044216537,"roaTax":-0.0038963778864516945,"car":0.1156}},"average":{"roe":0.20718838998709024,"roa":0.01710428004200931,"nim":0.02947197016210782,"cir":0.32630457394116824,"leverage":12.09742140455256,"npl":0.007683757219633511,"coverage":2.898515273569645,"creditCost":0.005994323544096681,"loanGrowth":0.1481753821198634,"depositGrowth":0.1014285217857744,"roaInterest":0.02947197016210782,"roaNonInterest":0.008033177003386517,"roaOperatingCost":-0.012184998214265256,"roaProvision":-0.003963100289944571,"roaTax":-0.004252768619275204,"car":0.10874}},{"code":"TCB","name":"Techcombank","color":"#A16207","byYear":{"2021":{"roe":0.21707122236400972,"roa":0.036526430058346174,"nim":0.052956002780683666,"cir":0.3013622640948632,"leverage":6.062397606708682,"npl":0.006604093350918039,"coverage":1.6285388822577003,"creditCost":0.008528560047317292,"loanGrowth":0.25156914099313316,"depositGrowth":0.13441236690796135,"roaInterest":0.052956002780683666,"roaNonInterest":0.02058385373895789,"roaOperatingCost":-0.022162137661970567,"roaProvision":-0.005285170577116424,"roaTax":-0.009566118222208393,"car":0.15},"2022":{"roe":0.1970787364946437,"roa":0.03224017466490428,"nim":0.047784658460371256,"cir":0.32134299660689536,"leverage":6.199606920855174,"npl":0.007211495960733058,"coverage":1.5733829496423042,"creditCost":0.0050433191475184784,"loanGrowth":0.21069326566930818,"depositGrowth":0.13868438386634072,"roaInterest":0.047784658460371256,"roaNonInterest":0.016150381674236273,"roaOperatingCost":-0.020545077385036904,"roaProvision":-0.003054666053771152,"roaTax":-0.00809512203089519,"car":null},"2023":{"roe":0.14842664521222368,"roa":0.02349460123512071,"nim":0.035764752604624535,"cir":0.3307896849142305,"leverage":6.383118982573127,"npl":0.011567030816935985,"coverage":1.0214618988078796,"creditCost":0.008350112834719347,"loanGrowth":0.23332302515502665,"depositGrowth":0.2685713656734959,"roaInterest":0.035764752604624535,"roaNonInterest":0.015976565350413148,"roaOperatingCost":-0.01711549426339393,"roaProvision":-0.0050642959535731995,"roaTax":-0.006066926502949837,"car":0.144},"2024":{"roe":0.1561225439781787,"roa":0.023803900193631166,"nim":0.0388430132195668,"cir":0.3270824675092658,"leverage":6.630970755679055,"npl":0.011240334646645372,"coverage":1.1394058415953132,"creditCost":0.007097379637605799,"loanGrowth":0.21803766411565376,"depositGrowth":0.17316552171745608,"roaInterest":0.0388430132195668,"roaNonInterest":0.012560910228919728,"roaOperatingCost":-0.01681332212118838,"roaProvision":-0.004465719416463237,"roaTax":-0.0063209817172037415,"car":0.153},"2025":{"roe":0.1603368836852298,"roa":0.023908582487332665,"nim":0.035147474411545886,"cir":0.30777463482929046,"leverage":6.882386050052124,"npl":0.010680291893277957,"coverage":1.28054376629515,"creditCost":0.00631814768113318,"loanGrowth":0.21511286199543003,"depositGrowth":0.1603307302776277,"roaInterest":0.035147474411545886,"roaNonInterest":0.014035037032107801,"roaOperatingCost":-0.015137129499557912,"roaProvision":-0.004072164421532634,"roaTax":-0.006064635035230476,"car":0.146}},"average":{"roe":0.17580720634685712,"roa":0.027994737727867,"nim":0.042099180295358425,"cir":0.31767040959090903,"leverage":6.431696063173632,"npl":0.009460649333702081,"coverage":1.3286666677196695,"creditCost":0.007067503869658819,"loanGrowth":0.22574719158571036,"depositGrowth":0.17503287368857634,"roaInterest":0.042099180295358425,"roaNonInterest":0.01586134960492697,"roaOperatingCost":-0.018354632186229538,"roaProvision":-0.00438840328449133,"roaTax":-0.007222756701697528,"car":0.14825}},{"code":"ACB","name":"ACB","color":"#0F766E","byYear":{"2021":{"roe":0.2390256853246544,"roa":0.01975263915650861,"nim":0.038969024096973,"cir":0.34925212390750177,"leverage":12.100949317746943,"npl":0.007734918539904246,"coverage":2.0938999001201704,"creditCost":0.009908378309607094,"loanGrowth":0.16191637568208495,"depositGrowth":0.07566575855290798,"roaInterest":0.038969024096973,"roaNonInterest":0.00950160397400289,"roaOperatingCost":-0.016928469800918902,"roaProvision":-0.006862303476920121,"roaTax":-0.004927215636628252,"car":0.1123},"2022":{"roe":0.26491677360537164,"roa":0.024106461869920985,"nim":0.041445216289920796,"cir":0.4030919761319069,"leverage":10.989450672391017,"npl":0.007360089542182496,"coverage":1.5927328020650824,"creditCost":0.00018260001341741618,"loanGrowth":0.14311111266335846,"depositGrowth":0.08957691112088456,"roaInterest":0.041445216289920796,"roaNonInterest":0.009257360183684634,"roaOperatingCost":-0.02043780174572474,"roaProvision":-0.00012471149339117184,"roaTax":-0.006033601364568526,"car":null},"2023":{"roe":0.2479969028697823,"roa":0.02418798304513117,"nim":0.03762740433098915,"cir":0.33207459382854654,"leverage":10.252897168278027,"npl":0.012073836421769785,"coverage":0.9116267851152283,"creditCost":0.004003583254177271,"loanGrowth":0.1786185465453115,"depositGrowth":0.16608160115572987,"roaInterest":0.03762740433098915,"roaNonInterest":0.01173908707744479,"roaOperatingCost":-0.016393357583196135,"roaProvision":-0.002719939860482568,"roaTax":-0.006065210919624072,"car":null},"2024":{"roe":0.21745919842745426,"roa":0.021215270283763632,"nim":0.035120920991086095,"cir":0.3253075160110804,"leverage":10.250126230721609,"npl":0.014895537874008685,"coverage":0.7791723904155945,"creditCost":0.0030072131291175104,"loanGrowth":0.19090246605544067,"depositGrowth":0.11311692164426557,"roaInterest":0.035120920991086095,"roaNonInterest":0.007227768441680323,"roaOperatingCost":-0.013776346965697931,"roaProvision":-0.002029674884593716,"roaTax":-0.005327397298711138,"car":null},"2025":{"roe":0.17557676547510187,"roa":0.016535334338175414,"nim":0.028473806914678778,"cir":0.32322613224029445,"leverage":10.618277313555415,"npl":0.009714046307106528,"coverage":1.1429001195703383,"creditCost":0.005262080899206888,"loanGrowth":0.18269952898901784,"depositGrowth":0.08910327393488168,"roaInterest":0.028473806914678778,"roaNonInterest":0.00729387701494669,"roaOperatingCost":-0.011561050135766176,"roaProvision":-0.003529103063909378,"roaTax":-0.004142196391774498,"car":null}},"average":{"roe":0.22899506514047288,"roa":0.02115953773869996,"nim":0.036327274524729565,"cir":0.346590468423866,"leverage":10.842340140538603,"npl":0.010355685736994347,"coverage":1.3040663994572828,"creditCost":0.0044727711211052365,"loanGrowth":0.17144960598704267,"depositGrowth":0.10670889328173393,"roaInterest":0.036327274524729565,"roaNonInterest":0.009003939338351865,"roaOperatingCost":-0.015819405246260777,"roaProvision":-0.0030531465558593907,"roaTax":-0.005299124322261297,"car":0.1123}},{"code":"VPB","name":"VPBank","color":"#B91C1C","byYear":{"2021":{"roe":0.1787244003682441,"roa":0.023751537409153086,"nim":0.07108350725432336,"cir":0.2419544044526734,"leverage":7.368083926061834,"npl":0.045721986221849795,"coverage":0.6088917600740648,"creditCost":0.05949186864353195,"loanGrowth":0.22166976348068998,"depositGrowth":0.03602428454658984,"roaInterest":0.07108350725432336,"roaNonInterest":0.020596596877893926,"roaOperatingCost":-0.022182404995469716,"roaProvision":-0.03977246020663929,"roaTax":-0.005973701520955192,"car":0.1427},"2022":{"roe":0.20738585807225648,"roa":0.028697363655258313,"nim":0.06962030017549099,"cir":0.2442290994966892,"leverage":6.72579688167737,"npl":0.05734645708269992,"coverage":0.5440423319539929,"creditCost":0.056604538126220336,"loanGrowth":0.2337777049791084,"depositGrowth":0.25353598457222193,"roaInterest":0.06962030017549099,"roaNonInterest":0.028472018297854295,"roaOperatingCost":-0.023956998608287566,"roaProvision":-0.03812084262745107,"roaTax":-0.007317113582348332,"car":0.149},"2023":{"roe":0.0861795948031693,"roa":0.011727584428679265,"nim":0.05270634836848423,"cir":0.28028471061061183,"leverage":6.258210567233907,"npl":0.05020182817320652,"coverage":0.5205888562675185,"creditCost":0.04975939020164612,"loanGrowth":0.2918597732402636,"depositGrowth":0.45923243697059807,"roaInterest":0.05270634836848423,"roaNonInterest":0.015967103691673163,"roaOperatingCost":-0.01924811863731294,"roaProvision":-0.0345087980130122,"roaTax":-0.0031889509811529834,"car":0.1707},"2024":{"roe":0.11411747145782188,"roa":0.01836073543473803,"nim":0.05742733887410895,"cir":0.23033843227126805,"leverage":6.29724342806019,"npl":0.041661461820052995,"coverage":0.5630155521993081,"creditCost":0.04414824014295159,"loanGrowth":0.23222055456846488,"depositGrowth":0.09787807822548691,"roaInterest":0.05742733887410895,"roaNonInterest":0.01407207024504956,"roaOperatingCost":-0.016469061804828978,"roaProvision":-0.032045929392048915,"roaTax":-0.004623682487542588,"car":0.155},"2025":{"roe":0.15486950224493326,"roa":0.022302771846048397,"nim":0.05372050121090973,"cir":0.24955614794619277,"leverage":7.049511282005024,"npl":0.0333347289589912,"coverage":0.553921322319723,"creditCost":0.030942280005057745,"loanGrowth":0.3527381671253254,"depositGrowth":0.29316012928277696,"roaInterest":0.05372050121090973,"roaNonInterest":0.014643886684814311,"roaOperatingCost":-0.017060753299956218,"roaProvision":-0.023258773972997977,"roaTax":-0.0057420887767214495,"car":0.1435}},"average":{"roe":0.148255365389285,"roa":0.020967998554775418,"nim":0.06091159917666345,"cir":0.24927255895548706,"leverage":6.739769217007665,"npl":0.045653292451360086,"coverage":0.5580919645629214,"creditCost":0.04818926342388155,"loanGrowth":0.26645319267877043,"depositGrowth":0.22796618271953475,"roaInterest":0.06091159917666345,"roaNonInterest":0.01875033515945705,"roaOperatingCost":-0.019783467469171083,"roaProvision":-0.03354136084242989,"roaTax":-0.005369107469744109,"car":0.15218}}]}
+/*DATA-END*/
+    ;
+
+    const { years, banks } = data;
+    const yearRange = `${years[0]}-${years.at(-1)}`;
+    const averageLabel = `Bình quân ${yearRange}`;
+    const selected = new Set(banks.map(bank => bank.code));
+    const period = document.getElementById('period');
+    const chips = document.getElementById('banks');
+    const kpiHeading = document.getElementById('kpi-heading');
+    const kpiList = document.getElementById('kpis');
+    const chartList = document.getElementById('charts');
+    const kpis = [
+      ['roe', 'ROE'], ['roa', 'ROA'], ['nim', 'Thu nhập lãi thuần / TS bình quân (xấp xỉ NIM)'], ['cir', 'CIR'],
+      ['npl', 'Nợ xấu'], ['coverage', 'Bao phủ'], ['leverage', 'Đòn bẩy'],
+    ];
+    const lines = [
+      ['roe', 'ROE'], ['nim', 'TN lãi thuần / TS bq (xấp xỉ NIM)'], ['leverage', 'Đòn bẩy'],
+      ['npl', 'Tỉ lệ nợ xấu'], ['coverage', 'Bao phủ nợ xấu'],
+      ['creditCost', 'Chi phí tín dụng'],
+    ];
+    const roaParts = [
+      ['roaInterest', 'Thu nhập lãi', '#1E3A8A'],
+      ['roaNonInterest', 'Ngoài lãi', '#60A5FA'],
+      ['roaOperatingCost', 'Chi phí hoạt động', '#94A3B8'],
+      ['roaProvision', 'Dự phòng', '#B91C1C'],
+      ['roaTax', 'Thuế', '#F59E0B'],
+    ];
+    const roaSeries = ['roa', 'ROA', '#0F172A', 'diamond'];
+    const growthSeries = [
+      ['loanGrowth', 'Cho vay', '#1E3A8A'],
+      ['depositGrowth', 'Tiền gửi KH', '#60A5FA'],
+    ];
+    const percent = new Intl.NumberFormat('vi-VN', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const axisPercent = new Intl.NumberFormat('vi-VN', { style: 'percent', maximumFractionDigits: 1 });
+    const multiple = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const colors = getComputedStyle(document.documentElement);
+    const textColor = colors.getPropertyValue('--muted').trim();
+    const gridColor = colors.getPropertyValue('--border').trim();
+    const fontFamily = colors.getPropertyValue('--font').trim();
+
+    function formatValue(value, key, formatter = percent) {
+      return key === 'leverage' ? `${multiple.format(value)}x` : formatter.format(value);
+    }
+
+    function valuesAt(bank) {
+      return period.value === 'average' ? bank.average : bank.byYear[period.value];
+    }
+
+    function periodLabel() {
+      return period.value === 'average' ? averageLabel.toLowerCase() : `năm ${period.value}`;
+    }
+
+    function addFilters() {
+      for (const bank of banks) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.dataset.bank = bank.code;
+        chip.textContent = bank.name;
+        chip.style.setProperty('--bank-color', bank.color);
+        chip.addEventListener('click', () => {
+          if (!selected.has(bank.code)) selected.add(bank.code);
+          else if (selected.size > 1) selected.delete(bank.code);
+          else return;
+          render();
+        });
+        chips.append(chip);
+      }
+
+      for (const year of years) period.add(new Option(year, year));
+      period.add(new Option(averageLabel, 'average'));
+      period.value = years.at(-1);
+      period.addEventListener('change', render);
+    }
+
+    function renderKpis(bank) {
+      kpiHeading.textContent = `Chỉ số của ${bank.name}`;
+      const values = valuesAt(bank);
+      kpiList.replaceChildren(...kpis.map(([key, label]) => {
+        const card = document.createElement('article');
+        card.className = 'panel kpi';
+        card.innerHTML = `<p class="kpi-label">${label}</p>
+          <strong class="kpi-value">${formatValue(values[key], key)}</strong>
+          <p class="kpi-period">${periodLabel()}</p>`;
+        return card;
+      }));
+    }
+
+    function chartPanel(id, legendItems) {
+      const panel = document.createElement('section');
+      panel.className = 'panel chart';
+      const heading = document.createElement('h2');
+      const plot = document.createElement('div');
+      plot.className = 'plot';
+      const canvas = document.createElement('canvas');
+      canvas.id = id;
+      canvas.setAttribute('role', 'img');
+      plot.append(canvas);
+      panel.append(heading, plot);
+      if (legendItems) {
+        const legend = document.createElement('ul');
+        legend.className = 'legend';
+        for (const [, label, color, shape] of legendItems) {
+          const item = document.createElement('li');
+          const mark = document.createElement('span');
+          mark.className = shape ? `legend-mark ${shape}` : 'legend-mark';
+          mark.style.setProperty('--series-color', color);
+          item.append(mark, label);
+          item.dataset.label = label;
+          legend.append(item);
+        }
+        panel.append(legend);
+      }
+      chartList.append(panel);
+      return { heading, canvas, legend: panel.querySelector('.legend') };
+    }
+
+    function chartOptions(key, isTrend = false) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        locale: 'vi-VN',
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: items => items[0].chart.data.labels[items[0].dataIndex],
+              label: item => `${item.dataset.label}: ${formatValue(item.parsed.y, key)}`,
+            },
+          },
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0 } },
+          y: {
+            beginAtZero: !isTrend,
+            grid: { color: gridColor },
+            ticks: { maxTicksLimit: 6, callback: value => formatValue(value, key, axisPercent) },
+          },
+        },
+      };
+    }
+
+    function draw(view, title, labels, datasets) {
+      view.heading.textContent = title;
+      view.canvas.setAttribute('aria-label', title);
+      view.chart.data.labels = labels;
+      view.chart.data.datasets = datasets;
+      view.chart.update();
+    }
+
+    function trendView(key, name) {
+      // chú giải màu theo ngân hàng; MB nét dày như trên biểu đồ
+      const view = chartPanel(`chart-${key}`,
+        banks.map((bank, i) => [bank.code, bank.name, bank.color, i === 0 ? 'line thick' : 'line']));
+      view.chart = new Chart(view.canvas, {
+        type: 'line',
+        data: { labels: [], datasets: [] },
+        options: chartOptions(key, true),
+      });
+      return visible => {
+        const datasets = visible.map(bank => ({
+          label: bank.name,
+          data: years.map(year => bank.byYear[year][key]),
+          borderColor: bank.color,
+          backgroundColor: bank.color,
+          borderWidth: bank === banks[0] ? 3 : 2,
+          pointRadius: years.map(year => String(year) === period.value ? 6 : 3),
+          pointHoverRadius: 7,
+        }));
+        for (const item of view.legend.children) {
+          item.hidden = !visible.some(bank => bank.name === item.dataset.label);
+        }
+        draw(view, `${name} theo năm, ${yearRange}`, years.map(String), datasets);
+      };
+    }
+
+    const roaLabels = {
+      id: 'roaLabels',
+      afterDatasetsDraw(chart) {
+        const index = chart.data.datasets.findIndex(dataset => dataset.type === 'scatter');
+        if (index === -1) return;
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.font = `600 12px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.fillStyle = roaSeries[2];
+        chart.getDatasetMeta(index).data.forEach((point, i) => {
+          const label = percent.format(chart.data.datasets[index].data[i].y);
+          // đặt nhãn trên đỉnh phần dương của cột chồng để không đè lên cột
+          const top = chart.data.datasets.reduce((sum, dataset, k) => {
+            if (k === index || !chart.isDatasetVisible(k)) return sum;
+            const raw = dataset.data[i];
+            const value = typeof raw === 'object' && raw !== null ? raw.y : raw;
+            return value > 0 ? sum + value : sum;
+          }, 0);
+          const y = Math.min(point.y, chart.scales.y.getPixelForValue(top)) - 6;
+          ctx.strokeText(label, point.x, y);
+          ctx.fillText(label, point.x, y);
+        });
+        ctx.restore();
+      },
+    };
+
+    function barView(id, title, series, isRoa = false) {
+      const view = chartPanel(id, isRoa ? [...series, roaSeries] : series);
+      const options = chartOptions(id);
+      options.scales.x.stacked = isRoa;
+      options.scales.y.stacked = isRoa;
+      options.scales.y.grace = isRoa ? '8%' : 0;
+      options.scales.x.ticks.callback = function (value) {
+        const name = this.getLabelForValue(value);
+        return this.chart.width < 450 ? banks.find(bank => bank.name === name).code : name;
+      };
+      view.chart = new Chart(view.canvas, {
+        type: 'bar',
+        data: { labels: [], datasets: [] },
+        options,
+        plugins: isRoa ? [roaLabels] : [],
+      });
+      return visible => {
+        const datasets = series.map(([key, label, color]) => ({
+          label,
+          backgroundColor: color,
+          data: visible.map(bank => valuesAt(bank)[key]),
+          maxBarThickness: isRoa ? 46 : 30,
+          order: 1,
+        }));
+        if (isRoa) {
+          datasets.push({
+            type: 'scatter',
+            label: roaSeries[1],
+            stack: 'roa',
+            data: visible.map(bank => ({ x: bank.name, y: valuesAt(bank).roa })),
+            backgroundColor: roaSeries[2],
+            borderColor: roaSeries[2],
+            pointStyle: 'rectRot',
+            pointRadius: 6,
+            pointHoverRadius: 7,
+            order: 0,
+          });
+        }
+        draw(view, `${title}, ${periodLabel()}`, visible.map(bank => bank.name), datasets);
+      };
+    }
+
+    function render() {
+      const visible = banks.filter(bank => selected.has(bank.code));
+      for (const chip of chips.children) {
+        const pressed = selected.has(chip.dataset.bank);
+        chip.setAttribute('aria-pressed', String(pressed));
+        chip.setAttribute('aria-disabled', String(pressed && selected.size === 1));
+      }
+      renderKpis(visible[0]);
+      chartViews.forEach(update => update(visible));
+    }
+
+    addFilters();
+    const chartViews = [];
+    if (typeof Chart === 'undefined') {
+      document.getElementById('chart-error').hidden = false;
+    } else {
+      Chart.defaults.font.family = fontFamily;
+      Chart.defaults.font.size = 12;
+      Chart.defaults.color = textColor;
+      chartViews.push(...lines.map(([key, name]) => trendView(key, name)));
+      chartViews.push(barView('chart-roa', 'Tách ROA', roaParts, true));
+      chartViews.push(barView('chart-growth', 'Tăng trưởng cho vay và tiền gửi KH', growthSeries));
+      document.fonts.ready.then(render);
+    }
+    render();
+  </script>
+</body>
+</html>

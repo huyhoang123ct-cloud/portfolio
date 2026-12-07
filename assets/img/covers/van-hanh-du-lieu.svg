@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid meet" font-family="IBM Plex Sans, sans-serif">
+  <rect width="1200" height="750" fill="#EEF2F7"/>
+  <rect x="61" y="56" width="1078" height="638" rx="24" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="112" y="148" font-size="49" font-weight="700" fill="#0F172A">Nguồn dữ liệu vận hành</text>
+  <g fill="#EEF2F7" stroke="#E2E8F0" stroke-width="2">
+    <rect x="112" y="211" width="288" height="105" rx="13"/>
+    <rect x="456" y="211" width="288" height="105" rx="13"/>
+    <rect x="800" y="211" width="288" height="105" rx="13"/>
+  </g>
+  <g fill="#1E3A8A" font-size="41" font-weight="700" text-anchor="middle">
+    <text x="256" y="277">Lịch</text><text x="600" y="277">Báo cáo</text><text x="944" y="277">Sàn</text>
+  </g>
+  <path d="M256 332v39q0 25 25 25h638q25 0 25-25v-39M600 332v137m-15-15 15 15 15-15" fill="none" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="492" width="976" height="140" rx="13" fill="#FCF4E4"/>
+  <text x="600" y="580" font-size="47" font-weight="700" fill="#A16207" text-anchor="middle">Đối soát cuối tháng · 6 bên</text>
+</svg>

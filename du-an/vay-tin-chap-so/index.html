@@ -36,33 +36,31 @@
       <h1>Vay tín chấp số</h1>
       <p class="role">Thiết kế lại luồng vay trên app ngân hàng</p>
       <p class="project-meta"><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></p>
-      <p class="project-meta">Công cụ: BPMN 2.0 (draw.io) · Jira · Confluence · Word · Excel</p>
+      <ul class="tool-list" aria-label="Công cụ"><li>BPMN 2.0 (draw.io)</li><li>Jira</li><li>Confluence</li><li>Word</li><li>Excel</li></ul>
       <div class="actions"><a class="btn btn-primary" href="../../files/vay-tin-chap-so/brd.docx" download>BRD (Word)</a> <a class="btn btn-primary" href="../../files/vay-tin-chap-so/deck.pptx" download>Deck (PowerPoint)</a></div>
     </div>
   </header>
   <div class="wrap block prose"><h2>Tóm tắt 30 giây</h2>
-<div class="grid grid-three"><p class="summary-item"><strong>Bài toán:</strong> Vay tín chấp trên app: khách chưa biết hạn mức khi bắt đầu điền hồ sơ, và chờ mà không biết hồ sơ đang ở đâu.</p>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Bài toán:</strong> Vay tín chấp trên app: khách chưa biết hạn mức khi bắt đầu điền hồ sơ, và chờ mà không biết hồ sơ đang ở đâu.</p>
 <p class="summary-item"><strong>Tôi làm:</strong> Dựng quy trình hiện tại từ nguồn công khai, thiết kế quy trình mới, viết BRD, backlog Jira, wireframe và bộ test.</p>
 <p class="summary-item"><strong>Kết quả:</strong> Bộ hồ sơ BA đầy đủ; mỗi yêu cầu truy được tới user story, test case và chỉ số đo. Chưa chạy kiểm thử thật.</p></div>
+<h2>Bằng chứng</h2>
+<div class="image-grid evidence-grid"><figure><a href="../../assets/img/vay-tin-chap-so/bpmn-tham-dinh.png"><img src="../../assets/img/vay-tin-chap-so/bpmn-tham-dinh.png" loading="lazy" width="1536" height="1140" alt="Tôi vẽ BPMN cấp 2 bước thẩm định trên draw.io, gồm luồng tra CIC và mốc báo trễ hạn."></a><figcaption>Tôi vẽ BPMN cấp 2 bước thẩm định trên draw.io, gồm luồng tra CIC và mốc báo trễ hạn.</figcaption></figure><figure><a href="../../assets/img/vay-tin-chap-so/jira-story.png"><img src="../../assets/img/vay-tin-chap-so/jira-story.png" loading="lazy" width="1535" height="617" alt="Tôi viết user story trên Jira, kèm tiêu chí nghiệm thu và liên kết về yêu cầu nghiệp vụ."></a><figcaption>Tôi viết user story trên Jira, kèm tiêu chí nghiệm thu và liên kết về yêu cầu nghiệp vụ.</figcaption></figure><figure class="portrait"><a href="../../assets/img/vay-tin-chap-so/wireframe-dong-y.png"><img src="../../assets/img/vay-tin-chap-so/wireframe-dong-y.png" loading="lazy" width="600" height="1298" alt="Tôi đặc tả màn thông tin, tách dữ liệu có sẵn khỏi phần khách cần bổ sung."></a><figcaption>Tôi đặc tả màn thông tin, tách dữ liệu có sẵn khỏi phần khách cần bổ sung.</figcaption></figure><figure><a href="../../assets/img/vay-tin-chap-so/confluence-brd.png"><img src="../../assets/img/vay-tin-chap-so/confluence-brd.png" loading="lazy" width="1505" height="815" alt="Tôi tổng hợp và duyệt yêu cầu trong BRD bản 1.2 trên Confluence."></a><figcaption>Tôi tổng hợp và duyệt yêu cầu trong BRD bản 1.2 trên Confluence.</figcaption></figure></div>
 <h2>Bài toán</h2>
 <p>Tin tuyển BA ngân hàng yêu cầu phân tích yêu cầu, mô hình hóa quy trình, giám sát kiểm thử và làm Agile. Tôi chọn một quy trình đủ nhỏ để làm trọn cả bốn: vay tín chấp hoàn toàn trên app, từ lúc mở mục Vay đến lúc nhận tiền.</p>
 <p>Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank. Phần hậu trường (chấm điểm, thẩm định, tra CIC, giải ngân) là thiết kế của tôi cho một &quot;Ngân hàng X&quot; giả định.</p>
 <h2>Cách tôi làm</h2>
 <p><strong>1. Quy trình hiện tại.</strong> Không chụp app, không nộp hồ sơ thật: 13 bước lấy từ năm bài hướng dẫn công khai, bước nào nguồn không nêu thì ghi rõ. Tôi tìm ra 9 chỗ gây khó cho khách và ghi vì sao ngân hàng có thể đang giữ chúng, vì nhiều chỗ là kiểm soát rủi ro.</p>
-<figure><a href="../../assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png"><img src="../../assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png" loading="lazy" width="2400" height="406" alt="Hành trình khách hàng hiện tại. Ô đỏ là chỗ gây khó cho khách."></a><figcaption>Hành trình khách hàng hiện tại. Ô đỏ là chỗ gây khó cho khách.</figcaption></figure>
 <p><strong>2. Quy trình mới.</strong> 9 thay đổi, vẽ bằng BPMN (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi ngân hàng phải chịu gì; ví dụ hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết.</p>
-<figure><a href="../../assets/img/vay-tin-chap-so/quy-trinh-moi.png"><img src="../../assets/img/vay-tin-chap-so/quy-trinh-moi.png" loading="lazy" width="2000" height="1123" alt="Quy trình mới cấp 1, vẽ trên draw.io."></a><figcaption>Quy trình mới cấp 1, vẽ trên draw.io.</figcaption></figure>
+<div class="image-grid comparison-grid"><figure><a href="../../assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png"><img src="../../assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png" loading="lazy" width="2400" height="406" alt="Trước: Hành trình hiện tại, ô đỏ là chỗ khách bị vướng."></a><figcaption><span class="comparison-label">Trước</span> Hành trình hiện tại, ô đỏ là chỗ khách bị vướng.</figcaption></figure><figure><a href="../../assets/img/vay-tin-chap-so/quy-trinh-moi.png"><img src="../../assets/img/vay-tin-chap-so/quy-trinh-moi.png" loading="lazy" width="2000" height="1123" alt="Sau: Quy trình mới cấp 1, vẽ trên draw.io."></a><figcaption><span class="comparison-label is-after">Sau</span> Quy trình mới cấp 1, vẽ trên draw.io.</figcaption></figure></div>
 <p><strong>3. Yêu cầu và backlog.</strong> BRD gồm 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ và 15 chỉ số đo. Tôi chia thành 15 user story (yêu cầu viết từ góc nhìn người dùng, kèm tiêu chí nghiệm thu), nhập vào Jira và lập Sprint 1.</p>
-<figure><a href="../../assets/img/vay-tin-chap-so/jira-story.png"><img src="../../assets/img/vay-tin-chap-so/jira-story.png" loading="lazy" width="1535" height="617" alt="Một user story trên Jira: tiêu chí nghiệm thu dạng Given–When–Then và dòng truy vết tới yêu cầu, quy tắc nghiệp vụ."></a><figcaption>Một user story trên Jira: tiêu chí nghiệm thu dạng Given–When–Then và dòng truy vết tới yêu cầu, quy tắc nghiệp vụ.</figcaption></figure>
 <p><strong>4. Wireframe và kiểm thử.</strong> Wireframe 8 màn bấm thử được, mỗi màn có trạng thái chờ và lỗi. 30 test case UAT (kiểm thử chấp nhận) phủ cả 15 story, gồm 13 luồng lỗi như sai OTP hay CIC không phản hồi.</p>
-<figure class="portrait"><a href="../../assets/img/vay-tin-chap-so/wireframe-dong-y.png"><img src="../../assets/img/vay-tin-chap-so/wireframe-dong-y.png" loading="lazy" width="600" height="1298" alt="Màn thông tin (bước 3/4): dữ liệu điền sẵn có nút sửa, tách khỏi phần khách cần bổ sung; thông tin cá nhân được che."></a><figcaption>Màn thông tin (bước 3/4): dữ liệu điền sẵn có nút sửa, tách khỏi phần khách cần bổ sung; thông tin cá nhân được che.</figcaption></figure>
 <h2>Kết quả và sản phẩm</h2>
 <ul>
 <li>Sơ đồ quy trình, BRD (Word và Confluence), backlog Jira, wireframe 8 màn, 30 test case, deck 10 slide.</li>
 <li>Giới hạn: quy trình hiện tại chỉ dựa trên nguồn công khai; các ngưỡng và mục tiêu chỉ số do tôi đặt; bộ test chưa chạy.</li>
 <li>AI (Claude, Codex) soạn nháp và dựng wireframe, deck theo đặc tả của tôi; tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.</li>
 </ul>
-<figure><a href="../../assets/img/vay-tin-chap-so/confluence-brd.png"><img src="../../assets/img/vay-tin-chap-so/confluence-brd.png" loading="lazy" width="1505" height="815" alt="BRD trên Confluence, bản 1.2."></a><figcaption>BRD trên Confluence, bản 1.2.</figcaption></figure>
 <h2>Điều tôi học được</h2>
 <ul>
 <li>Mỗi đề xuất cần một câu &quot;ngân hàng phải chịu gì&quot;, nếu không nó chỉ là danh sách mong muốn.</li>
@@ -74,7 +72,9 @@
 <section class="block related">
   <div class="wrap">
     <div class="section-heading"><h2>Dự án khác</h2></div>
-    <div class="grid grid-three"><a class="card card-compact" href="../../du-an/mua-hang-cong-no/index.html">
+    <div class="grid grid-three"><a class="card card-compact" href="../../du-an/so-sanh-ngan-hang/index.html">
+<div class="card-body"><span class="tag bank">Ngân hàng · Phân tích tài chính</span><h3>ROE của MB đến từ đâu: so sánh MB với 4 ngân hàng qua phân tích báo cáo tài chính 2021-2025</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">Dự án cá nhân</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
+<a class="card card-compact" href="../../du-an/mua-hang-cong-no/index.html">
 <div class="card-body"><span class="tag bank">Gần ngân hàng · Tín dụng</span><h3>Mua hàng – công nợ: hạn mức tín dụng và duyệt nhiều cấp</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
 <a class="card card-compact" href="../../du-an/campaign-hub/index.html">
 <div class="card-body"><span class="tag">Kiểm soát thay đổi</span><h3>Campaign Hub: web app duyệt và theo dõi chiến dịch</h3><div class="card-meta"><span><span class="nowrap">Product Owner kiêm BA</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">09–12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>

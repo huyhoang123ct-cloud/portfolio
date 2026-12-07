@@ -4,6 +4,7 @@ import re
 import struct
 import sys
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parent
@@ -17,6 +18,11 @@ PROJECT_SECTIONS = (
     "Kết quả và sản phẩm",
     "Điều tôi học được",
 )
+EVIDENCE = "Bằng chứng"
+PROJECT_GROUPS = (
+    ("ngan-hang", "Dự án ngân hàng · tự làm, dữ liệu công khai"),
+    ("upbase", "Công việc tại UpBase · 09–12/2026"),
+)
 INTERNAL_CODE = re.compile(r"\b(MS|TĐ|FR|BR|US|TC|NFR|KPI)-?\d+\b")
 PHONE = re.compile(r"(?<![\w+])(?:\+84|0)(?:[ .\u00a0-]*\d){9,10}(?![ .\u00a0-]*\d)")
 LINK = r"\[([^\]\n]+)\]\(([^\s)]+(?:\([^()\n]*\)[^\s)]*)*)\)"
@@ -24,6 +30,8 @@ IMAGE = re.compile("!" + LINK)
 INLINE = re.compile(r"\*\*(.+?)\*\*|(?<!!)" + LINK)
 LIST_ITEM = re.compile(r"^(-|\d+\.)\s+(.+)$")
 TABLE_SEPARATOR = re.compile(r":?-{3,}:?")
+CODE_FENCE = re.compile(r"```([a-zA-Z0-9_-]*)")
+CODE_BLOCK = re.compile(r"(?ms)^[^\S\n]*```[a-zA-Z0-9_-]*[^\S\n]*\n.*?(?:^[^\S\n]*```[^\S\n]*$|\Z)")
 SLOT = re.compile(r"\{\{ (\w+) \}\}")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -56,8 +64,13 @@ def split_field(value):
 
 def sections(lines):
     title, block = "", []
+    in_code = False
     for line in lines:
-        if line.startswith("## "):
+        marker = line.strip()
+        if (in_code and marker == "```") or (not in_code and CODE_FENCE.fullmatch(marker)):
+            in_code = not in_code
+            block.append(line)
+        elif not in_code and line.startswith("## "):
             if title or any(block):
                 yield title, block
             title, block = line[3:].strip(), []
@@ -80,11 +93,14 @@ class Page:
         if warning not in self.warnings:
             self.warnings.append(warning)
 
-    def link(self, value):
+    def link(self, value, *, local_only=False):
         try:
             url = urlsplit(value)
         except ValueError:
             self.warn(f"đường dẫn không hợp lệ: {value}")
+            return "#", None
+        if local_only and (url.scheme or url.netloc or not url.path):
+            self.warn(f"khung nhúng phải trỏ đến file trong portfolio: {value}")
             return "#", None
         if url.scheme or url.netloc:
             if url.scheme.lower() in {"https", "http", "mailto"} or (not url.scheme and url.netloc):
@@ -127,24 +143,68 @@ class Page:
         parts.append(escape(value[cursor:]))
         return "".join(parts)
 
-    def figure(self, match):
-        caption, url = match.groups()
-        href, target = self.link(url)
-        dimensions = ""
-        figure_class = ""
-        if target and target.suffix.lower() == ".png":
+    def image_size(self, target, url):
+        if not target:
+            return None
+        suffix = target.suffix.lower()
+        if suffix == ".png":
             with target.open("rb") as image:
                 header = image.read(24)
             if len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR":
-                width, height = struct.unpack(">II", header[16:24])
-                dimensions = f' width="{width}" height="{height}"'
-                if height > width:
-                    figure_class = ' class="portrait"'
-            else:
-                self.warn(f"không đọc được kích thước PNG: {url}")
+                return struct.unpack(">II", header[16:24])
+            self.warn(f"không đọc được kích thước PNG: {url}")
+        elif suffix == ".svg":
+            try:
+                view_box = ElementTree.parse(target).getroot().get("viewBox", "").strip()
+                _, _, width, height = map(float, re.split(r"[\s,]+", view_box))
+                if 0 < width < float("inf") and 0 < height < float("inf"):
+                    return max(1, round(width)), max(1, round(height))
+            except (ElementTree.ParseError, ValueError):
+                pass
+        return None
+
+    def figure(self, match, label="", *, plain_caption=False):
+        caption, url = match.groups()
+        href, target = self.link(url)
+        size = self.image_size(target, url)
+        dimensions = image_dimensions(size)
+        figure_class = ' class="portrait"' if size and size[1] > size[0] else ""
+        if label:
+            caption = re.sub(r"^(Trước|Sau):\s*", "", caption, flags=re.IGNORECASE)
+        badge = ""
+        if label:
+            label_class = "comparison-label is-after" if label == "Sau" else "comparison-label"
+            badge = f'<span class="{label_class}">{label}</span> '
+        description = f"{label}: {caption}" if label else caption
+        caption_html = escape(caption) if label or plain_caption else self.inline(caption)
         return (
             f'<figure{figure_class}><a href="{href}"><img src="{href}" loading="lazy"{dimensions} '
-            f'alt="{escape(caption)}"></a><figcaption>{self.inline(caption)}</figcaption></figure>'
+            f'alt="{escape(description)}"></a><figcaption>{badge}{caption_html}</figcaption></figure>'
+        )
+
+    def compare(self, lines):
+        images = [IMAGE.fullmatch(line.strip()) for line in lines if line.strip()]
+        if len(images) != 2 or not all(images):
+            self.warn("khối trước/sau cần đúng 2 dòng ảnh")
+            return self.markdown(lines)
+        before, after = images
+        return (
+            '<div class="image-grid comparison-grid">' + self.figure(before, "Trước")
+            + self.figure(after, "Sau") + "</div>"
+        )
+
+    def embed(self, line):
+        title, equals, path = line.removeprefix(":::nhung").strip().partition("=")
+        if not equals or not title.strip() or not path.strip():
+            self.warn("khung nhúng sai định dạng")
+            return ""
+        href, _ = self.link(path.strip(), local_only=True)
+        if href == "#":
+            return ""
+        return (
+            f'<div class="embed"><iframe src="{href}" loading="lazy" title="{escape(title.strip())}"></iframe>'
+            f'<a class="btn btn-ghost" href="{href}" target="_blank" rel="noopener">'
+            'Mở toàn màn hình</a></div>'
         )
 
     def markdown(self, lines):
@@ -159,8 +219,31 @@ class Page:
 
         while index < len(lines):
             line = lines[index].strip()
+            fence = CODE_FENCE.fullmatch(line)
             if not line:
                 flush_paragraph()
+            elif fence or line == ":::truoc-sau":
+                flush_paragraph()
+                closing = "```" if fence else ":::"
+                end = index + 1
+                while end < len(lines) and lines[end].strip() != closing:
+                    end += 1
+                if end == len(lines):
+                    self.warn(f"thiếu dòng đóng {closing}")
+                block = lines[index + 1:end]
+                if fence:
+                    language = f' class="language-{fence[1]}"' if fence[1] else ""
+                    code = escape("\n".join(block))
+                    rendered.append(f'<pre tabindex="0"><code{language}>{code}</code></pre>')
+                elif end < len(lines):
+                    rendered.append(self.compare(block))
+                else:
+                    rendered.append(self.markdown(block))
+                index = end + 1
+                continue
+            elif line == ":::nhung" or line.startswith(":::nhung "):
+                flush_paragraph()
+                rendered.append(self.embed(line))
             elif line.startswith(("## ", "### ")):
                 flush_paragraph()
                 marker, heading = line.split(" ", 1)
@@ -247,12 +330,20 @@ class Page:
             title for title in PROJECT_SECTIONS if title in headings
         ):
             self.warn("các mục bắt buộc chưa đúng thứ tự hoặc bị lặp")
+        if EVIDENCE in headings:
+            position = headings.index(EVIDENCE)
+            surrounding = headings[max(0, position - 1):position + 2]
+            expected = (PROJECT_SECTIONS[0], EVIDENCE, PROJECT_SECTIONS[1])
+            if headings.count(EVIDENCE) != 1 or surrounding != expected:
+                self.warn("mục Bằng chứng phải nằm ngay sau Tóm tắt 30 giây và trước Bài toán")
         body = "\n".join(lines)
         plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", body))
+        plain = re.sub(r"(?m)^:::nhung\s+([^=\n]+)=.*$", r"\1", plain)
+        plain = re.sub(r"(?m)^(?::::truoc-sau|```[a-zA-Z0-9_-]*)$", "", plain)
         if len(re.findall(r"\b\w+(?:[./–-]\w+)*\b", plain)) > 650:
             self.warn("phần thân vượt 650 chữ")
-        if len(IMAGE.findall(body)) > 5:
-            self.warn("phần thân có hơn 5 ảnh")
+        if len(IMAGE.findall(CODE_BLOCK.sub("", body))) > 8:
+            self.warn("phần thân có hơn 8 ảnh")
 
         output = []
         for title, block in chunks:
@@ -265,10 +356,28 @@ class Page:
                 boxes = "\n".join(
                     f'<p class="summary-item">{self.inline(item[2])}</p>' for item in items
                 )
-                output.append(f'<div class="grid grid-three">{boxes}</div>')
+                output.append(f'<div class="grid grid-three summary-grid">{boxes}</div>')
+            elif title == EVIDENCE:
+                output.append(self.evidence(block))
             else:
                 output.append(self.markdown(block))
         return "\n".join(output)
+
+    def evidence(self, lines):
+        images = [IMAGE.fullmatch(line.strip()) for line in lines if line.strip()]
+        if not all(images):
+            self.warn("mục Bằng chứng chỉ chấp nhận mỗi dòng một ảnh")
+        images = [image for image in images if image]
+        if not 3 <= len(images) <= 4:
+            self.warn("mục Bằng chứng cần 3–4 ảnh")
+        if any(len(image[1]) > 140 for image in images):
+            self.warn("chú thích ảnh Bằng chứng dài quá 140 ký tự")
+        figures = "".join(self.figure(image, plain_caption=True) for image in images)
+        return f'<div class="image-grid evidence-grid">{figures}</div>'
+
+
+def image_dimensions(size):
+    return f' width="{size[0]}" height="{size[1]}"' if size else ""
 
 
 def tag_html(data):
@@ -282,47 +391,69 @@ def project_meta(data):
     return " · ".join(f'<span class="nowrap">{part}</span>' for part in parts)
 
 
-def project_card(page, project, compact=False):
+def project_card(page, project, compact=False, show_cover=True):
     data, _, _, output = project
     headline = data.get("headline", "")
     heading = escape(data.get("title", ""))
     if headline:
         heading += ": " + escape(headline[0].lower() + headline[1:])
     cover = ""
-    if data.get("cover") and not compact:
-        url, _ = page.link(data["cover"])
+    if data.get("cover") and show_cover:
+        url, target = page.link(data["cover"])
         diagram = ' class="diagram"' if data["cover"].lower().endswith(".svg") else ""
         alt = escape(data.get("cover_alt", ""))
-        cover = (
-            f'<div class="cover"><img{diagram} src="{url}" alt="{alt}">'
-            f"{tag_html(data)}</div>"
-        )
-    result = f'<p class="result">{page.inline(data["result"])}</p>' if not compact and data.get("result") else ""
+        dimensions = image_dimensions(page.image_size(target, data["cover"]))
+        cover = f'<div class="cover"><img{diagram} src="{url}" alt="{alt}"{dimensions}></div>'
+    result = f'<p class="result">{page.inline(data["result"])}</p>' if show_cover and data.get("result") else ""
     card_class = "card card-compact" if compact else "card"
+    heading_tag = "h4" if show_cover else "h3"
     return (
         f'<a class="{card_class}" href="{page.root}{output.as_posix()}">\n{cover}'
-        f'<div class="card-body">{tag_html(data) if compact else ""}<h3>{heading}</h3>{result}'
+        f'<div class="card-body">{tag_html(data)}<{heading_tag}>{heading}</{heading_tag}>{result}'
         f'<div class="card-meta"><span>{project_meta(data)}</span>'
         '<span class="more">Xem dự án →</span></div></div></a>'
     )
 
 
+def project_groups(page, projects):
+    groups = {group: [] for group, _ in PROJECT_GROUPS}
+    for project in projects:
+        group = project[0].get("group")
+        groups[group if group in groups else PROJECT_GROUPS[-1][0]].append(project)
+
+    rendered = []
+    for group, title in PROJECT_GROUPS:
+        if not groups[group]:
+            continue
+        compact = group == "upbase"
+        cards = "\n".join(project_card(page, project, compact) for project in groups[group])
+        grid_class = "grid grid-three" if compact else "grid"
+        rendered.append(
+            f'<section class="project-group"><h3>{title}</h3>'
+            f'<div class="{grid_class}">{cards}</div></section>'
+        )
+    return "\n".join(rendered)
+
+
 def project_intro(page, data):
-    tools = " · ".join(split_field(data.get("tools", "")))
+    tools = "".join(f"<li>{escape(tool)}</li>" for tool in split_field(data.get("tools", "")))
     buttons = []
     for item in split_field(data.get("downloads", "")):
         label, equals, path = item.partition("=")
         if not equals or not label.strip() or not path.strip():
             page.warn(f"mục tải xuống sai định dạng: {item}")
             continue
-        href, _ = page.link(path.strip())
-        buttons.append(f'<a class="btn btn-primary" href="{href}" download>{escape(label.strip())}</a>')
+        path = path.strip()
+        href, _ = page.link(path)
+        html_page = unquote(path.partition("#")[0].partition("?")[0]).lower().endswith(".html")
+        action = 'target="_blank" rel="noopener"' if html_page else "download"
+        buttons.append(f'<a class="btn btn-primary" href="{href}" {action}>{escape(label.strip())}</a>')
     return {
         "tag": tag_html(data),
         "title": escape(data.get("title", "")),
         "headline": escape(data.get("headline", "")),
         "meta": project_meta(data),
-        "tools": f'<p class="project-meta">Công cụ: {escape(tools)}</p>' if tools else "",
+        "tools": f'<ul class="tool-list" aria-label="Công cụ">{tools}</ul>' if tools else "",
         "downloads": '<div class="actions">' + " ".join(buttons) + "</div>" if buttons else "",
     }
 
@@ -378,7 +509,7 @@ def build():
         )},
         cv=cv,
         facts="".join(f"<span>{home.inline(fact)}</span>" for fact in split_field(site.get("facts", ""))),
-        cards="\n".join(project_card(home, project) for project in projects),
+        groups=project_groups(home, projects),
         skills="\n".join(
             f'<div class="skill"><h3>{home.inline(title)}</h3>{home.markdown(block)}</div>'
             for title, block in sections(skills)
@@ -405,6 +536,8 @@ def build():
             page.warn(f"slug không hợp lệ, dùng {output.parent.name}")
         if data.get("order") and order_value(data) == float("inf"):
             page.warn("order phải là số nguyên")
+        if data.get("group") and data["group"] not in dict(PROJECT_GROUPS):
+            page.warn("group phải là ngan-hang hoặc upbase")
         visible_keys = ("title", "headline", "tag", "role", "org", "period", "result", "cover_alt", "tools")
         download_labels = [item.partition("=")[0] for item in split_field(data.get("downloads", ""))]
         page.check_text("\n".join([data.get(key, "") for key in visible_keys] + download_labels + lines))
@@ -413,7 +546,8 @@ def build():
             root=page.root,
             **project_intro(page, data),
             body=page.project_body(lines),
-            cards="\n".join(project_card(page, other, compact=True) for other in projects if other is not project),
+            cards="\n".join(project_card(page, other, compact=True, show_cover=False)
+                            for other in projects if other is not project),
         )
         pages[output] = layout(
             page, templates["base"], site, project_body, f'{data.get("title", "")} – {site.get("name", "")}',

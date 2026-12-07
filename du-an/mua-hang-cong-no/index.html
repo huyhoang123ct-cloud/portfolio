@@ -36,37 +36,38 @@
       <h1>Mua hàng – công nợ</h1>
       <p class="role">Hạn mức tín dụng và duyệt nhiều cấp</p>
       <p class="project-meta"><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></p>
-      <p class="project-meta">Công cụ: Lark Base · Lark Docs, Sheets · Lark Whiteboard · Wireframe HTML</p>
+      <ul class="tool-list" aria-label="Công cụ"><li>Lark Base</li><li>Lark Docs, Sheets</li><li>Lark Whiteboard</li><li>Wireframe HTML</li></ul>
 
     </div>
   </header>
   <div class="wrap block prose"><h2>Tóm tắt 30 giây</h2>
-<div class="grid grid-three"><p class="summary-item"><strong>Bài toán:</strong> Phân hệ mua hàng sắp được xây, nhưng tài liệu quy trình, tài liệu giải pháp và dữ liệu thật chưa ai kiểm xem có khớp nhau không.</p>
-<p class="summary-item"><strong>Tôi làm:</strong> Đọc hết tài liệu và cấu trúc dữ liệu, gộp thành một tài liệu nguồn, đặc tả tính năng, chuỗi duyệt nhiều cấp, phân quyền và wireframe.</p>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Bài toán:</strong> Tài liệu mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây.</p>
+<p class="summary-item"><strong>Tôi làm:</strong> Đối chiếu nguồn, viết đặc tả tính năng, chuỗi duyệt, phân quyền và phác thảo màn hình.</p>
 <p class="summary-item"><strong>Kết quả:</strong> Khoảng 10 điểm lệch được nêu trước khi xây, trong đó có nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.</p></div>
+<h2>Bằng chứng</h2>
+<div class="image-grid evidence-grid"><figure><a href="../../assets/img/mua-hang-cong-no/chuoi-duyet.png"><img src="../../assets/img/mua-hang-cong-no/chuoi-duyet.png" loading="lazy" width="2400" height="1500" alt="Tôi vẽ chuỗi duyệt và đề xuất hai điểm kiểm soát trước khi đặt hàng và khi đối chiếu hoá đơn."></a><figcaption>Tôi vẽ chuỗi duyệt và đề xuất hai điểm kiểm soát trước khi đặt hàng và khi đối chiếu hoá đơn.</figcaption></figure><figure><a href="../../assets/img/mua-hang-cong-no/luong-tich-hop.png"><img src="../../assets/img/mua-hang-cong-no/luong-tich-hop.png" loading="lazy" width="2400" height="1500" alt="Tôi xác định dữ liệu đi giữa Base và hệ thống kho, cùng cách tránh tạo trùng đơn."></a><figcaption>Tôi xác định dữ liệu đi giữa Base và hệ thống kho, cùng cách tránh tạo trùng đơn.</figcaption></figure><figure><a href="../../assets/img/mua-hang-cong-no/ma-tran-phan-quyen.png"><img src="../../assets/img/mua-hang-cong-no/ma-tran-phan-quyen.png" loading="lazy" width="2400" height="1500" alt="Tôi lập ma trận để xác định ai lập, ai duyệt và ai xem ở từng bước."></a><figcaption>Tôi lập ma trận để xác định ai lập, ai duyệt và ai xem ở từng bước.</figcaption></figure><figure><a href="../../assets/img/mua-hang-cong-no/tai-lieu-nguon.png"><img src="../../assets/img/mua-hang-cong-no/tai-lieu-nguon.png" loading="lazy" width="2400" height="1500" alt="Tôi gom tài liệu về một nguồn và ghi phần đã đọc ở từng tài liệu."></a><figcaption>Tôi gom tài liệu về một nguồn và ghi phần đã đọc ở từng tài liệu.</figcaption></figure></div>
 <h2>Bài toán</h2>
-<p>Với một số brand, công ty mua đứt hàng rồi tự bán, nên gánh tồn kho và công nợ. Brand cho công ty nợ tới một hạn mức tín dụng; mỗi đợt nhập làm tăng dư nợ.</p>
-<p>Quy trình có ba giai đoạn: lập kế hoạch nhập, đặt hàng, đối chiếu hàng nhận với hóa đơn rồi thanh toán. Tài liệu do nhiều người viết ở nhiều thời điểm. Câu hỏi cho tôi: đã đủ để xây chưa, còn thiếu gì?</p>
+<p>Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ tới hạn mức brand cấp. Tôi cần kiểm tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán xem đã đủ để xây hay chưa.</p>
 <h2>Cách tôi làm</h2>
-<p><strong>1. Đọc đủ rồi mới kết luận.</strong> Tôi đọc ba tài liệu gốc kèm mọi bình luận và năm sơ đồ liên kết, rồi so với cấu trúc bảng dữ liệu thật (chỉ đọc). Tài liệu tổng hợp có cột &quot;trạng thái đọc&quot; cho từng nguồn, để người đọc biết phần nào đã kiểm.</p>
-<p><strong>2. Tách &quot;đã kiểm&quot; và &quot;nghi vấn&quot;.</strong> Bảng đơn mua lưu mỗi dòng là một mặt hàng nhưng cột tiền chứa giá trị cả đơn. Nếu công thức cộng theo dòng, dư nợ bị tính gấp nhiều lần và cảnh báo vượt hạn mức bật sai. Vì mới đọc từ cấu trúc, tôi ghi đây là nghi vấn cần xác nhận trên dữ liệu, kèm đề xuất tách đơn thành đầu phiếu và dòng hàng.</p>
+<p><strong>1. Đọc đủ rồi mới kết luận.</strong> Tôi đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc theo nguồn.</p>
+<p><strong>2. Ghi rõ nghi vấn dư nợ.</strong> Mỗi dòng mặt hàng lưu giá trị cả đơn. Nếu cộng theo dòng, dư nợ bị tính lặp và cảnh báo có thể bật sai. Tôi ghi đây là nghi vấn cần xác nhận trên dữ liệu và đề xuất tách đầu phiếu khỏi dòng hàng.</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Cách lưu</th><th scope="col">Đơn</th><th scope="col">Dòng hàng</th><th scope="col">Dư nợ tính ra</th></tr></thead><tbody><tr><td>Hiện tại</td><td>1 đơn, giá trị 100</td><td>3 dòng, mỗi dòng ghi 100</td><td>300</td></tr><tr><td>Đề xuất</td><td>Đầu phiếu ghi 100</td><td>3 dòng: 40, 35, 25</td><td>100</td></tr></tbody></table></div>
 <p>Số giả, đơn vị tùy ý.</p>
-<p><strong>3. Đặt lại thứ tự kiểm soát.</strong> Một bình luận của tài chính cho thấy sơ đồ ngược thực tế: đặt hàng rồi mới kiểm hạn mức thì phải hủy đơn khi vượt. Tôi đề xuất kiểm hạn mức trước khi đặt hàng và thêm bước đối chiếu giá vốn theo hóa đơn.</p>
-<p><strong>4. Đặc tả và wireframe.</strong> 59 tính năng; chuỗi duyệt nhiều cấp, từ chối ở cấp nào cũng trả về người lập kèm lý do; ma trận phân quyền. Luồng tạo đơn tự động sang phần mềm bán hàng chống tạo trùng: gọi lại nhiều lần vẫn chỉ ra một đơn. Wireframe qua nhiều vòng góp ý.</p>
+<p><strong>3. Đặt lại thứ tự kiểm soát.</strong> Từ bình luận của tài chính, tôi đề xuất kiểm hạn mức và tồn kho trước khi đặt, rồi đối chiếu giá vốn theo hoá đơn.</p>
+<div class="image-grid comparison-grid"><figure><a href="../../assets/img/mua-hang-cong-no/truoc-kiem-sau.png"><img src="../../assets/img/mua-hang-cong-no/truoc-kiem-sau.png" loading="lazy" width="2400" height="1500" alt="Trước: Tôi phát hiện vượt hạn mức sau khi đặt có thể buộc phải huỷ đơn."></a><figcaption><span class="comparison-label">Trước</span> Tôi phát hiện vượt hạn mức sau khi đặt có thể buộc phải huỷ đơn.</figcaption></figure><figure><a href="../../assets/img/mua-hang-cong-no/sau-kiem-truoc.png"><img src="../../assets/img/mua-hang-cong-no/sau-kiem-truoc.png" loading="lazy" width="2400" height="1500" alt="Sau: Tôi đề xuất kiểm hạn mức và tồn kho trước khi đặt, rồi đối chiếu giá vốn."></a><figcaption><span class="comparison-label is-after">Sau</span> Tôi đề xuất kiểm hạn mức và tồn kho trước khi đặt, rồi đối chiếu giá vốn.</figcaption></figure></div>
+<p><strong>4. Đặc tả và phác thảo màn hình.</strong> Tôi đặc tả 59 tính năng, chuỗi duyệt nhiều cấp và quyền từng vai. Mỗi lần từ chối phải trả phiếu kèm lý do. Gọi lại yêu cầu tạo đơn nhiều lần vẫn chỉ ra một đơn. Màn hình qua nhiều vòng góp ý.</p>
 <h2>Kết quả và sản phẩm</h2>
 <ul>
 <li>Một tài liệu nguồn thay cho ba tài liệu và nhiều sơ đồ rời.</li>
 <li>Khoảng 10 điểm lệch và việc còn mở: lệch giữa tài liệu, lệch với dữ liệu thật, nghi vấn công thức, thông tin tích hợp còn thiếu.</li>
 <li>Đặc tả 59 tính năng, chuỗi duyệt, phân quyền, wireframe.</li>
-<li>Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai. Tài liệu nội bộ không đưa lên đây.</li>
+<li>Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.</li>
 </ul>
 <h2>Điều tôi học được</h2>
 <ul>
-<li>Đọc hết, kể cả bình luận, trước khi kết luận: phát hiện về thứ tự kiểm hạn mức nằm trong một bình luận.</li>
-<li>Ghi rõ đâu là nghi vấn cho tới khi xác nhận trên dữ liệu.</li>
-<li>Sửa cấu trúc dữ liệu trước, dựng app sau.</li>
-<li>Logic này gần với ngân hàng: hạn mức và dư nợ, duyệt nhiều cấp kiểu người lập – người duyệt, đối chiếu đơn – phiếu nhận – hóa đơn trước khi chi tiền.</li>
+<li>Bình luận có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.</li>
+<li>Cần xác nhận nghi vấn trên dữ liệu và sửa cấu trúc trước khi dựng app.</li>
+<li>Hai điểm gần nghiệp vụ ngân hàng là kiểm dư nợ theo hạn mức và đối chiếu chứng từ trước khi chi tiền.</li>
 </ul></div>
 </article>
 
@@ -75,6 +76,8 @@
     <div class="section-heading"><h2>Dự án khác</h2></div>
     <div class="grid grid-three"><a class="card card-compact" href="../../du-an/vay-tin-chap-so/index.html">
 <div class="card-body"><span class="tag bank">Ngân hàng · Dự án cá nhân</span><h3>Vay tín chấp số: thiết kế lại luồng vay trên app ngân hàng</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
+<a class="card card-compact" href="../../du-an/so-sanh-ngan-hang/index.html">
+<div class="card-body"><span class="tag bank">Ngân hàng · Phân tích tài chính</span><h3>ROE của MB đến từ đâu: so sánh MB với 4 ngân hàng qua phân tích báo cáo tài chính 2021-2025</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">Dự án cá nhân</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
 <a class="card card-compact" href="../../du-an/campaign-hub/index.html">
 <div class="card-body"><span class="tag">Kiểm soát thay đổi</span><h3>Campaign Hub: web app duyệt và theo dõi chiến dịch</h3><div class="card-meta"><span><span class="nowrap">Product Owner kiêm BA</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">09–12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
 <a class="card card-compact" href="../../du-an/van-hanh-du-lieu/index.html">

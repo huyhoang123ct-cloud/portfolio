@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid meet" font-family="IBM Plex Sans, sans-serif">
+  <rect width="1200" height="750" fill="#EEF2F7"/>
+  <rect x="64" y="51" width="474" height="648" rx="39" fill="#fff" stroke="#1E3A8A" stroke-width="4"/>
+  <rect x="242" y="75" width="118" height="9" rx="4" fill="#E2E8F0"/>
+  <text x="108" y="165" font-size="50" font-weight="700" fill="#0F172A">Đề nghị vay</text>
+  <rect x="108" y="195" width="386" height="64" rx="12" fill="#FCF4E4"/>
+  <text x="127" y="236" font-size="30" font-weight="600" fill="#A16207">Thời hạn phản hồi</text>
+  <rect x="108" y="285" width="386" height="234" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="127" y="332" font-size="32" font-weight="700" fill="#1E3A8A">Điều kiện khoản vay</text>
+  <g fill="#475569" font-size="29">
+    <text x="128" y="387">Hạn mức</text>
+    <text x="128" y="446">Kỳ hạn</text>
+    <text x="128" y="497">Khoản trả hàng tháng</text>
+  </g>
+  <path d="M128 405h345m-345 56h345" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="108" y="552" width="386" height="66" rx="12" fill="#1E3A8A"/>
+  <text x="301" y="594" text-anchor="middle" font-size="32" font-weight="600" fill="#fff">Xem đề nghị</text>
+  <rect x="639" y="108" width="497" height="534" rx="24" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="695" y="184" font-size="42" font-weight="700" fill="#0F172A">Tiến trình hồ sơ</text>
+  <path d="M719 247v302" stroke="#E2E8F0" stroke-width="6"/>
+  <g fill="#1E3A8A">
+    <circle cx="719" cy="252" r="25"/><circle cx="719" cy="349" r="25"/>
+    <circle cx="719" cy="446" r="25"/><circle cx="719" cy="543" r="25" fill="#A16207"/>
+  </g>
+  <g fill="#fff" font-size="28" font-weight="700" text-anchor="middle">
+    <text x="719" y="261">1</text><text x="719" y="358">2</text>
+    <text x="719" y="455">3</text><text x="719" y="552">4</text>
+  </g>
+  <g fill="#1E3A8A" font-size="36" font-weight="600">
+    <text x="764" y="264">Hạn mức sơ bộ</text><text x="764" y="361">Thông tin</text>
+    <text x="764" y="458">Thẩm định</text><text x="764" y="555">Đề nghị vay</text>
+  </g>
+</svg>

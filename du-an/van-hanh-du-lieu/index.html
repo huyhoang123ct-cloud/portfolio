@@ -36,36 +36,38 @@
       <h1>Vận hành và dữ liệu</h1>
       <p class="role">Quy trình, đối soát, khảo sát</p>
       <p class="project-meta"><span class="nowrap">Chuẩn hóa quy trình, đối soát số liệu</span> · <span class="nowrap">UpBase, khoá luận</span> · <span class="nowrap">09–12/2026</span></p>
-      <p class="project-meta">Công cụ: Lark Docs, Base · PostgreSQL (SQL chỉ đọc) · Python · SPSS</p>
+      <ul class="tool-list" aria-label="Công cụ"><li>Lark Docs, Base</li><li>PostgreSQL (SQL chỉ đọc)</li><li>Python</li><li>SPSS</li></ul>
 
     </div>
   </header>
   <div class="wrap block prose"><h2>Tóm tắt 30 giây</h2>
-<div class="grid grid-three"><p class="summary-item"><strong>Bài toán:</strong> Lịch livestream và số liệu đối soát giữa nhiều bên không có mốc chung; số trên các hệ thống lệch nhau mà không ai biết vì sao.</p>
-<p class="summary-item"><strong>Tôi làm:</strong> Viết lại quy trình theo hệ thống đang chạy, truy vấn SQL chỉ đọc để đối chiếu số, tự động hóa bản tin sáng, và làm khảo sát khóa luận.</p>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Bài toán:</strong> Đối soát livestream thiếu mốc chung, số liệu giữa các hệ thống bị lệch.</p>
+<p class="summary-item"><strong>Tôi làm:</strong> Viết lại quy trình, đối chiếu bằng SQL chỉ đọc, tự động hoá bản tin sáng và làm khảo sát khoá luận.</p>
 <p class="summary-item"><strong>Kết quả:</strong> Quy trình v3.0 ban hành 10/2026 với bước đối soát cuối tháng giữa 6 bên; SQL đối chiếu 3 nguồn; khảo sát 123 phiếu hợp lệ.</p></div>
+<h2>Bằng chứng</h2>
+<div class="image-grid evidence-grid"><figure><a href="../../assets/img/van-hanh-du-lieu/nguon-va-dong-bo.png"><img src="../../assets/img/van-hanh-du-lieu/nguon-va-dong-bo.png" loading="lazy" width="2400" height="1500" alt="Tôi xác định nguồn gốc, hướng đồng bộ và dữ liệu cần điền tay."></a><figcaption>Tôi xác định nguồn gốc, hướng đồng bộ và dữ liệu cần điền tay.</figcaption></figure><figure><a href="../../assets/img/van-hanh-du-lieu/sql-doi-chieu.png"><img src="../../assets/img/van-hanh-du-lieu/sql-doi-chieu.png" loading="lazy" width="2400" height="1500" alt="Tôi dùng truy vấn chỉ đọc để đối chiếu 3 nguồn và nhóm sai lệch theo khu vực."></a><figcaption>Tôi dùng truy vấn chỉ đọc để đối chiếu 3 nguồn và nhóm sai lệch theo khu vực.</figcaption></figure><figure><a href="../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png"><img src="../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png" loading="lazy" width="2400" height="1500" alt="Tôi đưa mốc đối soát giữa 6 bên vào quy trình và thống nhất với kế toán."></a><figcaption>Tôi đưa mốc đối soát giữa 6 bên vào quy trình và thống nhất với kế toán.</figcaption></figure><figure><a href="../../assets/img/van-hanh-du-lieu/khao-sat-utaut.png"><img src="../../assets/img/van-hanh-du-lieu/khao-sat-utaut.png" loading="lazy" width="2400" height="1500" alt="Tôi phân tích khảo sát và tìm thấy mối liên hệ giữa ảnh hưởng xã hội và ý định dùng hệ thống."></a><figcaption>Tôi phân tích khảo sát và tìm thấy mối liên hệ giữa ảnh hưởng xã hội và ý định dùng hệ thống.</figcaption></figure></div>
 <h2>Bài toán</h2>
 <p>Công ty có phòng livestream ở Hà Nội và TP.HCM với hơn 100 cộng tác viên. Brand đặt số giờ live mỗi tháng; sau phiên, số giờ phải được đối soát với brand để thu tiền và với cộng tác viên để trả công.</p>
-<p>Hệ thống xếp lịch đã chạy, nhưng tài liệu mô tả logic cũ, chưa có bước đối soát nên mỗi bên chốt số một kiểu, và số giữa các hệ thống lệch nhau.</p>
+<p>Tài liệu xếp lịch mô tả quy tắc cũ. Mỗi bên chốt số theo cách riêng.</p>
 <h2>Cách tôi làm</h2>
-<p><strong>1. Viết lại quy trình từ logic đang chạy.</strong> Tôi đọc thẳng logic trên hệ thống tại một ngày chốt rồi viết lại thành 5 quy trình con và một mục lục, mỗi bên chỉ đọc phần của mình. Quy trình có mốc cố định trong tháng, thêm bước nghiệm thu – đối soát cuối tháng giữa 6 bên (brand, account, tăng trưởng, quản lý live, kế toán, cộng tác viên), được kế toán thống nhất trước khi ban hành.</p>
-<p><strong>2. Đối chiếu số bằng SQL chỉ đọc.</strong> Tôi viết truy vấn PostgreSQL bằng tài khoản chỉ đọc, đối chiếu 3 nguồn: hệ thống xếp lịch, bảng báo cáo và số phiên từ sàn. Kết quả chỉ ra các nhóm nguyên nhân lệch, như dữ liệu chỉ ghi ngược một lần hay phiên phát sinh không được ghi, từ đó tách phần hệ thống tự đồng bộ và phần phải điền tay. Báo cáo tiến độ chia theo khu vực để quản lý biết cần nhắc ai.</p>
-<p><strong>3. Phân loại phản hồi.</strong> Câu hỏi từ đội live được xếp vào ba loại: lỗi hệ thống, quy tắc chưa có, thao tác sai. Ngoại lệ như ca qua đêm được viết thành đề xuất quy tắc kèm bằng chứng.</p>
-<p><strong>4. Tự động hóa bản tin sáng.</strong> Script tạo bản tin vận hành hằng ngày, đối chiếu từng mục với bản làm tay trước khi dùng; mục chưa rõ định nghĩa thì chưa đưa vào.</p>
+<p><strong>1. Viết lại quy trình theo hệ thống đang chạy.</strong> Tôi chốt hiện trạng tại một ngày rồi viết 5 quy trình con trong một mục lục. Tôi thêm mốc nghiệm thu và đối soát cuối tháng giữa 6 bên, được kế toán thống nhất trước khi ban hành.</p>
+<p><strong>2. Đối chiếu 3 nguồn bằng SQL chỉ đọc.</strong> Tôi so lịch, bảng báo cáo và số phiên từ sàn. Tôi xác định nhóm lệch do báo cáo chỉ ghi ngược một lần hoặc phiên phát sinh chưa được ghi, rồi chỉ rõ dữ liệu nào tự đồng bộ, dữ liệu nào điền tay. Tôi báo cáo tiến độ theo khu vực để quản lý biết cần nhắc ai.</p>
+<p><strong>3. Phân loại phản hồi.</strong> Tôi chia phản hồi thành ba loại: lỗi hệ thống, thiếu quy tắc và thao tác sai. Ngoại lệ như ca qua đêm được viết thành đề xuất kèm bằng chứng.</p>
+<p><strong>4. Tự động hoá bản tin sáng.</strong> Tôi đối chiếu từng mục với bản làm tay và chỉ đưa vào các mục đã rõ định nghĩa.</p>
 <p><strong>5. Khảo sát khóa luận.</strong> Câu hỏi: điều gì khiến nhân sự vận hành chịu dùng một hệ thống mới? 151 phiếu thu về, lọc theo luật ghi trước còn 123 phiếu hợp lệ. Phân tích bằng SPSS (EFA, hồi quy bội) theo mô hình UTAUT.</p>
 <h2>Kết quả và sản phẩm</h2>
 <ul>
 <li>Quy trình livestream v3.0 ban hành 10/2026, bộ tài liệu đặt trong một mục lục chung.</li>
 <li>Truy vấn đối chiếu 3 nguồn và báo cáo tiến độ theo khu vực, dùng trong họp quản lý đầu tháng.</li>
 <li>Bản tin sáng tạo bằng một lệnh, bỏ bước chép số tay.</li>
-<li>Khảo sát: chỉ ảnh hưởng xã hội có ý nghĩa (Beta 0,431; p &lt; 0,001), mô hình giải thích 60,7% biến thiên ý định dùng. Tôi ghi rõ hạn chế: có thể có sai lệch do cùng một bảng hỏi.</li>
+<li>Khảo sát: chỉ ảnh hưởng xã hội có ý nghĩa thống kê (Beta 0,431, p &lt; 0,001). Mô hình giải thích 60,7% biến thiên ý định dùng. Cùng một bảng hỏi có thể gây sai lệch.</li>
 </ul>
 <h2>Điều tôi học được</h2>
 <ul>
 <li>Tài liệu phải khớp hệ thống tại một ngày chốt.</li>
-<li>Có nhiều nguồn dữ liệu thì cần một bảng nói rõ nguồn nào là gốc và đồng bộ theo hướng nào; thiếu bảng này thì mọi chênh lệch đều trông như lỗi.</li>
+<li>Bảng nguồn gốc và hướng đồng bộ giúp giải thích số lệch giữa các hệ thống.</li>
 <li>Quyền chỉ đọc đủ cho phần lớn việc BA và an toàn hơn cho hệ thống.</li>
-<li>Triển khai hệ thống là việc của lãnh đạo, không chỉ của tính năng.</li>
+<li>Lãnh đạo có vai trò trong việc đưa hệ thống vào sử dụng.</li>
 </ul></div>
 </article>
 
@@ -74,6 +76,8 @@
     <div class="section-heading"><h2>Dự án khác</h2></div>
     <div class="grid grid-three"><a class="card card-compact" href="../../du-an/vay-tin-chap-so/index.html">
 <div class="card-body"><span class="tag bank">Ngân hàng · Dự án cá nhân</span><h3>Vay tín chấp số: thiết kế lại luồng vay trên app ngân hàng</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
+<a class="card card-compact" href="../../du-an/so-sanh-ngan-hang/index.html">
+<div class="card-body"><span class="tag bank">Ngân hàng · Phân tích tài chính</span><h3>ROE của MB đến từ đâu: so sánh MB với 4 ngân hàng qua phân tích báo cáo tài chính 2021-2025</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">Dự án cá nhân</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
 <a class="card card-compact" href="../../du-an/mua-hang-cong-no/index.html">
 <div class="card-body"><span class="tag bank">Gần ngân hàng · Tín dụng</span><h3>Mua hàng – công nợ: hạn mức tín dụng và duyệt nhiều cấp</h3><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></span><span class="more">Xem dự án →</span></div></div></a>
 <a class="card card-compact" href="../../du-an/campaign-hub/index.html">
