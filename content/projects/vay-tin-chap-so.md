@@ -28,7 +28,7 @@ Dự án luyện bốn kỹ năng thường gặp trong tin tuyển BA ngân hà
 Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank, theo góc nhìn khách hàng, không có dữ liệu nội bộ. Phần xử lý phía sau (chấm điểm, thẩm định, tra CIC, giải ngân) là thiết kế giả định cho một "Ngân hàng X". CIC là Trung tâm Thông tin tín dụng quốc gia.
 
 ## Cách tiếp cận
-**1. Quy trình hiện tại.** Không chụp app, không nộp hồ sơ thật. 13 bước lấy từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Từ góc nhìn khách hàng, có 9 điểm có thể cải thiện. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.
+**1. Quy trình hiện tại.** Không chụp app, không nộp hồ sơ thật. Dựng 13 bước từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Xác định 9 điểm có thể cải thiện từ góc nhìn khách hàng. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.
 
 **2. Quy trình đề xuất.** 9 thay đổi, vẽ bằng BPMN (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi rõ điều ngân hàng phải đánh đổi. Ví dụ: hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết cho vay.
 
@@ -57,4 +57,4 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 - **Bài học.** Mỗi đề xuất cần kèm điều ngân hàng phải đánh đổi; nhờ đó người duyệt cân nhắc được cả lợi ích và rủi ro.
 - **Bài học.** Khi chỉ có nguồn công khai, các điểm chưa biết cần được ghi lại; chúng thành danh sách câu hỏi cho dự án thật.
 - **Sẽ làm khác.** Trao đổi với một số người đã vay qua app trước khi chốt các điểm có thể cải thiện, thay vì chỉ dựa vào bài hướng dẫn.
-- **Cần học thêm.** Quy định về cho vay tiêu dùng và cách ngân hàng đặt ngưỡng chấm điểm, phê duyệt tín dụng.
+- **Cần học thêm.** Quy định hiện hành về cho vay tiêu dùng và eKYC; đo hành trình khách bằng dữ liệu thật (tỉ lệ rớt theo bước).

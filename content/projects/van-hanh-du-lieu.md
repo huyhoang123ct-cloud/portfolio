@@ -15,7 +15,7 @@ cover: assets/img/covers/van-hanh-du-lieu.svg
 cover_alt: Minh hoạ đối soát, đối chiếu SQL từ ba nguồn và khảo sát
 tools: Lark Docs, Base | PostgreSQL (SQL chỉ đọc) | SPSS
 downloads:
-ai: AI hỗ trợ viết mã tự động hoá bản tin và vẽ lại hình minh hoạ. Tôi chốt nội dung quy trình, cách đối chiếu số liệu và phân tích khảo sát.
+ai: AI hỗ trợ chạy truy vấn chỉ đọc, soạn nháp câu trả lời, viết mã bản tin và vẽ lại hình; tôi phân loại vấn đề, kiểm kết quả và đề xuất quy tắc.
 ---
 ## Tóm tắt
 - **Bối cảnh.** Đối soát số giờ livestream chưa có mốc chung; số liệu giữa các hệ thống bị lệch.
@@ -58,4 +58,4 @@ Tài liệu xếp lịch còn mô tả quy tắc cũ, và mỗi bên chốt số
 ## Bài học và hướng học tiếp
 - **Bài học.** Tài liệu cần khớp hệ thống tại một ngày chốt; bảng nguồn gốc và hướng đồng bộ giúp giải thích số lệch.
 - **Sẽ làm khác.** Kết hợp bảng hỏi với dữ liệu sử dụng thật của hệ thống để giảm sai lệch do một nguồn.
-- **Cần học thêm.** Quản lý chất lượng dữ liệu và mô hình hoá dữ liệu cho báo cáo đối soát.
+- **Cần học thêm.** SQL nâng cao và mô hình hoá dữ liệu.

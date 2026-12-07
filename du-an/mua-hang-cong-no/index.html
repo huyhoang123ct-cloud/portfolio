@@ -48,12 +48,12 @@
     <h2>Tóm tắt</h2>
 <div class="grid grid-three summary-grid"><p class="summary-item"><strong>Bối cảnh.</strong> Tài liệu quy trình mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây hệ thống.</p>
 <p class="summary-item"><strong>Vai trò.</strong> Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.</p>
-<p class="summary-item"><strong>Kết quả.</strong> Khoảng 10 điểm lệch được nêu trước khi xây, gồm một nghi vấn về cách tính dư nợ.</p></div>
+<p class="summary-item"><strong>Kết quả.</strong> Xác định khoảng 10 điểm lệch giữa tài liệu và hệ thống trước khi xây, gồm một nghi vấn về cách tính dư nợ.</p></div>
 <h2>Bối cảnh</h2>
 <p>Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ, trong giới hạn hạn mức do thương hiệu (brand) cấp. Nhiệm vụ là kiểm tra tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán đã đủ để xây hay chưa.</p>
 <h2>Cách tiếp cận</h2>
 <p><strong>1. Đọc hết nguồn trước khi kết luận.</strong> Đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc của từng nguồn.</p>
-<p><strong>2. Ghi rõ nghi vấn dư nợ.</strong> Mỗi dòng mặt hàng lưu giá trị của cả đơn, nên cộng theo dòng thì dư nợ bị tính lặp. Điểm này được ghi là nghi vấn cần xác nhận trên dữ liệu, kèm đề xuất tách đầu phiếu khỏi dòng hàng.</p>
+<p><strong>2. Ghi rõ nghi vấn dư nợ.</strong> Mỗi dòng mặt hàng lưu giá trị của cả đơn, nên cộng theo dòng thì dư nợ bị tính lặp. Phát hiện và báo cáo nghi vấn này, kèm đề xuất tách đầu phiếu khỏi dòng hàng; cần xác nhận trên dữ liệu.</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Cách lưu</th><th scope="col">Đơn</th><th scope="col">Dòng hàng</th><th scope="col">Dư nợ tính ra</th></tr></thead><tbody><tr><td>Hiện tại</td><td>1 đơn, giá trị 100</td><td>3 dòng, mỗi dòng ghi 100</td><td>300</td></tr><tr><td>Đề xuất</td><td>Đầu phiếu ghi 100</td><td>3 dòng: 40, 35, 25</td><td>100</td></tr></tbody></table></div>
 <p>Số minh hoạ, đơn vị tùy ý.</p>
 <p><strong>3. Đề xuất đổi thứ tự kiểm soát.</strong> Dựa trên bình luận của bộ phận tài chính, đề xuất kiểm hạn mức và tồn kho trước khi đặt hàng, sau đó đối chiếu giá vốn theo hoá đơn.</p>
@@ -71,9 +71,9 @@
 <ul>
 <li><strong>Bài học.</strong> Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.</li>
 <li><strong>Sẽ làm khác.</strong> Xác nhận nghi vấn trên dữ liệu và chốt cấu trúc đơn mua trước khi viết chi tiết màn hình.</li>
-<li><strong>Cần học thêm.</strong> Cách ngân hàng quản lý hạn mức và giám sát dư nợ trong tín dụng doanh nghiệp.</li>
+<li><strong>Cần học thêm.</strong> Kế toán công nợ và đối chiếu giá vốn.</li>
 </ul>
-    <aside class="ai-note"><strong>Vai trò của AI.</strong> Hình minh hoạ trên trang do AI (Codex) vẽ lại theo mô tả của tôi. Phần đối chiếu nguồn, nội dung đặc tả và các đề xuất do tôi chịu trách nhiệm.</aside>
+    <aside class="ai-note"><strong>Vai trò của AI.</strong> AI (Claude Code, Codex) hỗ trợ đọc tài liệu, soạn bản tổng hợp, dựng wireframe và vẽ lại hình; tôi rà soát nguồn, chốt các điểm lệch và đề xuất.</aside>
   </div>
 </article>
 

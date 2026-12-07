@@ -53,7 +53,7 @@
 <p>Dự án luyện bốn kỹ năng thường gặp trong tin tuyển BA ngân hàng: phân tích yêu cầu, mô hình hoá quy trình, kiểm thử và Agile.</p>
 <p>Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank, theo góc nhìn khách hàng, không có dữ liệu nội bộ. Phần xử lý phía sau (chấm điểm, thẩm định, tra CIC, giải ngân) là thiết kế giả định cho một &quot;Ngân hàng X&quot;. CIC là Trung tâm Thông tin tín dụng quốc gia.</p>
 <h2>Cách tiếp cận</h2>
-<p><strong>1. Quy trình hiện tại.</strong> Không chụp app, không nộp hồ sơ thật. 13 bước lấy từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Từ góc nhìn khách hàng, có 9 điểm có thể cải thiện. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.</p>
+<p><strong>1. Quy trình hiện tại.</strong> Không chụp app, không nộp hồ sơ thật. Dựng 13 bước từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Xác định 9 điểm có thể cải thiện từ góc nhìn khách hàng. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.</p>
 <p><strong>2. Quy trình đề xuất.</strong> 9 thay đổi, vẽ bằng BPMN (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi rõ điều ngân hàng phải đánh đổi. Ví dụ: hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết cho vay.</p>
 <div class="image-grid comparison-grid"><figure><a href="../../assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png"><img src="../../assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png" loading="lazy" width="2400" height="406" alt="Trước: Hành trình hiện tại theo nguồn công khai; ô đỏ là điểm khách dễ bị vướng."></a><figcaption><span class="comparison-label">Trước</span> Hành trình hiện tại theo nguồn công khai; ô đỏ là điểm khách dễ bị vướng.</figcaption></figure><figure><a href="../../assets/img/vay-tin-chap-so/quy-trinh-moi.png"><img src="../../assets/img/vay-tin-chap-so/quy-trinh-moi.png" loading="lazy" width="2000" height="1123" alt="Sau: Quy trình đề xuất cấp 1, vẽ trên draw.io."></a><figcaption><span class="comparison-label is-after">Sau</span> Quy trình đề xuất cấp 1, vẽ trên draw.io.</figcaption></figure></div>
 <p><strong>3. Yêu cầu và backlog.</strong> BRD (tài liệu yêu cầu nghiệp vụ) gồm 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ và 15 chỉ số đo. Yêu cầu được chia thành 15 user story (yêu cầu viết từ góc nhìn người dùng, kèm tiêu chí nghiệm thu), nhập vào Jira và lập Sprint 1.</p>
@@ -70,7 +70,7 @@
 <li><strong>Bài học.</strong> Mỗi đề xuất cần kèm điều ngân hàng phải đánh đổi; nhờ đó người duyệt cân nhắc được cả lợi ích và rủi ro.</li>
 <li><strong>Bài học.</strong> Khi chỉ có nguồn công khai, các điểm chưa biết cần được ghi lại; chúng thành danh sách câu hỏi cho dự án thật.</li>
 <li><strong>Sẽ làm khác.</strong> Trao đổi với một số người đã vay qua app trước khi chốt các điểm có thể cải thiện, thay vì chỉ dựa vào bài hướng dẫn.</li>
-<li><strong>Cần học thêm.</strong> Quy định về cho vay tiêu dùng và cách ngân hàng đặt ngưỡng chấm điểm, phê duyệt tín dụng.</li>
+<li><strong>Cần học thêm.</strong> Quy định hiện hành về cho vay tiêu dùng và eKYC; đo hành trình khách bằng dữ liệu thật (tỉ lệ rớt theo bước).</li>
 </ul>
     <aside class="ai-note"><strong>Vai trò của AI.</strong> AI (Claude, Codex) hỗ trợ soạn nháp tài liệu, dựng wireframe và deck theo đặc tả. Tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.</aside>
   </div>

@@ -35,7 +35,7 @@ Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo 
 
 **2. Đặt luật duyệt và trả lại.** Trưởng nhóm và người phụ trách (PIC) được lùi từng bước, bắt buộc ghi lý do. Chiến dịch đang chạy chỉ được tạm hoãn hoặc huỷ.
 
-**3. Kiểm quyền của 6 vai trò.** Yêu cầu chặn quyền ở tầng database; kiểm từng quyền đọc, thêm, sửa, xoá bằng tài khoản đúng vai.
+**3. Kiểm thử quyền của 6 vai trò.** Thiết kế yêu cầu chặn quyền ở tầng database; kiểm thử từng quyền đọc, thêm, sửa, xoá bằng tài khoản đúng vai.
 
 **4. Kiểm soát thay đổi.** Mỗi thay đổi database có phương án hoàn tác và được thử trong giao dịch luôn huỷ. Vì môi trường thử và thật dùng chung database, mỗi lệnh đều được duyệt trước khi áp.
 
@@ -60,4 +60,4 @@ Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo 
 ## Bài học và hướng học tiếp
 - **Bài học.** Soát độc lập giúp phát hiện phần lớn lỗi phân quyền; quy tắc cần ghi vào phiếu việc để agent AI áp dụng nhất quán.
 - **Sẽ làm khác.** Tách database thử và thật ngay từ đầu, thay vì bù bằng bước duyệt từng lệnh.
-- **Cần học thêm.** Quy trình quản lý thay đổi và kiểm soát truy cập theo chuẩn áp dụng trong ngân hàng.
+- **Cần học thêm.** Quản lý môi trường thử và thật; kiểm thử tự động cơ bản.

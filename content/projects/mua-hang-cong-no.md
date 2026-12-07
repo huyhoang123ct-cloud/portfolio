@@ -10,17 +10,17 @@ role: Business Analyst
 org: UpBase
 period: 11/2026
 scope: Giai đoạn đặc tả, trước khi xây hệ thống mua hàng
-result: Nêu **khoảng 10 điểm lệch** trước khi xây, gồm nghi vấn dư nợ bị cộng lặp có thể làm cảnh báo vượt hạn mức bật sai.
+result: Xác định **khoảng 10 điểm lệch** giữa tài liệu và hệ thống trước khi xây, gồm nghi vấn dư nợ bị cộng lặp có thể làm cảnh báo vượt hạn mức bật sai.
 cover: assets/img/covers/mua-hang-cong-no.svg
 cover_alt: Sơ đồ duyệt nhiều cấp và kiểm tra dư nợ theo hạn mức
 tools: Lark Base | Lark Docs, Sheets | Lark Whiteboard | Wireframe HTML
 downloads:
-ai: Hình minh hoạ trên trang do AI (Codex) vẽ lại theo mô tả của tôi. Phần đối chiếu nguồn, nội dung đặc tả và các đề xuất do tôi chịu trách nhiệm.
+ai: AI (Claude Code, Codex) hỗ trợ đọc tài liệu, soạn bản tổng hợp, dựng wireframe và vẽ lại hình; tôi rà soát nguồn, chốt các điểm lệch và đề xuất.
 ---
 ## Tóm tắt
 - **Bối cảnh.** Tài liệu quy trình mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây hệ thống.
 - **Vai trò.** Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.
-- **Kết quả.** Khoảng 10 điểm lệch được nêu trước khi xây, gồm một nghi vấn về cách tính dư nợ.
+- **Kết quả.** Xác định khoảng 10 điểm lệch giữa tài liệu và hệ thống trước khi xây, gồm một nghi vấn về cách tính dư nợ.
 
 ## Bối cảnh
 Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ, trong giới hạn hạn mức do thương hiệu (brand) cấp. Nhiệm vụ là kiểm tra tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán đã đủ để xây hay chưa.
@@ -28,7 +28,7 @@ Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt n
 ## Cách tiếp cận
 **1. Đọc hết nguồn trước khi kết luận.** Đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc của từng nguồn.
 
-**2. Ghi rõ nghi vấn dư nợ.** Mỗi dòng mặt hàng lưu giá trị của cả đơn, nên cộng theo dòng thì dư nợ bị tính lặp. Điểm này được ghi là nghi vấn cần xác nhận trên dữ liệu, kèm đề xuất tách đầu phiếu khỏi dòng hàng.
+**2. Ghi rõ nghi vấn dư nợ.** Mỗi dòng mặt hàng lưu giá trị của cả đơn, nên cộng theo dòng thì dư nợ bị tính lặp. Phát hiện và báo cáo nghi vấn này, kèm đề xuất tách đầu phiếu khỏi dòng hàng; cần xác nhận trên dữ liệu.
 
 | Cách lưu | Đơn | Dòng hàng | Dư nợ tính ra |
 |---|---|---|---|
@@ -64,4 +64,4 @@ Số minh hoạ, đơn vị tùy ý.
 ## Bài học và hướng học tiếp
 - **Bài học.** Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.
 - **Sẽ làm khác.** Xác nhận nghi vấn trên dữ liệu và chốt cấu trúc đơn mua trước khi viết chi tiết màn hình.
-- **Cần học thêm.** Cách ngân hàng quản lý hạn mức và giám sát dư nợ trong tín dụng doanh nghiệp.
+- **Cần học thêm.** Kế toán công nợ và đối chiếu giá vốn.

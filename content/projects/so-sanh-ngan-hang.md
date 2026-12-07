@@ -62,4 +62,4 @@ Nguồn: báo cáo tài chính hợp nhất đã kiểm toán 2021-2025 của 5 
 ## Bài học và hướng học tiếp
 - **Bài học.** So sánh cần cùng công thức, cùng phạm vi số liệu; giữ cả số công bố ban đầu và số trình bày lại để truy vết.
 - **Sẽ làm khác.** Bổ sung chất lượng tài sản theo nhóm nợ và cơ cấu cho vay trước khi nhận xét về chi phí dự phòng.
-- **Cần học thêm.** Quy định về tỷ lệ an toàn vốn theo chuẩn Basel và cách đọc thuyết minh báo cáo tài chính ngân hàng.
+- **Cần học thêm.** Chuẩn an toàn vốn Basel và cách đọc CAR; đọc thuyết minh báo cáo tài chính; dựng dashboard bằng Power BI.

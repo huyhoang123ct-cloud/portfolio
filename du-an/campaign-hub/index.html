@@ -55,7 +55,7 @@
 <h2>Cách tiếp cận</h2>
 <p><strong>1. Chuẩn hoá quy trình.</strong> Viết yêu cầu, đặc tả và tiêu chí nghiệm thu từ tài liệu và file mẫu của các đội; trưởng nhóm duyệt ở từng cổng. Quy trình có 7 giai đoạn, 13 loại chiến dịch và thư viện 266 đầu việc để tự sinh checklist khi khởi động (kick off) chiến dịch.</p>
 <p><strong>2. Đặt luật duyệt và trả lại.</strong> Trưởng nhóm và người phụ trách (PIC) được lùi từng bước, bắt buộc ghi lý do. Chiến dịch đang chạy chỉ được tạm hoãn hoặc huỷ.</p>
-<p><strong>3. Kiểm quyền của 6 vai trò.</strong> Yêu cầu chặn quyền ở tầng database; kiểm từng quyền đọc, thêm, sửa, xoá bằng tài khoản đúng vai.</p>
+<p><strong>3. Kiểm thử quyền của 6 vai trò.</strong> Thiết kế yêu cầu chặn quyền ở tầng database; kiểm thử từng quyền đọc, thêm, sửa, xoá bằng tài khoản đúng vai.</p>
 <p><strong>4. Kiểm soát thay đổi.</strong> Mỗi thay đổi database có phương án hoàn tác và được thử trong giao dịch luôn huỷ. Vì môi trường thử và thật dùng chung database, mỗi lệnh đều được duyệt trước khi áp.</p>
 <p><strong>5. Chốt phạm vi thí điểm.</strong> Giữ checklist, luồng duyệt và nhập số dạng bảng. Bảng điều khiển tự động và dữ liệu bán hàng để sau thí điểm. Màn hình dùng số minh hoạ trong lúc chờ phê duyệt dữ liệu.</p>
 <h2>Bằng chứng</h2>
@@ -71,7 +71,7 @@
 <ul>
 <li><strong>Bài học.</strong> Soát độc lập giúp phát hiện phần lớn lỗi phân quyền; quy tắc cần ghi vào phiếu việc để agent AI áp dụng nhất quán.</li>
 <li><strong>Sẽ làm khác.</strong> Tách database thử và thật ngay từ đầu, thay vì bù bằng bước duyệt từng lệnh.</li>
-<li><strong>Cần học thêm.</strong> Quy trình quản lý thay đổi và kiểm soát truy cập theo chuẩn áp dụng trong ngân hàng.</li>
+<li><strong>Cần học thêm.</strong> Quản lý môi trường thử và thật; kiểm thử tự động cơ bản.</li>
 </ul>
     <aside class="ai-note"><strong>Vai trò của AI.</strong> Mã do agent AI (Claude Code, Codex) viết theo phiếu việc tôi soạn; một agent khác soát độc lập. Tôi chốt phạm vi, đặc tả và duyệt từng thay đổi trước khi áp.</aside>
   </div>
