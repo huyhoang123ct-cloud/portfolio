@@ -9,19 +9,32 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent
 PROJECT_KEYS = (
-    "title", "headline", "slug", "order", "role", "period", "result", "cover", "cover_alt",
+    "title", "headline", "slug", "order", "role", "period", "scope", "ai", "result", "cover", "cover_alt",
 )
 PROJECT_SECTIONS = (
-    "Tóm tắt 30 giây",
-    "Bài toán",
-    "Cách tôi làm",
-    "Kết quả và sản phẩm",
-    "Điều tôi học được",
+    "Tóm tắt",
+    "Bối cảnh",
+    "Cách tiếp cận",
+    "Bằng chứng",
+    "Kết quả",
+    "Bài học và hướng học tiếp",
 )
-EVIDENCE = "Bằng chứng"
+OLD_PROJECT_SECTIONS = {
+    "Tóm tắt 30 giây": "Tóm tắt",
+    "Bài toán": "Bối cảnh",
+    "Cách tôi làm": "Cách tiếp cận",
+    "Kết quả và sản phẩm": "Kết quả",
+    "Điều tôi học được": "Bài học và hướng học tiếp",
+}
+SUMMARY_LABELS = ("Bối cảnh", "Vai trò", "Kết quả")
+SUMMARY_ITEM = re.compile(r"\*\*(.+?)([.:])\*\*\s+(.+)")
 PROJECT_GROUPS = (
-    ("ngan-hang", "Dự án ngân hàng · tự làm, dữ liệu công khai"),
+    ("ngan-hang", "Dự án cá nhân về ngân hàng · dữ liệu công khai"),
     ("upbase", "Công việc tại UpBase · 09–12/2026"),
+)
+SELF_PRAISE = re.compile(
+    r"\b(?:trọn vẹn|đầy đủ|xuất sắc|toàn diện|chuyên sâu|thành thạo|vượt trội|đột phá)\b",
+    re.IGNORECASE,
 )
 INTERNAL_CODE = re.compile(r"\b(MS|TĐ|FR|BR|US|TC|NFR|KPI)-?\d+\b")
 PHONE = re.compile(r"(?<![\w+])(?:\+84|0)(?:[ .\u00a0-]*\d){9,10}(?![ .\u00a0-]*\d)")
@@ -171,6 +184,8 @@ class Page:
         figure_class = ' class="portrait"' if size and size[1] > size[0] else ""
         if label:
             caption = re.sub(r"^(Trước|Sau):\s*", "", caption, flags=re.IGNORECASE)
+        if caption.lstrip().startswith("Tôi "):
+            self.warn('chú thích ảnh không bắt đầu bằng "Tôi"')
         badge = ""
         if label:
             label_class = "comparison-label is-after" if label == "Sau" else "comparison-label"
@@ -320,9 +335,37 @@ class Page:
         if PHONE.search(text):
             self.warn("có chuỗi giống số điện thoại")
 
+    def check_self_praise(self, text):
+        plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", text)).replace("**", "")
+        terms = dict.fromkeys(match.group().lower() for match in SELF_PRAISE.finditer(plain))
+        if terms:
+            self.warn(f"có từ tự khen: {', '.join(terms)}")
+
+    def summary(self, lines, *, check_labels):
+        items = [LIST_ITEM.fullmatch(line.strip()) for line in lines if line.strip()]
+        if len(items) != 3 or not all(item and item[1] == "-" for item in items):
+            if check_labels:
+                self.warn("mục Tóm tắt cần đúng 3 dòng danh sách với nhãn Bối cảnh, Vai trò, Kết quả")
+            return self.markdown(lines)
+
+        values = [item[2] for item in items]
+        if check_labels:
+            values = [re.sub(r"^(\*\*[^*]+)\*\*:", r"\1:**", value) for value in values]
+            labels = [SUMMARY_ITEM.fullmatch(value) for value in values]
+            if tuple(label[1] if label else "" for label in labels) != SUMMARY_LABELS:
+                self.warn("nhãn tóm tắt phải theo thứ tự Bối cảnh, Vai trò, Kết quả, in đậm và có dấu câu")
+            if any(label and label[2] == ":" for label in labels):
+                self.warn("nhãn tóm tắt nên kết thúc bằng dấu chấm")
+
+        boxes = "\n".join(f'<p class="summary-item">{self.inline(value)}</p>' for value in values)
+        return f'<div class="grid grid-three summary-grid">{boxes}</div>'
+
     def project_body(self, lines):
         chunks = list(sections(lines))
         headings = tuple(title for title, _ in chunks if title)
+        for title in headings:
+            if title in OLD_PROJECT_SECTIONS:
+                self.warn(f"{title}: tiêu đề cũ, đổi thành {OLD_PROJECT_SECTIONS[title]}")
         missing = [heading for heading in PROJECT_SECTIONS if heading not in headings]
         if missing:
             self.warn(f"thiếu mục: {', '.join(missing)}")
@@ -330,12 +373,6 @@ class Page:
             title for title in PROJECT_SECTIONS if title in headings
         ):
             self.warn("các mục bắt buộc chưa đúng thứ tự hoặc bị lặp")
-        if EVIDENCE in headings:
-            position = headings.index(EVIDENCE)
-            surrounding = headings[max(0, position - 1):position + 2]
-            expected = (PROJECT_SECTIONS[0], EVIDENCE, PROJECT_SECTIONS[1])
-            if headings.count(EVIDENCE) != 1 or surrounding != expected:
-                self.warn("mục Bằng chứng phải nằm ngay sau Tóm tắt 30 giây và trước Bài toán")
         body = "\n".join(lines)
         plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", body))
         plain = re.sub(r"(?m)^:::nhung\s+([^=\n]+)=.*$", r"\1", plain)
@@ -350,17 +387,18 @@ class Page:
         for title, block in chunks:
             if title:
                 output.append(f"<h2>{self.inline(title)}</h2>")
-            items = [LIST_ITEM.match(line.strip()) for line in block if line.strip()]
-            if title == PROJECT_SECTIONS[0] and len(items) == 3 and all(
-                item and item[1] == "-" for item in items
-            ):
-                boxes = "\n".join(
-                    f'<p class="summary-item">{self.inline(item[2])}</p>' for item in items
-                )
-                output.append(f'<div class="grid grid-three summary-grid">{boxes}</div>')
-            elif title == EVIDENCE:
+            if title in ("Tóm tắt", "Tóm tắt 30 giây"):
+                output.append(self.summary(block, check_labels=title == "Tóm tắt"))
+            elif title == "Bằng chứng":
                 output.append(self.evidence(block))
             else:
+                if title == "Bài học và hướng học tiếp":
+                    lessons = CODE_BLOCK.sub("", "\n".join(block)).splitlines()
+                    count = sum(line.strip().startswith("- ") for line in lessons)
+                    if count < 2:
+                        self.warn("mục Bài học và hướng học tiếp cần ít nhất 2 ý")
+                    elif count > 6:
+                        self.warn("mục Bài học và hướng học tiếp có hơn 6 ý")
                 output.append(self.markdown(block))
         return "\n".join(output)
 
@@ -454,7 +492,8 @@ def project_groups(page, projects):
 
 
 def project_intro(page, data):
-    tools = "".join(f"<li>{escape(tool)}</li>" for tool in split_field(data.get("tools", "")))
+    role = " · ".join(data[key] for key in ("role", "org") if data.get(key))
+    ai = escape(data.get("ai", ""))
     buttons = []
     for item in split_field(data.get("downloads", "")):
         label, equals, path = item.partition("=")
@@ -470,8 +509,11 @@ def project_intro(page, data):
         "tag": tag_html(data),
         "title": escape(data.get("title", "")),
         "headline": escape(data.get("headline", "")),
-        "meta": project_meta(data),
-        "tools": f'<ul class="tool-list" aria-label="Công cụ">{tools}</ul>' if tools else "",
+        "role": escape(role or "—"),
+        "period": escape(data.get("period") or "—"),
+        "scope": escape(data.get("scope") or "—"),
+        "tools": escape(", ".join(split_field(data.get("tools", ""))) or "—"),
+        "ai_note": f'<aside class="ai-note"><strong>Vai trò của AI.</strong> {ai}</aside>' if ai else "",
         "downloads": '<div class="actions">' + " ".join(buttons) + "</div>" if buttons else "",
     }
 
@@ -519,6 +561,7 @@ def build():
 
     home = Page(site_source, home_path, outputs, warnings)
     home.check_text("\n".join(site.values()) + "\n" + "\n".join(skills))
+    home.check_self_praise("\n".join(site.get(key, "") for key in ("lead", "contact_text")))
     cv, _ = home.link(site.get("cv", ""))
     home_body = fill(
         templates["home"],
@@ -556,9 +599,10 @@ def build():
             page.warn("order phải là số nguyên")
         if data.get("group") and data["group"] not in dict(PROJECT_GROUPS):
             page.warn("group phải là ngan-hang hoặc upbase")
-        visible_keys = ("title", "headline", "tag", "role", "org", "period", "result", "cover_alt", "tools")
+        visible_keys = ("title", "headline", "tag", "role", "org", "period", "scope", "result", "cover_alt", "tools", "ai")
         download_labels = [item.partition("=")[0] for item in split_field(data.get("downloads", ""))]
         page.check_text("\n".join([data.get(key, "") for key in visible_keys] + download_labels + lines))
+        page.check_self_praise("\n".join([data.get("headline", ""), data.get("result", ""), *lines]))
         project_body = fill(
             templates["project"],
             root=page.root,

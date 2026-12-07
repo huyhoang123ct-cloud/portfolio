@@ -1,14 +1,14 @@
 ---
 name: Giáp Huy Hoàng
-eyebrow: Đang tìm vị trí BA · 2027
+eyebrow: Sinh viên năm cuối · Tìm vị trí BA từ 2027
 role: Business Analyst · Ngân hàng – Tài chính
-lead: Tôi phân tích quy trình, viết yêu cầu và thiết kế kiểm thử cho các hệ thống có duyệt nhiều cấp, hạn mức tín dụng và đối soát số liệu; đọc báo cáo tài chính ngân hàng bằng Excel và SQL.
+lead: Sinh viên năm cuối ngành Quản trị Kinh doanh Số, đã thực hành phân tích nghiệp vụ qua công việc tại UpBase và các dự án cá nhân về ngân hàng: mô hình hoá quy trình, viết yêu cầu, thiết kế kiểm thử, đối soát số liệu bằng Excel và SQL. Mong muốn tiếp tục học hỏi ở vị trí Business Analyst trong lĩnh vực ngân hàng – tài chính.
 facts: **NEU** · Quản trị Kinh doanh Số, 2027 | **GPA** 3.45/4.00 | **IELTS** 6.5 | Hà Nội
 cv: files/CV_GiapHuyHoang_BA.pdf
 email: huyhoang123ct@gmail.com
-contact_text: Tôi đang tìm vị trí Business Analyst trong ngân hàng – tài chính, bắt đầu từ năm 2027.
+contact_text: Tôi đang tìm vị trí Business Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.
 projects_title: Dự án tiêu biểu
-projects_note: Mỗi trang có hình bằng chứng; bấm để phóng to
+projects_note: Mỗi trang dự án có hình bằng chứng; bấm vào hình để phóng to.
 ---
 ## Phân tích nghiệp vụ
 - BRD, SRS

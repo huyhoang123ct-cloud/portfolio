@@ -5,12 +5,19 @@
       {{ tag }}
       <h1>{{ title }}</h1>
       <p class="role">{{ headline }}</p>
-      <p class="project-meta">{{ meta }}</p>
-      {{ tools }}
+      <dl class="project-facts">
+        <div><dt>Vai trò</dt><dd>{{ role }}</dd></div>
+        <div><dt>Thời gian</dt><dd>{{ period }}</dd></div>
+        <div><dt>Phạm vi</dt><dd>{{ scope }}</dd></div>
+        <div><dt>Công cụ</dt><dd>{{ tools }}</dd></div>
+      </dl>
       {{ downloads }}
     </div>
   </header>
-  <div class="wrap block prose">{{ body }}</div>
+  <div class="wrap block prose">
+    {{ body }}
+    {{ ai_note }}
+  </div>
 </article>
 
 <section class="block related">

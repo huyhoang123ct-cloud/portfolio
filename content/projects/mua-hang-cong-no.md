@@ -1,66 +1,67 @@
 ---
 title: Mua hàng – công nợ
-headline: Hạn mức tín dụng và duyệt nhiều cấp
+headline: Rà soát đặc tả mua hàng có hạn mức tín dụng và duyệt nhiều cấp
 slug: mua-hang-cong-no
 order: 3
 group: upbase
-tag: Gần ngân hàng · Tín dụng
+tag: Hạn mức · Duyệt nhiều cấp
 tag_style: bank
 role: Business Analyst
 org: UpBase
 period: 11/2026
-result: Tìm ra **khoảng 10 điểm lệch** trước khi xây, gồm nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.
+scope: Giai đoạn đặc tả, trước khi xây hệ thống mua hàng
+result: Nêu **khoảng 10 điểm lệch** trước khi xây, gồm nghi vấn dư nợ bị cộng lặp có thể làm cảnh báo vượt hạn mức bật sai.
 cover: assets/img/covers/mua-hang-cong-no.svg
 cover_alt: Sơ đồ duyệt nhiều cấp và kiểm tra dư nợ theo hạn mức
 tools: Lark Base | Lark Docs, Sheets | Lark Whiteboard | Wireframe HTML
 downloads:
+ai: Hình minh hoạ trên trang do AI (Codex) vẽ lại theo mô tả của tôi. Phần đối chiếu nguồn, nội dung đặc tả và các đề xuất do tôi chịu trách nhiệm.
 ---
-## Tóm tắt 30 giây
-- **Bài toán:** Tài liệu mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây.
-- **Tôi làm:** Đối chiếu nguồn, viết đặc tả tính năng, chuỗi duyệt, phân quyền và phác thảo màn hình.
-- **Kết quả:** Khoảng 10 điểm lệch được nêu trước khi xây, trong đó có nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.
+## Tóm tắt
+- **Bối cảnh.** Tài liệu quy trình mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây hệ thống.
+- **Vai trò.** Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.
+- **Kết quả.** Khoảng 10 điểm lệch được nêu trước khi xây, gồm một nghi vấn về cách tính dư nợ.
 
-## Bằng chứng
-![Tôi vẽ chuỗi duyệt và đề xuất hai điểm kiểm soát trước khi đặt hàng và khi đối chiếu hoá đơn.](assets/img/mua-hang-cong-no/chuoi-duyet.png)
-![Tôi xác định dữ liệu đi giữa Base và hệ thống kho, cùng cách tránh tạo trùng đơn.](assets/img/mua-hang-cong-no/luong-tich-hop.png)
-![Tôi lập ma trận để xác định ai lập, ai duyệt và ai xem ở từng bước.](assets/img/mua-hang-cong-no/ma-tran-phan-quyen.png)
-:::xem-them
-![Wireframe kế hoạch quý tôi dựng: số theo mặt hàng, ngân sách và trạng thái chờ brand duyệt.](assets/img/mua-hang-cong-no/wireframe-ke-hoach-quy.png)
-![Wireframe sửa kế hoạch tháng: chia số cần nhập thành các đợt, báo phần còn chưa chia.](assets/img/mua-hang-cong-no/wireframe-chia-dot.png)
-![Tôi gom tài liệu về một nguồn và ghi phần đã đọc ở từng tài liệu.](assets/img/mua-hang-cong-no/tai-lieu-nguon.png)
-:::
+## Bối cảnh
+Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ, trong giới hạn hạn mức do thương hiệu (brand) cấp. Nhiệm vụ là kiểm tra tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán đã đủ để xây hay chưa.
 
-## Bài toán
-Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ tới hạn mức brand cấp. Tôi cần kiểm tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán xem đã đủ để xây hay chưa.
+## Cách tiếp cận
+**1. Đọc hết nguồn trước khi kết luận.** Đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc của từng nguồn.
 
-## Cách tôi làm
-**1. Đọc đủ rồi mới kết luận.** Tôi đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc theo nguồn.
-
-**2. Ghi rõ nghi vấn dư nợ.** Mỗi dòng mặt hàng lưu giá trị cả đơn. Nếu cộng theo dòng, dư nợ bị tính lặp và cảnh báo có thể bật sai. Tôi ghi đây là nghi vấn cần xác nhận trên dữ liệu và đề xuất tách đầu phiếu khỏi dòng hàng.
+**2. Ghi rõ nghi vấn dư nợ.** Mỗi dòng mặt hàng lưu giá trị của cả đơn, nên cộng theo dòng thì dư nợ bị tính lặp. Điểm này được ghi là nghi vấn cần xác nhận trên dữ liệu, kèm đề xuất tách đầu phiếu khỏi dòng hàng.
 
 | Cách lưu | Đơn | Dòng hàng | Dư nợ tính ra |
 |---|---|---|---|
 | Hiện tại | 1 đơn, giá trị 100 | 3 dòng, mỗi dòng ghi 100 | 300 |
 | Đề xuất | Đầu phiếu ghi 100 | 3 dòng: 40, 35, 25 | 100 |
 
-Số giả, đơn vị tùy ý.
+Số minh hoạ, đơn vị tùy ý.
 
-**3. Đặt lại thứ tự kiểm soát.** Từ bình luận của tài chính, tôi đề xuất kiểm hạn mức và tồn kho trước khi đặt, rồi đối chiếu giá vốn theo hoá đơn.
+**3. Đề xuất đổi thứ tự kiểm soát.** Dựa trên bình luận của bộ phận tài chính, đề xuất kiểm hạn mức và tồn kho trước khi đặt hàng, sau đó đối chiếu giá vốn theo hoá đơn.
 
 :::truoc-sau
-![Tôi phát hiện vượt hạn mức sau khi đặt có thể buộc phải huỷ đơn.](assets/img/mua-hang-cong-no/truoc-kiem-sau.png)
-![Tôi đề xuất kiểm hạn mức và tồn kho trước khi đặt, rồi đối chiếu giá vốn.](assets/img/mua-hang-cong-no/sau-kiem-truoc.png)
+![Trước: Kiểm hạn mức sau khi đặt hàng; nếu vượt có thể phải huỷ đơn.](assets/img/mua-hang-cong-no/truoc-kiem-sau.png)
+![Sau: Kiểm hạn mức và tồn kho trước khi đặt, rồi đối chiếu giá vốn theo hoá đơn.](assets/img/mua-hang-cong-no/sau-kiem-truoc.png)
 :::
 
-**4. Đặc tả và phác thảo màn hình.** Tôi đặc tả 59 tính năng, chuỗi duyệt nhiều cấp và quyền từng vai. Mỗi lần từ chối phải trả phiếu kèm lý do. Gọi lại yêu cầu tạo đơn nhiều lần vẫn chỉ ra một đơn. Wireframe chia 8 khu, từ Việc cần làm tới Quản trị, và qua nhiều vòng góp ý.
+**4. Đặc tả và phác thảo màn hình.** Đặc tả 59 tính năng, chuỗi duyệt nhiều cấp và quyền của từng vai trò. Mỗi lần từ chối phải trả phiếu kèm lý do. Yêu cầu tạo đơn gửi lại nhiều lần vẫn chỉ tạo một đơn. Wireframe chia 8 khu, chỉnh qua nhiều vòng góp ý.
 
-## Kết quả và sản phẩm
-- Một tài liệu nguồn thay cho ba tài liệu và nhiều sơ đồ rời.
-- Khoảng 10 điểm lệch và việc còn mở: lệch giữa tài liệu, lệch với dữ liệu thật, nghi vấn công thức, thông tin tích hợp còn thiếu.
-- Đặc tả 59 tính năng, chuỗi duyệt, phân quyền, wireframe.
-- Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.
+## Bằng chứng
+![Chuỗi duyệt ba giai đoạn, với hai điểm kiểm soát đề xuất: trước khi đặt hàng và khi đối chiếu hoá đơn.](assets/img/mua-hang-cong-no/chuoi-duyet.png)
+![Luồng dữ liệu giữa Base và hệ thống kho, kèm cách tránh tạo trùng đơn.](assets/img/mua-hang-cong-no/luong-tich-hop.png)
+![Ma trận phân quyền: ai lập, ai duyệt, ai xem ở từng bước.](assets/img/mua-hang-cong-no/ma-tran-phan-quyen.png)
+:::xem-them
+![Wireframe kế hoạch quý: số theo mặt hàng, ngân sách và trạng thái chờ thương hiệu duyệt.](assets/img/mua-hang-cong-no/wireframe-ke-hoach-quy.png)
+![Wireframe sửa kế hoạch tháng: chia số cần nhập thành các đợt, báo phần chưa chia.](assets/img/mua-hang-cong-no/wireframe-chia-dot.png)
+![Tài liệu nguồn tổng hợp, có cột trạng thái đọc của từng tài liệu.](assets/img/mua-hang-cong-no/tai-lieu-nguon.png)
+:::
 
-## Điều tôi học được
-- Bình luận có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.
-- Cần xác nhận nghi vấn trên dữ liệu và sửa cấu trúc trước khi dựng app.
-- Hai điểm gần nghiệp vụ ngân hàng là kiểm dư nợ theo hạn mức và đối chiếu chứng từ trước khi chi tiền.
+## Kết quả
+- **Tài liệu nguồn.** Một tài liệu thay cho ba tài liệu và nhiều sơ đồ rời; đặc tả 59 tính năng.
+- **Điểm lệch.** Khoảng 10 điểm lệch và việc còn mở: lệch giữa tài liệu, lệch với dữ liệu thật, nghi vấn công thức, thông tin tích hợp còn thiếu.
+- **Giới hạn.** Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai; nghi vấn dư nợ cần được xác nhận trên dữ liệu. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.
+
+## Bài học và hướng học tiếp
+- **Bài học.** Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.
+- **Sẽ làm khác.** Xác nhận nghi vấn trên dữ liệu và chốt cấu trúc đơn mua trước khi viết chi tiết màn hình.
+- **Cần học thêm.** Cách ngân hàng quản lý hạn mức và giám sát dư nợ trong tín dụng doanh nghiệp.

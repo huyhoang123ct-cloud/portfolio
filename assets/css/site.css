@@ -172,16 +172,26 @@ footer { padding: 20px; color: var(--muted-fg); font-size: 13px; text-align: cen
 
 .project-hero { padding-block: 16px 32px; }
 .project-hero .tag { display: table; margin: 4px 0 8px; }
-.project-meta { margin-top: 10px; color: var(--muted-fg); }
-.project-hero .actions { margin-top: 18px; }
-.tool-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; list-style: none; }
-.tool-list li {
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--muted);
-  color: var(--muted-fg);
-  font-size: 14px;
+.project-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1.1fr) minmax(0, 1.6fr);
+  gap: 12px 24px;
+  margin: 20px 0 0;
 }
+.project-facts dt {
+  color: var(--muted-fg);
+  font-size: 13px;
+}
+.project-facts dd { margin: 0; }
+.project-hero .actions { margin-top: 18px; }
+.ai-note {
+  max-width: 68ch;
+  padding: 12px 16px;
+  border-left: 3px solid var(--secondary);
+  background: var(--bg);
+  color: var(--muted-fg);
+}
+.ai-note strong { color: var(--primary); }
 .summary-item > strong:first-child { display: block; margin-bottom: 4px; color: var(--primary); }
 .prose > * + * { margin-top: 16px; }
 .prose > h2:not(:first-child) { margin-top: 48px; }
@@ -289,6 +299,7 @@ footer { padding: 20px; color: var(--muted-fg); font-size: 13px; text-align: cen
   .nav-links { flex-wrap: wrap; gap: 0 20px; }
   .hero { padding-block: 40px 36px; }
   .project-hero { padding-block: 12px 24px; }
+  .project-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
   h1 { font-size: 34px; }
   h2 { font-size: 25px; }
   .role { font-size: 19px; }
