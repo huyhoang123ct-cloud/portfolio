@@ -35,7 +35,7 @@ Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo 
 :::
 
 ## Cách tôi làm
-**1. Chuẩn hóa quy trình.** Tôi viết yêu cầu, đặc tả và tiêu chí nghiệm thu từ tài liệu và file mẫu của các đội. Trưởng nhóm duyệt ở từng cổng. Quy trình có 7 giai đoạn, 13 loại chiến dịch và thư viện 266 đầu việc để tự sinh checklist khi kick off.
+**1. Chuẩn hóa quy trình.** Tôi viết yêu cầu, đặc tả và tiêu chí nghiệm thu từ tài liệu và file mẫu của các đội. Trưởng nhóm duyệt ở từng cổng. Quy trình có 7 bước (gom thành 3 giai đoạn), 13 loại chiến dịch và thư viện 266 đầu việc để tự sinh checklist khi kick off.
 
 **2. Đặt luật duyệt và trả lại.** Trưởng nhóm và người phụ trách được lùi từng bước, bắt buộc ghi lý do. Chiến dịch đang chạy chỉ được tạm hoãn hoặc huỷ.
 

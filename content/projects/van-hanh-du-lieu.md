@@ -34,6 +34,8 @@ Tài liệu xếp lịch mô tả quy tắc cũ. Mỗi bên chốt số theo cá
 ## Cách tôi làm
 **1. Viết lại quy trình theo hệ thống đang chạy.** Tôi chốt hiện trạng tại một ngày rồi viết 5 quy trình con trong một mục lục. Tôi thêm mốc nghiệm thu và đối soát cuối tháng giữa 6 bên, được kế toán thống nhất trước khi ban hành.
 
+![Tôi gom 5 quy trình con và 4 tài liệu app vào một mục lục, kèm lịch tháng và lịch sử phiên bản.](assets/img/van-hanh-du-lieu/muc-luc-quy-trinh.png)
+
 **2. Đối chiếu 3 nguồn bằng SQL chỉ đọc.** Tôi so lịch, bảng báo cáo và số phiên từ sàn. Tôi xác định nhóm lệch do báo cáo chỉ ghi ngược một lần hoặc phiên phát sinh chưa được ghi, rồi chỉ rõ dữ liệu nào tự đồng bộ, dữ liệu nào điền tay. Tôi báo cáo tiến độ theo khu vực để quản lý biết cần nhắc ai.
 
 **3. Phân loại phản hồi.** Tôi chia phản hồi thành ba loại: lỗi hệ thống, thiếu quy tắc và thao tác sai. Ngoại lệ như ca qua đêm được viết thành đề xuất kèm bằng chứng.
