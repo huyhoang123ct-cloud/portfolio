@@ -45,6 +45,8 @@ Mỗi chiến dịch cần 4–5 đội phối hợp từ đăng ký tới báo 
 
 **5. Chốt phạm vi pilot.** Tôi giữ checklist, duyệt và nhập số dạng bảng. Bảng điều khiển tự động và dữ liệu bán hàng để sau pilot. Màn hình dùng số giả trong lúc chờ phê duyệt dữ liệu.
 
+![Wireframe bảng theo dõi của Lead cho giai đoạn sau pilot: so thực hiện với kế hoạch theo từng chỉ số.](assets/img/campaign-hub/wireframe-bang-lead.png)
+
 ## Kết quả và sản phẩm
 - App chạy trên môi trường thật, đã sẵn sàng pilot với 4 brand; luồng từ đăng ký tới báo cáo chạy được trên app.
 - Khoảng 120 thay đổi mã và gần 50 thay đổi database, tất cả qua cùng một bước duyệt; không có sự cố mất dữ liệu.

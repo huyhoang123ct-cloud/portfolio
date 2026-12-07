@@ -24,13 +24,15 @@ downloads:
 ![Tôi vẽ chuỗi duyệt và đề xuất hai điểm kiểm soát trước khi đặt hàng và khi đối chiếu hoá đơn.](assets/img/mua-hang-cong-no/chuoi-duyet.png)
 ![Tôi xác định dữ liệu đi giữa Base và hệ thống kho, cùng cách tránh tạo trùng đơn.](assets/img/mua-hang-cong-no/luong-tich-hop.png)
 ![Tôi lập ma trận để xác định ai lập, ai duyệt và ai xem ở từng bước.](assets/img/mua-hang-cong-no/ma-tran-phan-quyen.png)
-![Tôi gom tài liệu về một nguồn và ghi phần đã đọc ở từng tài liệu.](assets/img/mua-hang-cong-no/tai-lieu-nguon.png)
+![Wireframe kế hoạch quý tôi dựng: số theo mặt hàng, ngân sách và trạng thái chờ brand duyệt.](assets/img/mua-hang-cong-no/wireframe-ke-hoach-quy.png)
 
 ## Bài toán
 Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ tới hạn mức brand cấp. Tôi cần kiểm tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán xem đã đủ để xây hay chưa.
 
 ## Cách tôi làm
 **1. Đọc đủ rồi mới kết luận.** Tôi đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc theo nguồn.
+
+![Tôi gom tài liệu về một nguồn và ghi phần đã đọc ở từng tài liệu.](assets/img/mua-hang-cong-no/tai-lieu-nguon.png)
 
 **2. Ghi rõ nghi vấn dư nợ.** Mỗi dòng mặt hàng lưu giá trị cả đơn. Nếu cộng theo dòng, dư nợ bị tính lặp và cảnh báo có thể bật sai. Tôi ghi đây là nghi vấn cần xác nhận trên dữ liệu và đề xuất tách đầu phiếu khỏi dòng hàng.
 
@@ -49,6 +51,8 @@ Số giả, đơn vị tùy ý.
 :::
 
 **4. Đặc tả và phác thảo màn hình.** Tôi đặc tả 59 tính năng, chuỗi duyệt nhiều cấp và quyền từng vai. Mỗi lần từ chối phải trả phiếu kèm lý do. Gọi lại yêu cầu tạo đơn nhiều lần vẫn chỉ ra một đơn. Màn hình qua nhiều vòng góp ý.
+
+![Wireframe sửa kế hoạch tháng: chia số cần nhập thành các đợt, báo phần còn chưa chia.](assets/img/mua-hang-cong-no/wireframe-chia-dot.png)
 
 ## Kết quả và sản phẩm
 - Một tài liệu nguồn thay cho ba tài liệu và nhiều sơ đồ rời.

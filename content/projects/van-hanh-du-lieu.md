@@ -24,7 +24,7 @@ downloads:
 ![Tôi xác định nguồn gốc, hướng đồng bộ và dữ liệu cần điền tay.](assets/img/van-hanh-du-lieu/nguon-va-dong-bo.png)
 ![Tôi dùng truy vấn chỉ đọc để đối chiếu 3 nguồn và nhóm sai lệch theo khu vực.](assets/img/van-hanh-du-lieu/sql-doi-chieu.png)
 ![Tôi đưa mốc đối soát giữa 6 bên vào quy trình và thống nhất với kế toán.](assets/img/van-hanh-du-lieu/doi-soat-6-ben.png)
-![Tôi phân tích khảo sát và tìm thấy mối liên hệ giữa ảnh hưởng xã hội và ý định dùng hệ thống.](assets/img/van-hanh-du-lieu/khao-sat-utaut.png)
+![Tôi kiểm 4 nhân tố UTAUT bằng hồi quy bội; chỉ ảnh hưởng xã hội có ý nghĩa thống kê.](assets/img/van-hanh-du-lieu/khao-sat-utaut.png)
 
 ## Bài toán
 Công ty có phòng livestream ở Hà Nội và TP.HCM với hơn 100 cộng tác viên. Brand đặt số giờ live mỗi tháng; sau phiên, số giờ phải được đối soát với brand để thu tiền và với cộng tác viên để trả công.
@@ -40,13 +40,13 @@ Tài liệu xếp lịch mô tả quy tắc cũ. Mỗi bên chốt số theo cá
 
 **4. Tự động hoá bản tin sáng.** Tôi đối chiếu từng mục với bản làm tay và chỉ đưa vào các mục đã rõ định nghĩa.
 
-**5. Khảo sát khóa luận.** Câu hỏi: điều gì khiến nhân sự vận hành chịu dùng một hệ thống mới? 151 phiếu thu về, lọc theo luật ghi trước còn 123 phiếu hợp lệ. Phân tích bằng SPSS (EFA, hồi quy bội) theo mô hình UTAUT.
+**5. Khảo sát khóa luận.** Câu hỏi: điều gì khiến nhân sự vận hành chịu dùng một hệ thống mới? 151 phiếu thu về, lọc theo luật ghi trước còn 123 phiếu hợp lệ. Phân tích bằng SPSS (EFA, hồi quy bội) theo mô hình UTAUT với 4 nhân tố: kỳ vọng hiệu quả, kỳ vọng nỗ lực, ảnh hưởng xã hội, điều kiện thuận lợi.
 
 ## Kết quả và sản phẩm
 - Quy trình livestream v3.0 ban hành 10/2026, bộ tài liệu đặt trong một mục lục chung.
 - Truy vấn đối chiếu 3 nguồn và báo cáo tiến độ theo khu vực, dùng trong họp quản lý đầu tháng.
 - Bản tin sáng tạo bằng một lệnh, bỏ bước chép số tay.
-- Khảo sát: chỉ ảnh hưởng xã hội có ý nghĩa thống kê (Beta 0,431, p < 0,001). Mô hình giải thích 60,7% biến thiên ý định dùng. Cùng một bảng hỏi có thể gây sai lệch.
+- Khảo sát: trong 4 nhân tố, chỉ ảnh hưởng xã hội có ý nghĩa thống kê (Beta 0,431, p < 0,001). Mô hình giải thích 60,7% biến thiên ý định dùng. Cùng một bảng hỏi có thể gây sai lệch.
 
 ## Điều tôi học được
 - Tài liệu phải khớp hệ thống tại một ngày chốt.
