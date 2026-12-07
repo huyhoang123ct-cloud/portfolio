@@ -9,7 +9,7 @@ tag_style: bank
 role: Business Analyst
 org: UpBase
 period: 11/2026
-result: Tìm ra **khoảng 10 điểm lệch** trước khi xây, gồm lỗi dư nợ bị cộng lặp làm cảnh báo vượt hạn mức bật sai.
+result: Tìm ra **khoảng 10 điểm lệch** trước khi xây, gồm nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.
 cover: assets/img/covers/mua-hang-cong-no.svg
 cover_alt: Sơ đồ duyệt nhiều cấp và kiểm tra dư nợ theo hạn mức
 tools: Lark Base | Lark Docs, Sheets | Lark Whiteboard | Wireframe HTML
@@ -18,7 +18,7 @@ downloads:
 ## Tóm tắt 30 giây
 - **Bài toán:** Tài liệu mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây.
 - **Tôi làm:** Đối chiếu nguồn, viết đặc tả tính năng, chuỗi duyệt, phân quyền và phác thảo màn hình.
-- **Kết quả:** Khoảng 10 điểm lệch được nêu trước khi xây, trong đó có lỗi dư nợ bị cộng lặp làm cảnh báo vượt hạn mức bật sai ở 2 brand.
+- **Kết quả:** Khoảng 10 điểm lệch được nêu trước khi xây, trong đó có nghi vấn dư nợ bị cộng lặp làm cảnh báo vượt hạn mức có thể bật sai.
 
 ## Bằng chứng
 ![Tôi vẽ chuỗi duyệt và đề xuất hai điểm kiểm soát trước khi đặt hàng và khi đối chiếu hoá đơn.](assets/img/mua-hang-cong-no/chuoi-duyet.png)
@@ -34,7 +34,7 @@ Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt n
 
 ![Tôi gom tài liệu về một nguồn và ghi phần đã đọc ở từng tài liệu.](assets/img/mua-hang-cong-no/tai-lieu-nguon.png)
 
-**2. Kiểm lỗi dư nợ trên dữ liệu.** Mỗi dòng mặt hàng lưu giá trị cả đơn. Cộng theo dòng thì dư nợ bị tính lặp. Tôi kiểm trên Base bằng quyền chỉ đọc: dư nợ tính ra lớn hơn nhiều lần tổng giá trị đơn, cảnh báo vượt hạn mức bật sai ở 2 brand. Tôi đề xuất tách đầu phiếu khỏi dòng hàng.
+**2. Ghi rõ nghi vấn dư nợ.** Mỗi dòng mặt hàng lưu giá trị cả đơn. Nếu cộng theo dòng, dư nợ bị tính lặp và cảnh báo có thể bật sai. Tôi ghi đây là nghi vấn cần xác nhận trên dữ liệu và đề xuất tách đầu phiếu khỏi dòng hàng.
 
 | Cách lưu | Đơn | Dòng hàng | Dư nợ tính ra |
 |---|---|---|---|
@@ -56,11 +56,11 @@ Số giả, đơn vị tùy ý.
 
 ## Kết quả và sản phẩm
 - Một tài liệu nguồn thay cho ba tài liệu và nhiều sơ đồ rời.
-- Khoảng 10 điểm lệch và việc còn mở: lệch giữa tài liệu, lệch với dữ liệu thật, lỗi công thức dư nợ, thông tin tích hợp còn thiếu.
+- Khoảng 10 điểm lệch và việc còn mở: lệch giữa tài liệu, lệch với dữ liệu thật, nghi vấn công thức, thông tin tích hợp còn thiếu.
 - Đặc tả 59 tính năng, chuỗi duyệt, phân quyền, wireframe.
 - Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.
 
 ## Điều tôi học được
 - Bình luận có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.
-- Cần kiểm công thức trên dữ liệu thật và sửa cấu trúc trước khi dựng app.
+- Cần xác nhận nghi vấn trên dữ liệu và sửa cấu trúc trước khi dựng app.
 - Hai điểm gần nghiệp vụ ngân hàng là kiểm dư nợ theo hạn mức và đối chiếu chứng từ trước khi chi tiền.
