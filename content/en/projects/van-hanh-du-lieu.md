@@ -2,7 +2,7 @@
 title: Operations and data
 headline: Process standardization, data reconciliation, and survey analysis
 slug: van-hanh-du-lieu
-order: 5
+order: 6
 group: upbase
 tag: Operations · Data
 tag_style: default

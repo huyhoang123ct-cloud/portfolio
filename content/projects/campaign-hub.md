@@ -2,7 +2,7 @@
 title: Campaign Hub
 headline: Ứng dụng web duyệt và theo dõi chiến dịch
 slug: campaign-hub
-order: 4
+order: 5
 group: upbase
 tag: Kiểm soát thay đổi
 tag_style: default

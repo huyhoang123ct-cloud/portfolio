@@ -2,7 +2,7 @@
 title: What drives MB's ROE?
 headline: Comparing MB with 4 banks using 2021-2025 financial statements
 slug: so-sanh-ngan-hang
-order: 2
+order: 3
 group: ngan-hang
 tag: Banking · Financial analysis
 tag_style: bank

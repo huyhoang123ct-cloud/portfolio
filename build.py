@@ -37,7 +37,7 @@ STRINGS = {
         "summary": ("Context", "Role", "Result"),
         "skip": "Skip to content", "nav": "Main navigation", "language": "Language",
         "projects": "Projects", "skills_label": "Skills", "contact": "Contact",
-        "nav_ai": "Working with AI", "cv_label": "CV (Vietnamese)", "email_label": "Send email",
+        "nav_ai": "Working with AI", "cv_label": "CV (PDF)", "email_label": "Send email",
         "home_label": "Home", "related": "Other projects", "more": "View project",
         "bank_group": "Banking and fintech", "upbase_group": "Work at UpBase · Sep–Dec 2026",
         "role_label": "Role", "period_label": "Period", "scope_label": "Scope",
@@ -789,7 +789,7 @@ def build():
         en_skills = []
     else:
         en_site, en_skills = read_content(en_source)
-    en_site["cv"] = vi_site.get("cv", "")
+    en_site["cv"] = en_site.get("cv") or vi_site.get("cv", "")
 
     vi_projects = load_projects(content, Path(), warnings)
     en_projects = load_projects(content / "en", Path("en"), warnings, slugs=vi_projects)

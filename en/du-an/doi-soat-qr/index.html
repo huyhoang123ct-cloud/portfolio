@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Business analysis of bank-connected payment collection for small and medium-sized businesses">
+  <title>QR payments and automated reconciliation – Giáp Huy Hoàng</title>
+  <link rel="alternate" hreflang="vi" href="../../../du-an/doi-soat-qr/index.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='21' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <script type="application/json" id="lightbox-labels">{"title": "Enlarged image", "close": "Close", "zoom": "Actual size", "previous": "Previous image", "next": "Next image"}</script>
+  <script src="../../../assets/js/lightbox.js" defer></script>
+  <script src="../../../assets/js/project-toc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="../../../en/index.html">Giáp Huy Hoàng</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../../../en/index.html#du-an">Projects</a></li>
+          <li><a href="../../../en/index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../../en/index.html#ky-nang">Skills</a></li>
+          <li><a href="#lien-he">Contact</a></li>
+          <li><a class="nav-cv" href="../../../files/CV_GiapHuyHoang_BA_EN.pdf" download>CV (PDF)</a></li>
+        </ul>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Language"><a href="../../../du-an/doi-soat-qr/index.html" hreflang="vi" lang="vi">VI</a><span aria-hidden="true">|</span><span aria-current="page" lang="en">EN</span></div>
+    </div>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    <div class="project-page">
+  <div class="wrap project-layout">
+    <aside class="project-sidebar">
+      <a class="back-link" href="../../../en/index.html">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m-7-7h14"/></svg>
+        Home
+      </a>
+      <span class="tag bank">Payments · Personal project</span>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Business Analyst</dd></div>
+        <div><dt>Period</dt><dd>12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Personal project; the accounting software, bank connection hub, and data are hypothetical; not deployed</dd></div>
+        <div><dt>Tools</dt><dd><ul class="tool-list"><li>BPMN 2.0 (bpmn.io)</li><li>PlantUML</li><li>OpenAPI 3</li><li>Postman</li><li>dbdiagram (DBML)</li><li>SQL (SQLite)</li><li>Excel</li><li>Word</li><li>Jira</li><li>Confluence</li></ul></dd></div>
+      </dl>
+      <div class="actions"><a class="btn btn-primary" href="../../../files/doi-soat-qr/brs.docx" download>BRS (Word, Vietnamese)</a> <a class="btn btn-primary" href="../../../files/doi-soat-qr/quy-tac-khop.xlsx" download>Matching rules (Excel)</a> <a class="btn btn-primary" href="../../../files/doi-soat-qr/openapi.yaml" download>OpenAPI (YAML)</a> <a class="btn btn-primary" href="../../../files/doi-soat-qr/doi-soat-qr.postman_collection.json" download>Postman collection (JSON)</a> <a class="btn btn-primary" href="../../../files/doi-soat-qr/uat-test-cases.xlsx" download>UAT test cases (Excel)</a> <a class="btn btn-primary" href="../../../files/doi-soat-qr/man-hinh/index.html" target="_blank" rel="noopener">Screen prototype</a></div>
+      <nav class="project-toc toc-desktop" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul><li><a href="#tom-tat">Summary</a></li><li><a href="#boi-canh">Context</a></li><li><a href="#cach-tiep-can">Approach</a></li><li><a href="#bang-chung">Evidence</a></li><li><a href="#ket-qua">Results</a></li><li><a href="#bai-hoc">Lessons and next steps</a></li></ul>
+      </nav>
+      <details class="project-toc toc-mobile">
+        <summary>Contents</summary>
+        <nav aria-label="Contents"><ul><li><a href="#tom-tat">Summary</a></li><li><a href="#boi-canh">Context</a></li><li><a href="#cach-tiep-can">Approach</a></li><li><a href="#bang-chung">Evidence</a></li><li><a href="#ket-qua">Results</a></li><li><a href="#bai-hoc">Lessons and next steps</a></li></ul></nav>
+      </details>
+    </aside>
+    <article class="prose project-content">
+      <header class="project-heading">
+        <h1>QR payments and automated reconciliation</h1>
+        <p class="role">Business analysis of bank-connected payment collection for small and medium-sized businesses</p>
+      </header>
+      <section class="article-section article-wide" aria-labelledby="tom-tat"><h2 id="tom-tat">Summary</h2>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Context.</strong> Small and medium-sized businesses receive bank transfers for invoices. Accountants then download bank statements and match each line against the receivables ledger by hand.</p>
+<p class="summary-item"><strong>Role.</strong> In this personal project, I wrote the BRS (business requirements specification), matching rules, API specification, backlog, and UAT (user acceptance testing) scenarios.</p>
+<p class="summary-item"><strong>Result.</strong> On 242 simulated transactions, the rules auto-matched 187 (77.3%). The remaining 55 went to the exception queue.</p></div>
+</section>
+<section class="article-section" aria-labelledby="boi-canh"><h2 id="boi-canh">Context</h2>
+<p>The project assumes accounting software that receives balance-change notifications (webhooks) from a bank connection hub. The software matches each payment to an invoice, posts a receipt, and routes unmatched transactions to a queue. All data is simulated, and the market review uses only public sources.</p>
+</section>
+<section class="article-section" aria-labelledby="cach-tiep-can"><h2 id="cach-tiep-can">Approach</h2>
+<p><strong>1. Review the market.</strong> Compared 4 groups of existing solutions and proposed 5 improvements, each with its trade-offs.</p>
+<p><strong>2. Fix shared codes first.</strong> One shared specification holds the statuses, 9 matching scenarios, 4 exception codes, and 14 API error codes used by every document.</p>
+<p><strong>3. Model the process.</strong> Drew four BPMN (Business Process Model and Notation) diagrams that validate against the BPMN 2.0 schema.</p>
+<figure><a href="../../../assets/img/doi-soat-qr/to-be-cap-1.png"><img src="../../../assets/img/doi-soat-qr/to-be-cap-1.png" loading="lazy" width="2400" height="874" alt="BPMN diagram of the new flow: create a dynamic QR code, receive the webhook, check duplicates, match, and post a receipt."></a><figcaption>BPMN diagram of the new flow: create a dynamic QR code, receive the webhook, check duplicates, match, and post a receipt.</figcaption></figure>
+<p><strong>4. Specify the integration.</strong> A sequence diagram covers webhook retries and an idempotency key, which ensures a transaction is posted only once. The OpenAPI 3 specification has 5 APIs with HMAC signatures. The Postman collection passed 96/96 checks on a mock server.</p>
+<p><strong>5. Test the rules in SQL.</strong> Generated 200 invoices and 250 webhook events covering all 9 scenarios, including partial payments, overpayments, and refunds.</p>
+<p><strong>6. Try AI match suggestions.</strong> Scored 30 transactions with invalid payment references. Chose a 0.9 threshold because it produced no wrong suggestions; other cases go to a reviewer.</p>
+</section>
+<section class="article-section article-wide" aria-labelledby="bang-chung"><h2 id="bang-chung">Evidence</h2>
+<div class="image-grid evidence-grid" data-lightbox-group><figure class="portrait"><a href="../../../assets/img/doi-soat-qr/tuan-tu.png"><img src="../../../assets/img/doi-soat-qr/tuan-tu.png" loading="lazy" width="2400" height="3103" alt="Sequence diagram: webhook signature, retries, duplicate blocking, and end-of-day reconciliation."></a><figcaption>Sequence diagram: webhook signature, retries, duplicate blocking, and end-of-day reconciliation.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/man-2-hang-cho.png"><img src="../../../assets/img/doi-soat-qr/man-2-hang-cho.png" loading="lazy" width="1440" height="945" alt="Exception queue screen: reason code, age in hours, and AI suggestion with confidence (labels in Vietnamese)."></a><figcaption>Exception queue screen: reason code, age in hours, and AI suggestion with confidence (labels in Vietnamese).</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/ket-qua-sql.png"><img src="../../../assets/img/doi-soat-qr/ket-qua-sql.png" loading="lazy" width="2400" height="1272" alt="SQL results on simulated data: 187 of 242 transactions (77.3%) auto-matched (labels in Vietnamese)."></a><figcaption>SQL results on simulated data: 187 of 242 transactions (77.3%) auto-matched (labels in Vietnamese).</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/nguong-ai.png"><img src="../../../assets/img/doi-soat-qr/nguong-ai.png" loading="lazy" width="2100" height="725" alt="AI match-suggestion thresholds: at 0.9, 13 correct and 0 wrong suggestions (labels in Vietnamese)."></a><figcaption>AI match-suggestion thresholds: at 0.9, 13 correct and 0 wrong suggestions (labels in Vietnamese).</figcaption></figure></div>
+<details class="more-evidence"><summary>More evidence (8 images)</summary><div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../../assets/img/doi-soat-qr/to-be-cap-2-ngoai-le.png"><img src="../../../assets/img/doi-soat-qr/to-be-cap-2-ngoai-le.png" loading="lazy" width="2400" height="1050" alt="BPMN exception handling with chief accountant approval."></a><figcaption>BPMN exception handling with chief accountant approval.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/as-is-cap-1.png"><img src="../../../assets/img/doi-soat-qr/as-is-cap-1.png" loading="lazy" width="2400" height="916" alt="BPMN current process: manual statement matching."></a><figcaption>BPMN current process: manual statement matching.</figcaption></figure><figure class="portrait"><a href="../../../assets/img/doi-soat-qr/erd.png"><img src="../../../assets/img/doi-soat-qr/erd.png" loading="lazy" width="2400" height="3313" alt="ERD with 12 tables."></a><figcaption>ERD with 12 tables.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/man-3-khop-thu-cong.png"><img src="../../../assets/img/doi-soat-qr/man-3-khop-thu-cong.png" loading="lazy" width="1440" height="1068" alt="Manual matching screen with AI suggestions."></a><figcaption>Manual matching screen with AI suggestions.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/man-4-bao-cao.png"><img src="../../../assets/img/doi-soat-qr/man-4-bao-cao.png" loading="lazy" width="1440" height="1178" alt="Reconciliation report screen, simulated data."></a><figcaption>Reconciliation report screen, simulated data.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/jira-backlog.png"><img src="../../../assets/img/doi-soat-qr/jira-backlog.png" loading="lazy" width="1190" height="1121" alt="Backlog in the project&#x27;s personal Jira."></a><figcaption>Backlog in the project&#x27;s personal Jira.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/jira-board.png"><img src="../../../assets/img/doi-soat-qr/jira-board.png" loading="lazy" width="1190" height="506" alt="Sprint board in the personal Jira."></a><figcaption>Sprint board in the personal Jira.</figcaption></figure><figure><a href="../../../assets/img/doi-soat-qr/confluence-brs.png"><img src="../../../assets/img/doi-soat-qr/confluence-brs.png" loading="lazy" width="1198" height="644" alt="BRS page in a personal Confluence space."></a><figcaption>BRS page in a personal Confluence space.</figcaption></figure></div></details>
+</section>
+<section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
+<ul>
+<li><strong>Documents.</strong> The BRS has 17 functional requirements, 7 non-functional requirements, 8 business rules, and a traceability matrix to stories and test cases.</li>
+<li><strong>Backlog and UAT.</strong> 4 epics and 18 user stories in Jira; 38 UAT test cases cover every story and matching scenario. They have yet to be run on a live system.</li>
+<li><strong>Verification.</strong> SQL classified all 242 simulated transactions as the rules table specifies.</li>
+<li><strong>Limits.</strong> The data is self-generated, so the match rate only illustrates how to measure it. Some legal points still need review.</li>
+</ul>
+</section>
+<section class="article-section" aria-labelledby="bai-hoc"><h2 id="bai-hoc">Lessons and next steps</h2>
+<ul>
+<li><strong>Lesson.</strong> Fixing status and error codes before writing kept the BRS, API, SQL, and test cases consistent.</li>
+<li><strong>What I would change.</strong> Ask receivables accountants how they match statements before modeling the current process.</li>
+<li><strong>Further learning.</strong> API and webhook security, QR and interbank payment standards in Vietnam, receivables accounting and electronic accounting vouchers, and ISO 20022.</li>
+</ul>
+</section>
+      <aside class="ai-note"><strong>Role of AI.</strong> AI (Claude Code, Codex) generated the sample data, SQL queries, API specification, diagrams, and screen prototype from the specification. I chose the topic, approved the matching rules and the AI confidence threshold, and cross-checked the results.</aside>
+    </article>
+  </div>
+</div>
+
+<section class="block related">
+  <div class="wrap">
+    <div class="section-heading"><h2>Other projects</h2></div>
+    <div class="grid grid-three"><a class="card card-compact" href="../../../en/du-an/vay-tin-chap-so/index.html">
+<div class="card-body"><span class="tag bank">Banking · Personal project</span><h3>Digital unsecured lending</h3><p class="card-headline">Analysis and proposed unsecured lending flow for a banking app</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/so-sanh-ngan-hang/index.html">
+<div class="card-body"><span class="tag bank">Banking · Financial analysis</span><h3>What drives MB&#x27;s ROE?</h3><p class="card-headline">Comparing MB with 4 banks using 2021-2025 financial statements</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">Personal project</span> · <span class="nowrap">12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/mua-hang-cong-no/index.html">
+<div class="card-body"><span class="tag bank">Credit limits · Multilevel approvals</span><h3>Purchasing and accounts payable</h3><p class="card-headline">Reviewing purchasing specifications for credit limits and multilevel approvals</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/campaign-hub/index.html">
+<div class="card-body"><span class="tag">Change control</span><h3>Campaign Hub</h3><p class="card-headline">Web application for campaign approvals and tracking</p><div class="card-meta"><span><span class="nowrap">Product Owner and Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">09–12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/van-hanh-du-lieu/index.html">
+<div class="card-body"><span class="tag">Operations · Data</span><h3>Operations and data</h3><p class="card-headline">Process standardization, data reconciliation, and survey analysis</p><div class="card-meta"><span><span class="nowrap">Process standardization and data reconciliation</span> · <span class="nowrap">UpBase, undergraduate thesis</span> · <span class="nowrap">09–12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a></div>
+  </div>
+</section>
+
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am seeking a Business Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+          <a class="btn btn-ghost" href="../../../files/CV_GiapHuyHoang_BA_EN.pdf" download>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            CV (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Giáp Huy Hoàng</footer>
+</body>
+</html>

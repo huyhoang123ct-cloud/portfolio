@@ -1,0 +1,1262 @@
+openapi: 3.0.3
+info:
+  title: API thu tiền QR động và đối soát công nợ
+  version: 1.0.0
+  license:
+    name: Tài liệu mẫu của dự án cá nhân, dữ liệu giả lập
+    url: https://example.com/giay-phep-mau
+  description: >-
+    PMKT và Hub là hệ thống giả định phục vụ DN Mẫu. Các ví dụ sử dụng dữ liệu giả lập của kỳ tháng
+    11/2026. Số tiền nguyên tính bằng VND.
+servers:
+  - url: 'https://api.hub.example'
+    description: Hub kết nối ngân hàng giả định
+  - url: 'https://pmkt.example'
+    description: Phần mềm kế toán giả định
+tags:
+  - name: QR
+    description: Tạo mã QR động cho hoá đơn.
+  - name: Giao dịch
+    description: Tra cứu giao dịch tại Hub.
+  - name: Webhook
+    description: PMKT nhận biến động số dư từ Hub.
+  - name: Đối soát
+    description: Kế toán công nợ xác nhận khớp thủ công.
+paths:
+  /v1/qr-codes:
+    servers:
+      - url: 'https://api.hub.example'
+        description: Hub kết nối ngân hàng giả định
+    post:
+      tags:
+        - QR
+      operationId: createQrCode
+      summary: Tạo QR động
+      description: >-
+        Dùng số tiền còn phải thu và nội dung TT <mã HĐ>. QR có hạn mặc định 7 ngày. Hoá đơn PAID
+        hoặc CANCELLED trả 409 INVOICE_NOT_PAYABLE (BR-08).
+      security:
+        - oauth2:
+            - 'qr:write'
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateQrRequest'
+            examples:
+              taoQr:
+                summary: Tạo QR cho HD000123
+                value:
+                  invoiceNo: HD000123
+                  amount: 1250000
+                  content: TT HD000123
+      responses:
+        '201':
+          description: Đã tạo QR động.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QrCode'
+              examples:
+                taoQr:
+                  summary: QR còn hiệu lực
+                  value:
+                    qrId: QR0000000001
+                    invoiceNo: HD000123
+                    amount: 1250000
+                    content: TT HD000123
+                    qrString: 0002010102125303704540712500005802VN5906DN MAU62120508HD00012363040000
+                    qrImageUrl: 'https://api.hub.example/mau/QR0000000001.png'
+                    expiresAt: '2026-11-15T09:00:00+07:00'
+                    qrStatus: ACTIVE
+        '400':
+          description: Thiếu trường bắt buộc hoặc sai định dạng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVALID_REQUEST:
+                  summary: Thiếu trường bắt buộc hoặc sai định dạng.
+                  value:
+                    code: INVALID_REQUEST
+                    message: Thiếu trường bắt buộc hoặc sai định dạng.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '401':
+          description: Thiếu hoặc sai access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                UNAUTHORIZED:
+                  summary: Thiếu hoặc sai access token.
+                  value:
+                    code: UNAUTHORIZED
+                    message: Thiếu hoặc sai access token.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '403':
+          description: Access token thiếu quyền yêu cầu.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                FORBIDDEN:
+                  summary: Access token thiếu quyền yêu cầu.
+                  value:
+                    code: FORBIDDEN
+                    message: Access token thiếu quyền yêu cầu.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '404':
+          description: Không tìm thấy hoá đơn.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVOICE_NOT_FOUND:
+                  summary: Không tìm thấy hoá đơn.
+                  value:
+                    code: INVOICE_NOT_FOUND
+                    message: Không tìm thấy hoá đơn.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '409':
+          description: Hoá đơn đã thanh toán hoặc đã huỷ. Cùng Idempotency-Key nhưng nội dung yêu cầu khác.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVOICE_NOT_PAYABLE:
+                  summary: Hoá đơn đã thanh toán hoặc đã huỷ.
+                  value:
+                    code: INVOICE_NOT_PAYABLE
+                    message: Hoá đơn đã thanh toán hoặc đã huỷ.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+                IDEMPOTENCY_KEY_CONFLICT:
+                  summary: Cùng Idempotency-Key nhưng nội dung yêu cầu khác.
+                  value:
+                    code: IDEMPOTENCY_KEY_CONFLICT
+                    message: Cùng Idempotency-Key nhưng nội dung yêu cầu khác.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '429':
+          description: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                RATE_LIMITED:
+                  summary: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                  value:
+                    code: RATE_LIMITED
+                    message: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '500':
+          description: Lỗi hệ thống.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INTERNAL_ERROR:
+                  summary: Lỗi hệ thống.
+                  value:
+                    code: INTERNAL_ERROR
+                    message: Lỗi hệ thống.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '503':
+          description: Hệ thống đang bảo trì hoặc quá tải.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                SERVICE_UNAVAILABLE:
+                  summary: Hệ thống đang bảo trì hoặc quá tải.
+                  value:
+                    code: SERVICE_UNAVAILABLE
+                    message: Hệ thống đang bảo trì hoặc quá tải.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+  /v1/transactions:
+    servers:
+      - url: 'https://api.hub.example'
+        description: Hub kết nối ngân hàng giả định
+    get:
+      tags:
+        - Giao dịch
+      operationId: listTransactions
+      summary: Tra cứu danh sách giao dịch
+      description: >-
+        Lọc theo giờ hạch toán, tài khoản thanh toán và chiều tiền. PMKT dùng kết quả để nạp bù cuối
+        ngày theo BR-07.
+      security:
+        - oauth2:
+            - 'transactions:read'
+      parameters:
+        - in: query
+          name: from
+          description: 'Mốc bắt đầu, bao gồm mốc này.'
+          schema:
+            type: string
+            description: 'Đầu khoảng tra cứu theo ISO 8601. Dữ liệu mẫu dùng múi giờ +07:00.'
+            format: date-time
+          examples:
+            locMau:
+              summary: Lọc giao dịch trong kỳ mẫu
+              value: '2026-11-01T00:00:00+07:00'
+        - in: query
+          name: to
+          description: 'Mốc kết thúc, không bao gồm mốc này.'
+          schema:
+            type: string
+            description: 'Cuối khoảng tra cứu theo ISO 8601. Dữ liệu mẫu dùng múi giờ +07:00.'
+            format: date-time
+          examples:
+            locMau:
+              summary: Lọc giao dịch trong kỳ mẫu
+              value: '2026-12-01T00:00:00+07:00'
+        - in: query
+          name: accountNo
+          description: Tài khoản thanh toán của DN.
+          schema:
+            type: string
+            description: Số tài khoản thanh toán của DN tại Ngân hàng X.
+            minLength: 1
+          examples:
+            locMau:
+              summary: Lọc giao dịch trong kỳ mẫu
+              value: '9990001234'
+        - in: query
+          name: direction
+          description: Chiều biến động số dư.
+          schema:
+            type: string
+            description: |-
+              CREDIT — Tiền vào.
+              DEBIT — Tiền ra.
+            enum:
+              - CREDIT
+              - DEBIT
+          examples:
+            locMau:
+              summary: Lọc giao dịch trong kỳ mẫu
+              value: CREDIT
+      responses:
+        '200':
+          description: 'Danh sách giao dịch phù hợp, có thể rỗng.'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BankTransaction'
+              examples:
+                danhSach:
+                  summary: Giao dịch tiền vào trong kỳ mẫu
+                  value:
+                    - transactionId: TXN0000000001
+                      accountNo: '9990001234'
+                      direction: CREDIT
+                      amount: 1250000
+                      content: TT HD000123
+                      senderAccountNo: '******1234'
+                      senderName: Công ty Khách hàng 001
+                      bookedAt: '2026-11-08T09:30:00+07:00'
+                      bankRef: '0000000001'
+        '400':
+          description: Thiếu trường bắt buộc hoặc sai định dạng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVALID_REQUEST:
+                  summary: Thiếu trường bắt buộc hoặc sai định dạng.
+                  value:
+                    code: INVALID_REQUEST
+                    message: Thiếu trường bắt buộc hoặc sai định dạng.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '401':
+          description: Thiếu hoặc sai access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                UNAUTHORIZED:
+                  summary: Thiếu hoặc sai access token.
+                  value:
+                    code: UNAUTHORIZED
+                    message: Thiếu hoặc sai access token.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '403':
+          description: Access token thiếu quyền yêu cầu.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                FORBIDDEN:
+                  summary: Access token thiếu quyền yêu cầu.
+                  value:
+                    code: FORBIDDEN
+                    message: Access token thiếu quyền yêu cầu.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '429':
+          description: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                RATE_LIMITED:
+                  summary: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                  value:
+                    code: RATE_LIMITED
+                    message: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '500':
+          description: Lỗi hệ thống.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INTERNAL_ERROR:
+                  summary: Lỗi hệ thống.
+                  value:
+                    code: INTERNAL_ERROR
+                    message: Lỗi hệ thống.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '503':
+          description: Hệ thống đang bảo trì hoặc quá tải.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                SERVICE_UNAVAILABLE:
+                  summary: Hệ thống đang bảo trì hoặc quá tải.
+                  value:
+                    code: SERVICE_UNAVAILABLE
+                    message: Hệ thống đang bảo trì hoặc quá tải.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+  '/v1/transactions/{transactionId}':
+    servers:
+      - url: 'https://api.hub.example'
+        description: Hub kết nối ngân hàng giả định
+    get:
+      tags:
+        - Giao dịch
+      operationId: getTransaction
+      summary: Tra cứu chi tiết giao dịch
+      security:
+        - oauth2:
+            - 'transactions:read'
+      parameters:
+        - in: path
+          name: transactionId
+          required: true
+          schema:
+            type: string
+            description: 'Mã giao dịch do Hub cấp, giữ nguyên khi gửi lại.'
+            pattern: '^TXN[0-9]{10}$'
+          examples:
+            maGiaoDich:
+              summary: Mã giao dịch tiền vào
+              value: TXN0000000001
+      responses:
+        '200':
+          description: Chi tiết giao dịch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankTransaction'
+              examples:
+                chiTiet:
+                  summary: Giao dịch tiền vào
+                  value:
+                    transactionId: TXN0000000001
+                    accountNo: '9990001234'
+                    direction: CREDIT
+                    amount: 1250000
+                    content: TT HD000123
+                    senderAccountNo: '******1234'
+                    senderName: Công ty Khách hàng 001
+                    bookedAt: '2026-11-08T09:30:00+07:00'
+                    bankRef: '0000000001'
+        '400':
+          description: Thiếu trường bắt buộc hoặc sai định dạng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVALID_REQUEST:
+                  summary: Thiếu trường bắt buộc hoặc sai định dạng.
+                  value:
+                    code: INVALID_REQUEST
+                    message: Thiếu trường bắt buộc hoặc sai định dạng.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '401':
+          description: Thiếu hoặc sai access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                UNAUTHORIZED:
+                  summary: Thiếu hoặc sai access token.
+                  value:
+                    code: UNAUTHORIZED
+                    message: Thiếu hoặc sai access token.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '403':
+          description: Access token thiếu quyền yêu cầu.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                FORBIDDEN:
+                  summary: Access token thiếu quyền yêu cầu.
+                  value:
+                    code: FORBIDDEN
+                    message: Access token thiếu quyền yêu cầu.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '404':
+          description: Không tìm thấy giao dịch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                TRANSACTION_NOT_FOUND:
+                  summary: Không tìm thấy giao dịch.
+                  value:
+                    code: TRANSACTION_NOT_FOUND
+                    message: Không tìm thấy giao dịch.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '429':
+          description: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                RATE_LIMITED:
+                  summary: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                  value:
+                    code: RATE_LIMITED
+                    message: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '500':
+          description: Lỗi hệ thống.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INTERNAL_ERROR:
+                  summary: Lỗi hệ thống.
+                  value:
+                    code: INTERNAL_ERROR
+                    message: Lỗi hệ thống.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '503':
+          description: Hệ thống đang bảo trì hoặc quá tải.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                SERVICE_UNAVAILABLE:
+                  summary: Hệ thống đang bảo trì hoặc quá tải.
+                  value:
+                    code: SERVICE_UNAVAILABLE
+                    message: Hệ thống đang bảo trì hoặc quá tải.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+  /v1/webhooks/bank-transactions:
+    servers:
+      - url: 'https://pmkt.example'
+        description: Phần mềm kế toán giả định
+    post:
+      tags:
+        - Webhook
+      operationId: receiveBankTransactionWebhook
+      summary: Nhận biến động số dư
+      description: >-
+        PMKT kiểm chữ ký và thời điểm, rồi kiểm trùng theo transactionId. Lưu nguyên bản sự kiện và
+        giao dịch mới trước khi trả 200 ACCEPTED trong 5 giây. Khớp chạy bất đồng bộ sau phản hồi.
+        Giao dịch đã lưu trả 200 DUPLICATE, không tạo giao dịch hay chứng từ mới (KT08).
+
+
+        Nếu không nhận 2xx trong 5 giây, Hub gửi lại tối đa 5 lần sau 1 phút, 5 phút, 15 phút, 1 giờ
+        và 6 giờ. Giữ nguyên eventId và transactionId, ký lại với thời điểm gửi mới. Hết lượt, Hub
+        đưa sự kiện vào hàng đợi lỗi và cảnh báo. PMKT tra cứu và nạp bù cuối ngày theo BR-07.
+      security:
+        - hubSignature: []
+      parameters:
+        - $ref: '#/components/parameters/HubTimestamp'
+        - $ref: '#/components/parameters/HubEventId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhookEvent'
+            examples:
+              KT01:
+                summary: Trả đủ hoá đơn
+                value:
+                  eventId: EVT0000000001
+                  eventType: TRANSACTION_CREATED
+                  occurredAt: '2026-11-08T09:30:00+07:00'
+                  data:
+                    transactionId: TXN0000000001
+                    accountNo: '9990001234'
+                    direction: CREDIT
+                    amount: 1250000
+                    content: TT HD000123
+                    senderAccountNo: '******1234'
+                    senderName: Công ty Khách hàng 001
+                    bookedAt: '2026-11-08T09:30:00+07:00'
+                    bankRef: '0000000001'
+              KT06:
+                summary: Nội dung sai cú pháp
+                value:
+                  eventId: EVT0000000002
+                  eventType: TRANSACTION_CREATED
+                  occurredAt: '2026-11-08T09:30:00+07:00'
+                  data:
+                    transactionId: TXN0000000002
+                    accountNo: '9990001234'
+                    direction: CREDIT
+                    amount: 1250000
+                    content: TT HD123
+                    senderAccountNo: '******1234'
+                    senderName: Công ty Khách hàng 001
+                    bookedAt: '2026-11-08T09:30:00+07:00'
+                    bankRef: '0000000002'
+              KT09:
+                summary: Hoàn tiền khách trả trước
+                value:
+                  eventId: EVT0000000003
+                  eventType: TRANSACTION_CREATED
+                  occurredAt: '2026-11-08T09:30:00+07:00'
+                  data:
+                    transactionId: TXN0000000003
+                    accountNo: '9990001234'
+                    direction: DEBIT
+                    amount: 100000
+                    content: HOAN HD000045
+                    senderAccountNo: '******1234'
+                    senderName: DN Mẫu
+                    bookedAt: '2026-11-08T09:30:00+07:00'
+                    bankRef: '0000000003'
+      responses:
+        '200':
+          description: Đã tiếp nhận trong 5 giây.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookAck'
+              examples:
+                ACCEPTED:
+                  summary: Đã lưu giao dịch mới
+                  value:
+                    received: true
+                    result: ACCEPTED
+                DUPLICATE:
+                  summary: Giao dịch đã được tiếp nhận
+                  value:
+                    received: true
+                    result: DUPLICATE
+        '400':
+          description: Thiếu trường bắt buộc hoặc sai định dạng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVALID_REQUEST:
+                  summary: Thiếu trường bắt buộc hoặc sai định dạng.
+                  value:
+                    code: INVALID_REQUEST
+                    message: Thiếu trường bắt buộc hoặc sai định dạng.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '401':
+          description: Chữ ký webhook sai. Thời điểm trong X-Hub-Timestamp lệch quá 300 giây.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVALID_SIGNATURE:
+                  summary: Chữ ký webhook sai.
+                  value:
+                    code: INVALID_SIGNATURE
+                    message: Chữ ký webhook sai.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+                TIMESTAMP_EXPIRED:
+                  summary: Thời điểm trong X-Hub-Timestamp lệch quá 300 giây.
+                  value:
+                    code: TIMESTAMP_EXPIRED
+                    message: Thời điểm trong X-Hub-Timestamp lệch quá 300 giây.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '429':
+          description: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                RATE_LIMITED:
+                  summary: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                  value:
+                    code: RATE_LIMITED
+                    message: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '500':
+          description: Lỗi hệ thống.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INTERNAL_ERROR:
+                  summary: Lỗi hệ thống.
+                  value:
+                    code: INTERNAL_ERROR
+                    message: Lỗi hệ thống.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '503':
+          description: Hệ thống đang bảo trì hoặc quá tải.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                SERVICE_UNAVAILABLE:
+                  summary: Hệ thống đang bảo trì hoặc quá tải.
+                  value:
+                    code: SERVICE_UNAVAILABLE
+                    message: Hệ thống đang bảo trì hoặc quá tải.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+  /v1/reconciliations:
+    servers:
+      - url: 'https://pmkt.example'
+        description: Phần mềm kế toán giả định
+    post:
+      tags:
+        - Đối soát
+      operationId: confirmReconciliation
+      summary: Xác nhận đối soát thủ công
+      description: >-
+        Kế toán công nợ xác nhận phân bổ và phần trả trước. Tổng phân bổ cộng phần trả trước phải
+        bằng đúng số tiền giao dịch. Gợi ý AI cần kế toán công nợ xác nhận. Mỗi transactionId chỉ
+        lập tối đa một chứng từ.
+      security:
+        - oauth2:
+            - 'reconciliations:write'
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReconciliationRequest'
+            examples:
+              motHoaDon:
+                summary: Xác nhận khớp một hoá đơn
+                value:
+                  transactionId: TXN0000000002
+                  allocations:
+                    - invoiceNo: HD000101
+                      amount: 1250000
+                  advanceAmount: 0
+                  note: Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.
+              haiHoaDon:
+                summary: Xác nhận khớp hai hoá đơn
+                value:
+                  transactionId: TXN0000000004
+                  allocations:
+                    - invoiceNo: HD000102
+                      amount: 450000
+                    - invoiceNo: HD000103
+                      amount: 550000
+                  advanceAmount: 25000
+                  note: Phân bổ cho hai hoá đơn và ghi nhận phần trả trước.
+      responses:
+        '201':
+          description: 'Đã khớp thủ công, lập chứng từ và cập nhật hoá đơn.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResult'
+              examples:
+                motHoaDon:
+                  summary: Kết quả khớp một hoá đơn
+                  value:
+                    reconciliationId: 123e4567-e89b-42d3-a456-426614174002
+                    matchStatus: MANUALLY_MATCHED
+                    voucherNo: TTG-2026-00001
+                    invoices:
+                      - invoiceNo: HD000101
+                        invoiceStatus: PAID
+                        outstandingAmount: 0
+                haiHoaDon:
+                  summary: Kết quả khớp hai hoá đơn
+                  value:
+                    reconciliationId: 123e4567-e89b-42d3-a456-426614174003
+                    matchStatus: MANUALLY_MATCHED
+                    voucherNo: TTG-2026-00002
+                    invoices:
+                      - invoiceNo: HD000102
+                        invoiceStatus: PAID
+                        outstandingAmount: 0
+                      - invoiceNo: HD000103
+                        invoiceStatus: PAID
+                        outstandingAmount: 0
+        '400':
+          description: Thiếu trường bắt buộc hoặc sai định dạng.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVALID_REQUEST:
+                  summary: Thiếu trường bắt buộc hoặc sai định dạng.
+                  value:
+                    code: INVALID_REQUEST
+                    message: Thiếu trường bắt buộc hoặc sai định dạng.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '401':
+          description: Thiếu hoặc sai access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                UNAUTHORIZED:
+                  summary: Thiếu hoặc sai access token.
+                  value:
+                    code: UNAUTHORIZED
+                    message: Thiếu hoặc sai access token.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '403':
+          description: Access token thiếu quyền yêu cầu.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                FORBIDDEN:
+                  summary: Access token thiếu quyền yêu cầu.
+                  value:
+                    code: FORBIDDEN
+                    message: Access token thiếu quyền yêu cầu.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '404':
+          description: Không tìm thấy hoá đơn. Không tìm thấy giao dịch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INVOICE_NOT_FOUND:
+                  summary: Không tìm thấy hoá đơn.
+                  value:
+                    code: INVOICE_NOT_FOUND
+                    message: Không tìm thấy hoá đơn.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+                TRANSACTION_NOT_FOUND:
+                  summary: Không tìm thấy giao dịch.
+                  value:
+                    code: TRANSACTION_NOT_FOUND
+                    message: Không tìm thấy giao dịch.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '409':
+          description: Cùng Idempotency-Key nhưng nội dung yêu cầu khác. Giao dịch đã được đối soát.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                IDEMPOTENCY_KEY_CONFLICT:
+                  summary: Cùng Idempotency-Key nhưng nội dung yêu cầu khác.
+                  value:
+                    code: IDEMPOTENCY_KEY_CONFLICT
+                    message: Cùng Idempotency-Key nhưng nội dung yêu cầu khác.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+                TRANSACTION_ALREADY_RECONCILED:
+                  summary: Giao dịch đã được đối soát.
+                  value:
+                    code: TRANSACTION_ALREADY_RECONCILED
+                    message: Giao dịch đã được đối soát.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '422':
+          description: Tổng phân bổ và phần trả trước lệch số tiền giao dịch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                ALLOCATION_MISMATCH:
+                  summary: Tổng phân bổ và phần trả trước lệch số tiền giao dịch.
+                  value:
+                    code: ALLOCATION_MISMATCH
+                    message: Tổng phân bổ và phần trả trước lệch số tiền giao dịch.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '429':
+          description: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                RATE_LIMITED:
+                  summary: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                  value:
+                    code: RATE_LIMITED
+                    message: Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '500':
+          description: Lỗi hệ thống.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                INTERNAL_ERROR:
+                  summary: Lỗi hệ thống.
+                  value:
+                    code: INTERNAL_ERROR
+                    message: Lỗi hệ thống.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+        '503':
+          description: Hệ thống đang bảo trì hoặc quá tải.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                SERVICE_UNAVAILABLE:
+                  summary: Hệ thống đang bảo trì hoặc quá tải.
+                  value:
+                    code: SERVICE_UNAVAILABLE
+                    message: Hệ thống đang bảo trì hoặc quá tải.
+                    traceId: 123e4567-e89b-42d3-a456-426614174001
+                    details: []
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: >-
+        OAuth 2.0 Client Credentials. Gửi bearer token qua Authorization. Token hết hạn sau 3600
+        giây.
+      flows:
+        clientCredentials:
+          tokenUrl: 'https://api.hub.example/oauth/token'
+          scopes:
+            'qr:write': Tạo QR động
+            'transactions:read': Tra cứu giao dịch
+            'reconciliations:write': Xác nhận đối soát thủ công
+    hubSignature:
+      type: apiKey
+      in: header
+      name: X-Hub-Signature
+      description: >-
+        Giá trị gồm sha256= nối với HMAC-SHA256 dạng hex, dùng khoá bí mật chung để ký chuỗi
+        {X-Hub-Timestamp}.{raw body}. Dùng đúng thân gốc UTF-8, kể cả khoảng trắng. Sai chữ ký trả
+        401 INVALID_SIGNATURE. Lệch quá 300 giây trả 401 TIMESTAMP_EXPIRED.
+  parameters:
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      description: >-
+        Khoá UUID giữ trong 24 giờ. Khi gửi lại cùng yêu cầu, dùng cùng khoá. Cùng khoá với nội dung
+        khác trả 409.
+      schema:
+        type: string
+        format: uuid
+      examples:
+        khoaMau:
+          summary: Khoá yêu cầu mẫu
+          value: 123e4567-e89b-42d3-a456-426614174000
+    HubTimestamp:
+      in: header
+      name: X-Hub-Timestamp
+      required: true
+      description: Thời điểm ký theo Unix giây. PMKT từ chối khi lệch quá 300 giây so với thời điểm nhận.
+      schema:
+        type: integer
+        minimum: 1
+        description: Thời điểm ký theo Unix giây.
+        format: int64
+      examples:
+        thoiDiemMau:
+          summary: Thời điểm minh hoạ
+          value: 1794105000
+    HubEventId:
+      in: header
+      name: X-Hub-Event-Id
+      required: true
+      description: Trùng eventId trong thân yêu cầu và giữ nguyên khi gửi lại.
+      schema:
+        type: string
+        description: 'Mã sự kiện do Hub cấp, giữ nguyên khi gửi lại.'
+        pattern: '^EVT[0-9]{10}$'
+      examples:
+        suKienMau:
+          summary: Mã sự kiện mẫu
+          value: EVT0000000001
+  schemas:
+    CreateQrRequest:
+      type: object
+      required:
+        - invoiceNo
+        - amount
+        - content
+      properties:
+        invoiceNo:
+          type: string
+          description: Mã hoá đơn.
+          pattern: '^HD[0-9]{6}$'
+        amount:
+          type: integer
+          minimum: 1
+          description: 'Số tiền còn phải thu của hoá đơn, tính bằng VND.'
+        content:
+          type: string
+          description: 'Nội dung chuyển khoản dạng TT <mã HĐ>, trùng mã tại invoiceNo.'
+          pattern: '^TT HD[0-9]{6}$'
+    QrCode:
+      type: object
+      required:
+        - qrId
+        - invoiceNo
+        - amount
+        - content
+        - qrString
+        - qrImageUrl
+        - expiresAt
+        - qrStatus
+      properties:
+        qrId:
+          type: string
+          description: Mã QR do Hub cấp.
+          pattern: '^QR[0-9]{10}$'
+        invoiceNo:
+          type: string
+          description: Mã hoá đơn.
+          pattern: '^HD[0-9]{6}$'
+        amount:
+          type: integer
+          minimum: 1
+          description: Số tiền nguyên tính bằng VND.
+        content:
+          type: string
+          description: Nội dung chuyển khoản điền sẵn.
+        qrString:
+          type: string
+          description: 'Chuỗi QR dạng EMVCo giả lập dùng để minh hoạ, không dùng để chuyển tiền.'
+        qrImageUrl:
+          type: string
+          description: Đường dẫn hình QR giả lập.
+          format: uri
+        expiresAt:
+          type: string
+          description: >-
+            Hạn thanh toán, mặc định 7 ngày từ khi tạo theo ISO 8601. Dữ liệu mẫu dùng múi giờ
+            +07:00.
+          format: date-time
+        qrStatus:
+          type: string
+          description: |-
+            ACTIVE — Còn hiệu lực.
+            PAID — Đã nhận đủ tiền.
+            EXPIRED — Quá hạn.
+            CANCELLED — Đã huỷ.
+          enum:
+            - ACTIVE
+            - PAID
+            - EXPIRED
+            - CANCELLED
+    BankTransaction:
+      type: object
+      required:
+        - transactionId
+        - accountNo
+        - direction
+        - amount
+        - content
+        - senderAccountNo
+        - senderName
+        - bookedAt
+        - bankRef
+      properties:
+        transactionId:
+          type: string
+          description: 'Mã giao dịch do Hub cấp, giữ nguyên khi gửi lại.'
+          pattern: '^TXN[0-9]{10}$'
+        accountNo:
+          type: string
+          description: Số tài khoản thanh toán của DN tại Ngân hàng X.
+          minLength: 1
+        direction:
+          type: string
+          description: |-
+            CREDIT — Tiền vào.
+            DEBIT — Tiền ra.
+          enum:
+            - CREDIT
+            - DEBIT
+        amount:
+          type: integer
+          minimum: 1
+          description: Số tiền nguyên tính bằng VND.
+        content:
+          type: string
+          description: Nội dung chuyển khoản gốc. Hub chỉ gửi tiền ra có tiền tố HOAN.
+        senderAccountNo:
+          type: string
+          description: 'Số tài khoản người chuyển đã che, chỉ hiện 4 số cuối.'
+          pattern: '^[*]+[0-9]{4}$'
+        senderName:
+          type: string
+          description: Tên người chuyển.
+        bookedAt:
+          type: string
+          description: 'Giờ Ngân hàng X hạch toán biến động theo ISO 8601. Dữ liệu mẫu dùng múi giờ +07:00.'
+          format: date-time
+        bankRef:
+          type: string
+          description: Tham chiếu của Ngân hàng X.
+          minLength: 1
+    WebhookEvent:
+      type: object
+      required:
+        - eventId
+        - eventType
+        - occurredAt
+        - data
+      properties:
+        eventId:
+          type: string
+          description: 'Mã sự kiện do Hub cấp, giữ nguyên khi gửi lại.'
+          pattern: '^EVT[0-9]{10}$'
+        eventType:
+          type: string
+          description: TRANSACTION_CREATED — Có giao dịch phát sinh.
+          enum:
+            - TRANSACTION_CREATED
+        occurredAt:
+          type: string
+          description: 'Giờ phát sinh sự kiện theo ISO 8601. Dữ liệu mẫu dùng múi giờ +07:00.'
+          format: date-time
+        data:
+          $ref: '#/components/schemas/BankTransaction'
+    WebhookAck:
+      type: object
+      required:
+        - received
+        - result
+      properties:
+        received:
+          type: boolean
+          description: Đã tiếp nhận sự kiện.
+        result:
+          type: string
+          description: |-
+            ACCEPTED — Đã lưu giao dịch mới.
+            DUPLICATE — Đã nhận giao dịch trước đó.
+          enum:
+            - ACCEPTED
+            - DUPLICATE
+    ReconciliationRequest:
+      type: object
+      required:
+        - transactionId
+        - allocations
+        - advanceAmount
+        - note
+      properties:
+        transactionId:
+          type: string
+          description: 'Mã giao dịch do Hub cấp, giữ nguyên khi gửi lại.'
+          pattern: '^TXN[0-9]{10}$'
+        allocations:
+          type: array
+          items:
+            type: object
+            required:
+              - invoiceNo
+              - amount
+            properties:
+              invoiceNo:
+                type: string
+                description: Mã hoá đơn.
+                pattern: '^HD[0-9]{6}$'
+              amount:
+                type: integer
+                minimum: 1
+                description: Số tiền nguyên tính bằng VND.
+          minItems: 1
+          description: Phân bổ cho một hoặc nhiều hoá đơn.
+        advanceAmount:
+          type: integer
+          minimum: 0
+          description: 'Phần ghi nhận khách trả trước, tính bằng VND. Dùng 0 nếu không có.'
+        note:
+          type: string
+          description: Ghi chú xác nhận của kế toán công nợ.
+        aiSuggestionId:
+          type: string
+          description: Định danh gợi ý AI đã được kế toán công nợ xác nhận.
+    ReconciliationResult:
+      type: object
+      required:
+        - reconciliationId
+        - matchStatus
+        - voucherNo
+        - invoices
+      properties:
+        reconciliationId:
+          type: string
+          description: Định danh bản ghi đối soát.
+        matchStatus:
+          type: string
+          description: |-
+            Kết quả của thao tác xác nhận đối soát.
+            MANUALLY_MATCHED — Khớp thủ công.
+          enum:
+            - MANUALLY_MATCHED
+        voucherNo:
+          type: string
+          description: Số chứng từ thu tiền gửi.
+          pattern: '^TTG-[0-9]{4}-[0-9]{5}$'
+        invoices:
+          type: array
+          items:
+            type: object
+            required:
+              - invoiceNo
+              - invoiceStatus
+              - outstandingAmount
+            properties:
+              invoiceNo:
+                type: string
+                description: Mã hoá đơn.
+                pattern: '^HD[0-9]{6}$'
+              invoiceStatus:
+                type: string
+                description: |-
+                  UNPAID — Chưa thanh toán.
+                  PARTIALLY_PAID — Thanh toán một phần.
+                  PAID — Đã thanh toán.
+                  CANCELLED — Đã huỷ.
+                enum:
+                  - UNPAID
+                  - PARTIALLY_PAID
+                  - PAID
+                  - CANCELLED
+              outstandingAmount:
+                type: integer
+                minimum: 0
+                description: 'Số tiền còn phải thu, tính bằng VND.'
+    Error:
+      type: object
+      required:
+        - code
+        - message
+        - traceId
+        - details
+      properties:
+        code:
+          type: string
+          description: |-
+            INVALID_REQUEST — Thiếu trường bắt buộc hoặc sai định dạng.
+            UNAUTHORIZED — Thiếu hoặc sai access token.
+            INVALID_SIGNATURE — Chữ ký webhook sai.
+            TIMESTAMP_EXPIRED — Thời điểm trong X-Hub-Timestamp lệch quá 300 giây.
+            FORBIDDEN — Access token thiếu quyền yêu cầu.
+            INVOICE_NOT_FOUND — Không tìm thấy hoá đơn.
+            TRANSACTION_NOT_FOUND — Không tìm thấy giao dịch.
+            INVOICE_NOT_PAYABLE — Hoá đơn đã thanh toán hoặc đã huỷ.
+            IDEMPOTENCY_KEY_CONFLICT — Cùng Idempotency-Key nhưng nội dung yêu cầu khác.
+            TRANSACTION_ALREADY_RECONCILED — Giao dịch đã được đối soát.
+            ALLOCATION_MISMATCH — Tổng phân bổ và phần trả trước lệch số tiền giao dịch.
+            RATE_LIMITED — Vượt giới hạn 100 yêu cầu mỗi phút cho mỗi bên gọi.
+            INTERNAL_ERROR — Lỗi hệ thống.
+            SERVICE_UNAVAILABLE — Hệ thống đang bảo trì hoặc quá tải.
+          enum:
+            - INVALID_REQUEST
+            - UNAUTHORIZED
+            - INVALID_SIGNATURE
+            - TIMESTAMP_EXPIRED
+            - FORBIDDEN
+            - INVOICE_NOT_FOUND
+            - TRANSACTION_NOT_FOUND
+            - INVOICE_NOT_PAYABLE
+            - IDEMPOTENCY_KEY_CONFLICT
+            - TRANSACTION_ALREADY_RECONCILED
+            - ALLOCATION_MISMATCH
+            - RATE_LIMITED
+            - INTERNAL_ERROR
+            - SERVICE_UNAVAILABLE
+        message:
+          type: string
+          description: Thông báo lỗi cho bên gọi.
+        traceId:
+          type: string
+          description: Định danh dùng để tra nhật ký.
+        details:
+          type: array
+          items: {}
+          description: 'Danh sách chi tiết lỗi, có thể rỗng.'

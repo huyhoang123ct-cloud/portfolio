@@ -99,7 +99,7 @@ FROM bang_mau;
 
 - Chép trang chủ vào `content/en/site.md` và từng dự án vào `content/en/projects/<slug>.md`. Giữ nguyên slug, nhóm, thứ tự, đường dẫn ảnh và file tải xuống. Dịch chữ hiển thị, gồm tên nút tải xuống và chú thích ảnh.
 - Giữ thứ tự sáu mục `Summary`, `Context`, `Approach`, `Evidence`, `Results`, `Lessons and next steps`. Ba nhãn tóm tắt lần lượt là `**Context.**`, `**Role.**`, `**Result.**`. Chú thích cặp ảnh bắt đầu bằng `Before:` và `After:`.
-- Thân bài tiếng Anh tối đa 750 từ. Áp dụng cùng giới hạn ảnh và chú thích như bản Việt. Nút `CV (Vietnamese)` dùng CV tiếng Việt.
+- Thân bài tiếng Anh tối đa 750 từ. Áp dụng cùng giới hạn ảnh và chú thích như bản Việt. Trong `content/en/site.md`, khoá `cv` trỏ tới CV tiếng Anh (`files/CV_GiapHuyHoang_BA_EN.pdf`); nút hiện nhãn `CV (PDF)`.
 - Chạy `python build.py` để tạo `en/index.html` và `en/du-an/<slug>/index.html`. Khi thiếu bản dịch dự án, build báo `thiếu bản tiếng Anh: <slug>` và nút EN của dự án dẫn tới trang chủ tiếng Anh.
 
 ## Vị trí dự án ngân hàng và fintech thứ ba

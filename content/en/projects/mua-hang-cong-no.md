@@ -2,7 +2,7 @@
 title: Purchasing and accounts payable
 headline: Reviewing purchasing specifications for credit limits and multilevel approvals
 slug: mua-hang-cong-no
-order: 3
+order: 4
 group: upbase
 tag: Credit limits · Multilevel approvals
 tag_style: bank

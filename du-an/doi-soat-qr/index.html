@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Phân tích nghiệp vụ thu tiền qua kết nối ngân hàng cho doanh nghiệp vừa và nhỏ">
+  <title>Thu tiền bằng QR động và tự động đối soát – Giáp Huy Hoàng</title>
+  <link rel="alternate" hreflang="en" href="../../en/du-an/doi-soat-qr/index.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='21' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <script type="application/json" id="lightbox-labels">{"title": "Ảnh phóng to", "close": "Đóng", "zoom": "Kích thước gốc", "previous": "Ảnh trước", "next": "Ảnh sau"}</script>
+  <script src="../../assets/js/lightbox.js" defer></script>
+  <script src="../../assets/js/project-toc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-links">
+          <li><a href="../../index.html#du-an">Dự án</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">Làm việc với AI</a></li>
+          <li><a href="../../index.html#ky-nang">Kỹ năng</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+          <li><a class="nav-cv" href="../../files/CV_GiapHuyHoang_BA.pdf" download>Tải CV (PDF)</a></li>
+        </ul>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Ngôn ngữ"><span aria-current="page" lang="vi">VI</span><span aria-hidden="true">|</span><a href="../../en/du-an/doi-soat-qr/index.html" hreflang="en" lang="en">EN</a></div>
+    </div>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    <div class="project-page">
+  <div class="wrap project-layout">
+    <aside class="project-sidebar">
+      <a class="back-link" href="../../index.html">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m-7-7h14"/></svg>
+        Trang chủ
+      </a>
+      <span class="tag bank">Thanh toán · Dự án cá nhân</span>
+      <dl class="project-facts">
+        <div><dt>Vai trò</dt><dd>Business Analyst</dd></div>
+        <div><dt>Thời gian</dt><dd>12/2026</dd></div>
+        <div><dt>Phạm vi</dt><dd>Dự án cá nhân; phần mềm kế toán, Hub kết nối ngân hàng và dữ liệu đều là giả định; chưa triển khai thực tế</dd></div>
+        <div><dt>Công cụ</dt><dd><ul class="tool-list"><li>BPMN 2.0 (bpmn.io)</li><li>PlantUML</li><li>OpenAPI 3</li><li>Postman</li><li>dbdiagram (DBML)</li><li>SQL (SQLite)</li><li>Excel</li><li>Word</li><li>Jira</li><li>Confluence</li></ul></dd></div>
+      </dl>
+      <div class="actions"><a class="btn btn-primary" href="../../files/doi-soat-qr/brs.docx" download>BRS (Word)</a> <a class="btn btn-primary" href="../../files/doi-soat-qr/quy-tac-khop.xlsx" download>Bảng quy tắc khớp (Excel)</a> <a class="btn btn-primary" href="../../files/doi-soat-qr/openapi.yaml" download>OpenAPI (YAML)</a> <a class="btn btn-primary" href="../../files/doi-soat-qr/doi-soat-qr.postman_collection.json" download>Postman collection (JSON)</a> <a class="btn btn-primary" href="../../files/doi-soat-qr/uat-test-cases.xlsx" download>Test case UAT (Excel)</a> <a class="btn btn-primary" href="../../files/doi-soat-qr/man-hinh/index.html" target="_blank" rel="noopener">Bản mẫu màn hình</a></div>
+      <nav class="project-toc toc-desktop" aria-label="Mục lục">
+        <h2>Mục lục</h2>
+        <ul><li><a href="#tom-tat">Tóm tắt</a></li><li><a href="#boi-canh">Bối cảnh</a></li><li><a href="#cach-tiep-can">Cách tiếp cận</a></li><li><a href="#bang-chung">Bằng chứng</a></li><li><a href="#ket-qua">Kết quả</a></li><li><a href="#bai-hoc">Bài học và hướng học tiếp</a></li></ul>
+      </nav>
+      <details class="project-toc toc-mobile">
+        <summary>Mục lục</summary>
+        <nav aria-label="Mục lục"><ul><li><a href="#tom-tat">Tóm tắt</a></li><li><a href="#boi-canh">Bối cảnh</a></li><li><a href="#cach-tiep-can">Cách tiếp cận</a></li><li><a href="#bang-chung">Bằng chứng</a></li><li><a href="#ket-qua">Kết quả</a></li><li><a href="#bai-hoc">Bài học và hướng học tiếp</a></li></ul></nav>
+      </details>
+    </aside>
+    <article class="prose project-content">
+      <header class="project-heading">
+        <h1>Thu tiền bằng QR động và tự động đối soát</h1>
+        <p class="role">Phân tích nghiệp vụ thu tiền qua kết nối ngân hàng cho doanh nghiệp vừa và nhỏ</p>
+      </header>
+      <section class="article-section article-wide" aria-labelledby="tom-tat"><h2 id="tom-tat">Tóm tắt</h2>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Bối cảnh.</strong> Doanh nghiệp vừa và nhỏ nhận chuyển khoản trả hoá đơn, rồi kế toán tải sao kê và dò từng dòng với sổ công nợ.</p>
+<p class="summary-item"><strong>Vai trò.</strong> Dự án cá nhân: viết BRS (tài liệu yêu cầu nghiệp vụ), quy tắc khớp, đặc tả API, backlog và kịch bản UAT (kiểm thử chấp nhận người dùng).</p>
+<p class="summary-item"><strong>Kết quả.</strong> Trên 242 giao dịch giả lập, quy tắc khớp tự động 187 giao dịch (77,3%); 55 giao dịch vào hàng chờ ngoại lệ.</p></div>
+</section>
+<section class="article-section" aria-labelledby="boi-canh"><h2 id="boi-canh">Bối cảnh</h2>
+<p>Đề tài giả định phần mềm kế toán nhận thông báo biến động số dư (webhook) từ &quot;Hub kết nối ngân hàng&quot;, tự khớp với hoá đơn, lập chứng từ thu và đưa giao dịch không khớp vào hàng chờ. Dữ liệu là giả lập; phân tích thị trường chỉ dùng tài liệu công khai.</p>
+</section>
+<section class="article-section" aria-labelledby="cach-tiep-can"><h2 id="cach-tiep-can">Cách tiếp cận</h2>
+<p><strong>1. Xem thị trường.</strong> So sánh 4 nhóm giải pháp, đề xuất 5 cải tiến kèm đánh đổi.</p>
+<p><strong>2. Chốt bộ mã chung.</strong> Một file đặc tả giữ trạng thái, 9 trường hợp khớp, 4 mã ngoại lệ và 14 mã lỗi API cho mọi tài liệu.</p>
+<p><strong>3. Vẽ quy trình.</strong> Bốn sơ đồ BPMN (ký hiệu chuẩn cho sơ đồ quy trình), hợp lệ theo lược đồ BPMN 2.0.</p>
+<figure><a href="../../assets/img/doi-soat-qr/to-be-cap-1.png"><img src="../../assets/img/doi-soat-qr/to-be-cap-1.png" loading="lazy" width="2400" height="874" alt="Sơ đồ BPMN luồng mới: tạo QR động, nhận webhook, kiểm trùng, khớp và lập chứng từ."></a><figcaption>Sơ đồ BPMN luồng mới: tạo QR động, nhận webhook, kiểm trùng, khớp và lập chứng từ.</figcaption></figure>
+<p><strong>4. Đặc tả tích hợp.</strong> Sơ đồ tuần tự có webhook gửi lại và khoá idempotency (để một giao dịch chỉ ghi sổ một lần). OpenAPI 3 gồm 5 API, chữ ký HMAC; Postman đạt 96/96 kiểm tra trên máy chủ giả lập.</p>
+<p><strong>5. Kiểm quy tắc bằng SQL.</strong> Sinh 200 hoá đơn và 250 sự kiện webhook phủ đủ 9 trường hợp, từ trả thiếu, trả thừa đến hoàn tiền.</p>
+<p><strong>6. Thử gợi ý khớp bằng AI.</strong> Chấm điểm 30 giao dịch sai cú pháp; chọn ngưỡng 0,9 vì không có gợi ý sai, ca còn lại chuyển người duyệt.</p>
+</section>
+<section class="article-section article-wide" aria-labelledby="bang-chung"><h2 id="bang-chung">Bằng chứng</h2>
+<div class="image-grid evidence-grid" data-lightbox-group><figure class="portrait"><a href="../../assets/img/doi-soat-qr/tuan-tu.png"><img src="../../assets/img/doi-soat-qr/tuan-tu.png" loading="lazy" width="2400" height="3103" alt="Sơ đồ tuần tự: chữ ký webhook, gửi lại, chống trùng và đối chiếu cuối ngày."></a><figcaption>Sơ đồ tuần tự: chữ ký webhook, gửi lại, chống trùng và đối chiếu cuối ngày.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/man-2-hang-cho.png"><img src="../../assets/img/doi-soat-qr/man-2-hang-cho.png" loading="lazy" width="1440" height="945" alt="Màn hàng chờ ngoại lệ: mã lý do, tuổi tồn theo giờ, gợi ý AI kèm độ tin cậy."></a><figcaption>Màn hàng chờ ngoại lệ: mã lý do, tuổi tồn theo giờ, gợi ý AI kèm độ tin cậy.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/ket-qua-sql.png"><img src="../../assets/img/doi-soat-qr/ket-qua-sql.png" loading="lazy" width="2400" height="1272" alt="Kết quả SQL trên dữ liệu giả lập: khớp tự động 187/242 giao dịch (77,3%)."></a><figcaption>Kết quả SQL trên dữ liệu giả lập: khớp tự động 187/242 giao dịch (77,3%).</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/nguong-ai.png"><img src="../../assets/img/doi-soat-qr/nguong-ai.png" loading="lazy" width="2100" height="725" alt="Bảng ngưỡng gợi ý khớp bằng AI: ngưỡng 0,9 cho 13 gợi ý đúng, 0 gợi ý sai."></a><figcaption>Bảng ngưỡng gợi ý khớp bằng AI: ngưỡng 0,9 cho 13 gợi ý đúng, 0 gợi ý sai.</figcaption></figure></div>
+<details class="more-evidence"><summary>Xem thêm bằng chứng (8 hình)</summary><div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../assets/img/doi-soat-qr/to-be-cap-2-ngoai-le.png"><img src="../../assets/img/doi-soat-qr/to-be-cap-2-ngoai-le.png" loading="lazy" width="2400" height="1050" alt="BPMN xử lý ngoại lệ, có bước kế toán trưởng duyệt."></a><figcaption>BPMN xử lý ngoại lệ, có bước kế toán trưởng duyệt.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/as-is-cap-1.png"><img src="../../assets/img/doi-soat-qr/as-is-cap-1.png" loading="lazy" width="2400" height="916" alt="BPMN quy trình hiện tại: dò sao kê thủ công."></a><figcaption>BPMN quy trình hiện tại: dò sao kê thủ công.</figcaption></figure><figure class="portrait"><a href="../../assets/img/doi-soat-qr/erd.png"><img src="../../assets/img/doi-soat-qr/erd.png" loading="lazy" width="2400" height="3313" alt="ERD 12 bảng dữ liệu."></a><figcaption>ERD 12 bảng dữ liệu.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/man-3-khop-thu-cong.png"><img src="../../assets/img/doi-soat-qr/man-3-khop-thu-cong.png" loading="lazy" width="1440" height="1068" alt="Màn khớp thủ công có gợi ý AI."></a><figcaption>Màn khớp thủ công có gợi ý AI.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/man-4-bao-cao.png"><img src="../../assets/img/doi-soat-qr/man-4-bao-cao.png" loading="lazy" width="1440" height="1178" alt="Màn báo cáo đối soát, dữ liệu giả lập."></a><figcaption>Màn báo cáo đối soát, dữ liệu giả lập.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/jira-backlog.png"><img src="../../assets/img/doi-soat-qr/jira-backlog.png" loading="lazy" width="1190" height="1121" alt="Backlog trên Jira cá nhân của dự án."></a><figcaption>Backlog trên Jira cá nhân của dự án.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/jira-board.png"><img src="../../assets/img/doi-soat-qr/jira-board.png" loading="lazy" width="1190" height="506" alt="Bảng sprint trên Jira cá nhân."></a><figcaption>Bảng sprint trên Jira cá nhân.</figcaption></figure><figure><a href="../../assets/img/doi-soat-qr/confluence-brs.png"><img src="../../assets/img/doi-soat-qr/confluence-brs.png" loading="lazy" width="1198" height="644" alt="Trang BRS trên Confluence cá nhân."></a><figcaption>Trang BRS trên Confluence cá nhân.</figcaption></figure></div></details>
+</section>
+<section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Kết quả</h2>
+<ul>
+<li><strong>Tài liệu.</strong> BRS gồm 17 yêu cầu chức năng, 7 yêu cầu phi chức năng, 8 quy tắc nghiệp vụ và ma trận truy vết tới story, test case.</li>
+<li><strong>Backlog và UAT.</strong> 4 epic, 18 user story trên Jira; 38 test case UAT phủ mọi story và trường hợp khớp. Chưa chạy trên hệ thống thật.</li>
+<li><strong>Kiểm chứng.</strong> SQL phân loại đúng 242/242 giao dịch giả lập theo bảng quy tắc.</li>
+<li><strong>Giới hạn.</strong> Dữ liệu tự sinh nên tỉ lệ khớp chỉ minh hoạ cách đo; một số điểm pháp lý cần kiểm lại.</li>
+</ul>
+</section>
+<section class="article-section" aria-labelledby="bai-hoc"><h2 id="bai-hoc">Bài học và hướng học tiếp</h2>
+<ul>
+<li><strong>Bài học.</strong> Chốt bộ mã trạng thái và mã lỗi trước khi viết giúp BRS, API, SQL và test case không lệch nhau.</li>
+<li><strong>Sẽ làm khác.</strong> Hỏi người làm kế toán công nợ cách họ dò sao kê trước khi vẽ quy trình hiện tại.</li>
+<li><strong>Cần học thêm.</strong> Bảo mật API và webhook; chuẩn QR và thanh toán liên ngân hàng tại Việt Nam; kế toán công nợ và chứng từ điện tử; ISO 20022.</li>
+</ul>
+</section>
+      <aside class="ai-note"><strong>Vai trò của AI.</strong> AI (Claude Code, Codex) dựng dữ liệu mẫu, truy vấn SQL, đặc tả API, sơ đồ và bản mẫu màn hình theo đặc tả; tôi chọn đề tài, duyệt quy tắc khớp và ngưỡng tin cậy của AI, kiểm tra chéo kết quả.</aside>
+    </article>
+  </div>
+</div>
+
+<section class="block related">
+  <div class="wrap">
+    <div class="section-heading"><h2>Dự án khác</h2></div>
+    <div class="grid grid-three"><a class="card card-compact" href="../../du-an/vay-tin-chap-so/index.html">
+<div class="card-body"><span class="tag bank">Ngân hàng · Dự án cá nhân</span><h3>Vay tín chấp số</h3><p class="card-headline">Phân tích và đề xuất luồng vay tín chấp trên app ngân hàng</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../du-an/so-sanh-ngan-hang/index.html">
+<div class="card-body"><span class="tag bank">Ngân hàng · Phân tích tài chính</span><h3>ROE của MB đến từ đâu</h3><p class="card-headline">So sánh MB với 4 ngân hàng qua báo cáo tài chính 2021-2025</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">Dự án cá nhân</span> · <span class="nowrap">12/2026</span></span><span class="more">Xem dự án<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../du-an/mua-hang-cong-no/index.html">
+<div class="card-body"><span class="tag bank">Hạn mức · Duyệt nhiều cấp</span><h3>Mua hàng – công nợ</h3><p class="card-headline">Rà soát đặc tả mua hàng có hạn mức tín dụng và duyệt nhiều cấp</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></span><span class="more">Xem dự án<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../du-an/campaign-hub/index.html">
+<div class="card-body"><span class="tag">Kiểm soát thay đổi</span><h3>Campaign Hub</h3><p class="card-headline">Ứng dụng web duyệt và theo dõi chiến dịch</p><div class="card-meta"><span><span class="nowrap">Product Owner kiêm BA</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">09–12/2026</span></span><span class="more">Xem dự án<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../du-an/van-hanh-du-lieu/index.html">
+<div class="card-body"><span class="tag">Vận hành · Dữ liệu</span><h3>Vận hành và dữ liệu</h3><p class="card-headline">Chuẩn hoá quy trình, đối soát số liệu và khảo sát</p><div class="card-meta"><span><span class="nowrap">Chuẩn hoá quy trình, đối soát số liệu</span> · <span class="nowrap">UpBase, khoá luận</span> · <span class="nowrap">09–12/2026</span></span><span class="more">Xem dự án<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a></div>
+  </div>
+</section>
+
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Liên hệ</h2>
+        <p>Tôi đang tìm vị trí Business Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+          <a class="btn btn-ghost" href="../../files/CV_GiapHuyHoang_BA.pdf" download>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Tải CV (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Giáp Huy Hoàng</footer>
+</body>
+</html>

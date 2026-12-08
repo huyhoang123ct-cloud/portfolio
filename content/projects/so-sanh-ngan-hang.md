@@ -2,7 +2,7 @@
 title: ROE của MB đến từ đâu
 headline: So sánh MB với 4 ngân hàng qua báo cáo tài chính 2021-2025
 slug: so-sanh-ngan-hang
-order: 2
+order: 3
 group: ngan-hang
 tag: Ngân hàng · Phân tích tài chính
 tag_style: bank

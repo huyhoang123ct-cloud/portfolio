@@ -2,7 +2,7 @@
 title: Vận hành và dữ liệu
 headline: Chuẩn hoá quy trình, đối soát số liệu và khảo sát
 slug: van-hanh-du-lieu
-order: 5
+order: 6
 group: upbase
 tag: Vận hành · Dữ liệu
 tag_style: default

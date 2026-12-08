@@ -2,7 +2,7 @@
 title: Campaign Hub
 headline: Web application for campaign approvals and tracking
 slug: campaign-hub
-order: 4
+order: 5
 group: upbase
 tag: Change control
 tag_style: default

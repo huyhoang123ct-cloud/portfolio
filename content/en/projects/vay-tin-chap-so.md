@@ -2,7 +2,7 @@
 title: Digital unsecured lending
 headline: Analysis and proposed unsecured lending flow for a banking app
 slug: vay-tin-chap-so
-order: 1
+order: 2
 group: ngan-hang
 tag: Banking · Personal project
 tag_style: bank

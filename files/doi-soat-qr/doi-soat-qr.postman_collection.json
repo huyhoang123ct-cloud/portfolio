@@ -1,0 +1,2215 @@
+{
+  "info": {
+    "name": "Thu tiền QR động và đối soát công nợ",
+    "description": "Kiểm thử hợp đồng OpenAPI trên Prism bằng phản hồi mẫu. Dữ liệu và thông tin xác thực đều giả lập.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "QR",
+      "item": [
+        {
+          "name": "Tạo QR động — QR còn hiệu lực",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 201', () => pm.response.to.have.status(201));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('QR đúng hoá đơn, số tiền và trạng thái', () => {",
+                  "  pm.expect(ketQua.qrId).to.match(/^QR[0-9]{10}$/);",
+                  "  pm.expect(ketQua.invoiceNo).to.eql(\"HD000123\");",
+                  "  pm.expect(ketQua.amount).to.eql(1250000);",
+                  "  pm.expect(ketQua.content).to.eql(\"TT HD000123\");",
+                  "  pm.expect(ketQua.qrStatus).to.eql('ACTIVE');",
+                  "  pm.expect(ketQua.qrString).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.qrImageUrl).to.match(/^https:\\/\\//);",
+                  "  pm.expect(ketQua.expiresAt).to.eql(\"2026-11-15T09:00:00+07:00\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=201, example=taoQr"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — INVALID_REQUEST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 400', () => pm.response.to.have.status(400));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVALID_REQUEST\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=400, example=INVALID_REQUEST"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — UNAUTHORIZED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 401', () => pm.response.to.have.status(401));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"UNAUTHORIZED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=401, example=UNAUTHORIZED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-khong-hop-le"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — FORBIDDEN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 403', () => pm.response.to.have.status(403));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"FORBIDDEN\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=403, example=FORBIDDEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-thieu-quyen"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — INVOICE_NOT_FOUND",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 404', () => pm.response.to.have.status(404));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVOICE_NOT_FOUND\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=404, example=INVOICE_NOT_FOUND"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD999999\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD999999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — INVOICE_NOT_PAYABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 409', () => pm.response.to.have.status(409));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVOICE_NOT_PAYABLE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=409, example=INVOICE_NOT_PAYABLE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — IDEMPOTENCY_KEY_CONFLICT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 409', () => pm.response.to.have.status(409));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"IDEMPOTENCY_KEY_CONFLICT\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=409, example=IDEMPOTENCY_KEY_CONFLICT"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — RATE_LIMITED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 429', () => pm.response.to.have.status(429));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"RATE_LIMITED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=429, example=RATE_LIMITED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — INTERNAL_ERROR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 500', () => pm.response.to.have.status(500));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INTERNAL_ERROR\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=500, example=INTERNAL_ERROR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tạo QR động — SERVICE_UNAVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 503', () => pm.response.to.have.status(503));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"SERVICE_UNAVAILABLE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=503, example=SERVICE_UNAVAILABLE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNo\": \"HD000123\",\n  \"amount\": 1250000,\n  \"content\": \"TT HD000123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Giao dịch",
+      "item": [
+        {
+          "name": "Tra cứu danh sách giao dịch — Giao dịch tiền vào trong kỳ mẫu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 200', () => pm.response.to.have.status(200));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã, chiều tiền và tài khoản người chuyển đã che', () => {",
+                  "  pm.expect(ketQua).to.be.an('array').with.lengthOf(1);",
+                  "  const giaoDich = ketQua[0];",
+                  "  pm.expect(giaoDich.transactionId).to.eql(\"TXN0000000001\");",
+                  "  pm.expect(giaoDich.direction).to.eql('CREDIT');",
+                  "  pm.expect(giaoDich.amount).to.eql(1250000);",
+                  "  pm.expect(giaoDich.senderAccountNo).to.match(/^\\*+[0-9]{4}$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=200, example=danhSach"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu danh sách giao dịch — INVALID_REQUEST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 400', () => pm.response.to.have.status(400));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVALID_REQUEST\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=400, example=INVALID_REQUEST"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu danh sách giao dịch — UNAUTHORIZED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 401', () => pm.response.to.have.status(401));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"UNAUTHORIZED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=401, example=UNAUTHORIZED"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-khong-hop-le"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu danh sách giao dịch — FORBIDDEN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 403', () => pm.response.to.have.status(403));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"FORBIDDEN\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=403, example=FORBIDDEN"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-thieu-quyen"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu danh sách giao dịch — RATE_LIMITED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 429', () => pm.response.to.have.status(429));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"RATE_LIMITED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=429, example=RATE_LIMITED"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu danh sách giao dịch — INTERNAL_ERROR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 500', () => pm.response.to.have.status(500));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INTERNAL_ERROR\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=500, example=INTERNAL_ERROR"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu danh sách giao dịch — SERVICE_UNAVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 503', () => pm.response.to.have.status(503));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"SERVICE_UNAVAILABLE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=503, example=SERVICE_UNAVAILABLE"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions?from=2026-11-01T00%3A00%3A00%2B07%3A00&to=2026-12-01T00%3A00%3A00%2B07%3A00&accountNo=9990001234&direction=CREDIT"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — Giao dịch tiền vào",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 200', () => pm.response.to.have.status(200));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã, chiều tiền và tài khoản người chuyển đã che', () => {",
+                  "  const giaoDich = ketQua;",
+                  "  pm.expect(giaoDich.transactionId).to.eql(\"TXN0000000001\");",
+                  "  pm.expect(giaoDich.direction).to.eql('CREDIT');",
+                  "  pm.expect(giaoDich.amount).to.eql(1250000);",
+                  "  pm.expect(giaoDich.senderAccountNo).to.match(/^\\*+[0-9]{4}$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=200, example=chiTiet"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — INVALID_REQUEST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 400', () => pm.response.to.have.status(400));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVALID_REQUEST\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=400, example=INVALID_REQUEST"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — UNAUTHORIZED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 401', () => pm.response.to.have.status(401));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"UNAUTHORIZED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=401, example=UNAUTHORIZED"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-khong-hop-le"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — FORBIDDEN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 403', () => pm.response.to.have.status(403));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"FORBIDDEN\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=403, example=FORBIDDEN"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-thieu-quyen"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — TRANSACTION_NOT_FOUND",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 404', () => pm.response.to.have.status(404));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"TRANSACTION_NOT_FOUND\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=404, example=TRANSACTION_NOT_FOUND"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN9999999999"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — RATE_LIMITED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 429', () => pm.response.to.have.status(429));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"RATE_LIMITED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=429, example=RATE_LIMITED"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — INTERNAL_ERROR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 500', () => pm.response.to.have.status(500));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INTERNAL_ERROR\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=500, example=INTERNAL_ERROR"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        },
+        {
+          "name": "Tra cứu chi tiết giao dịch — SERVICE_UNAVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 503', () => pm.response.to.have.status(503));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"SERVICE_UNAVAILABLE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=503, example=SERVICE_UNAVAILABLE"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{hubBaseUrl}}/v1/transactions/TXN0000000001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhook",
+      "item": [
+        {
+          "name": "Nhận biến động số dư — KT01 — ACCEPTED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 200', () => pm.response.to.have.status(200));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Kết quả tiếp nhận webhook', () => {",
+                  "  pm.expect(ketQua).to.deep.eql({\"received\":true,\"result\":\"ACCEPTED\"});",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=200, example=ACCEPTED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — KT06 — ACCEPTED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 200', () => pm.response.to.have.status(200));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Kết quả tiếp nhận webhook', () => {",
+                  "  pm.expect(ketQua).to.deep.eql({\"received\":true,\"result\":\"ACCEPTED\"});",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=200, example=ACCEPTED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000002\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000002\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000002\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — KT09 — ACCEPTED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 200', () => pm.response.to.have.status(200));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Kết quả tiếp nhận webhook', () => {",
+                  "  pm.expect(ketQua).to.deep.eql({\"received\":true,\"result\":\"ACCEPTED\"});",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=200, example=ACCEPTED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000003\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000003\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"DEBIT\",\n    \"amount\": 100000,\n    \"content\": \"HOAN HD000045\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"DN Mẫu\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000003\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — Giao dịch đã được tiếp nhận",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 200', () => pm.response.to.have.status(200));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Kết quả tiếp nhận webhook', () => {",
+                  "  pm.expect(ketQua).to.deep.eql({\"received\":true,\"result\":\"DUPLICATE\"});",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=200, example=DUPLICATE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — INVALID_REQUEST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 400', () => pm.response.to.have.status(400));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVALID_REQUEST\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=400, example=INVALID_REQUEST"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — INVALID_SIGNATURE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 401', () => pm.response.to.have.status(401));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVALID_SIGNATURE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=401, example=INVALID_SIGNATURE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Hub-Signature",
+                "value": "sai"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — TIMESTAMP_EXPIRED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 401', () => pm.response.to.have.status(401));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"TIMESTAMP_EXPIRED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=401, example=TIMESTAMP_EXPIRED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Hub-Timestamp",
+                "value": "qua-han"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — RATE_LIMITED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 429', () => pm.response.to.have.status(429));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"RATE_LIMITED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=429, example=RATE_LIMITED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — INTERNAL_ERROR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 500', () => pm.response.to.have.status(500));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INTERNAL_ERROR\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=500, example=INTERNAL_ERROR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nhận biến động số dư — SERVICE_UNAVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 503', () => pm.response.to.have.status(503));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"SERVICE_UNAVAILABLE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=503, example=SERVICE_UNAVAILABLE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/webhooks/bank-transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"EVT0000000001\",\n  \"eventType\": \"TRANSACTION_CREATED\",\n  \"occurredAt\": \"2026-11-08T09:30:00+07:00\",\n  \"data\": {\n    \"transactionId\": \"TXN0000000001\",\n    \"accountNo\": \"9990001234\",\n    \"direction\": \"CREDIT\",\n    \"amount\": 1250000,\n    \"content\": \"TT HD000123\",\n    \"senderAccountNo\": \"******1234\",\n    \"senderName\": \"Công ty Khách hàng 001\",\n    \"bookedAt\": \"2026-11-08T09:30:00+07:00\",\n    \"bankRef\": \"0000000001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const crypto = require('crypto-js');",
+              "const rawBody = pm.variables.replaceIn(pm.request.body.raw);",
+              "const payload = JSON.parse(rawBody);",
+              "const mode = pm.request.headers.get('X-Hub-Signature') === 'sai' ? 'sai' : 'dung';",
+              "const offset = pm.request.headers.get('X-Hub-Timestamp') === 'qua-han' ? 301 : 0;",
+              "const timestamp = String(Math.floor(Date.now() / 1000) - offset);",
+              "const secret = pm.environment.get('webhookSecret');",
+              "const signature = crypto.HmacSHA256(timestamp + '.' + rawBody, secret).toString(crypto.enc.Hex);",
+              "pm.request.body.update(rawBody);",
+              "pm.request.headers.upsert({ key: 'X-Hub-Timestamp', value: timestamp });",
+              "pm.request.headers.upsert({ key: 'X-Hub-Event-Id', value: payload.eventId });",
+              "pm.request.headers.upsert({ key: 'X-Hub-Signature', value: 'sha256=' + (mode === 'sai' ? '0'.repeat(64) : signature) });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Đối soát",
+      "item": [
+        {
+          "name": "Xác nhận đối soát thủ công — Kết quả khớp một hoá đơn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 201', () => pm.response.to.have.status(201));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Kết quả khớp, chứng từ và số dư hoá đơn', () => {",
+                  "  pm.expect(ketQua.reconciliationId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.matchStatus).to.eql('MANUALLY_MATCHED');",
+                  "  pm.expect(ketQua.voucherNo).to.match(/^TTG-[0-9]{4}-[0-9]{5}$/);",
+                  "  pm.expect(ketQua.invoices).to.deep.eql([{\"invoiceNo\":\"HD000101\",\"invoiceStatus\":\"PAID\",\"outstandingAmount\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=201, example=motHoaDon"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — Kết quả khớp hai hoá đơn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 201', () => pm.response.to.have.status(201));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Kết quả khớp, chứng từ và số dư hoá đơn', () => {",
+                  "  pm.expect(ketQua.reconciliationId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.matchStatus).to.eql('MANUALLY_MATCHED');",
+                  "  pm.expect(ketQua.voucherNo).to.match(/^TTG-[0-9]{4}-[0-9]{5}$/);",
+                  "  pm.expect(ketQua.invoices).to.deep.eql([{\"invoiceNo\":\"HD000102\",\"invoiceStatus\":\"PAID\",\"outstandingAmount\":0},{\"invoiceNo\":\"HD000103\",\"invoiceStatus\":\"PAID\",\"outstandingAmount\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=201, example=haiHoaDon"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000004\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000102\",\n      \"amount\": 450000\n    },\n    {\n      \"invoiceNo\": \"HD000103\",\n      \"amount\": 550000\n    }\n  ],\n  \"advanceAmount\": 25000,\n  \"note\": \"Phân bổ cho hai hoá đơn và ghi nhận phần trả trước.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — INVALID_REQUEST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 400', () => pm.response.to.have.status(400));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVALID_REQUEST\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=400, example=INVALID_REQUEST"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — UNAUTHORIZED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 401', () => pm.response.to.have.status(401));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"UNAUTHORIZED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=401, example=UNAUTHORIZED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-khong-hop-le"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — FORBIDDEN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 403', () => pm.response.to.have.status(403));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"FORBIDDEN\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=403, example=FORBIDDEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer token-mock-thieu-quyen"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — INVOICE_NOT_FOUND",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 404', () => pm.response.to.have.status(404));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INVOICE_NOT_FOUND\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=404, example=INVOICE_NOT_FOUND"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD999999\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — TRANSACTION_NOT_FOUND",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 404', () => pm.response.to.have.status(404));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"TRANSACTION_NOT_FOUND\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=404, example=TRANSACTION_NOT_FOUND"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN9999999999\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — IDEMPOTENCY_KEY_CONFLICT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 409', () => pm.response.to.have.status(409));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"IDEMPOTENCY_KEY_CONFLICT\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=409, example=IDEMPOTENCY_KEY_CONFLICT"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — TRANSACTION_ALREADY_RECONCILED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 409', () => pm.response.to.have.status(409));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"TRANSACTION_ALREADY_RECONCILED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=409, example=TRANSACTION_ALREADY_RECONCILED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — ALLOCATION_MISMATCH",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 422', () => pm.response.to.have.status(422));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"ALLOCATION_MISMATCH\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=422, example=ALLOCATION_MISMATCH"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1249999\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — RATE_LIMITED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 429', () => pm.response.to.have.status(429));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"RATE_LIMITED\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=429, example=RATE_LIMITED"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — INTERNAL_ERROR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 500', () => pm.response.to.have.status(500));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"INTERNAL_ERROR\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=500, example=INTERNAL_ERROR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Xác nhận đối soát thủ công — SERVICE_UNAVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mã HTTP 503', () => pm.response.to.have.status(503));",
+                  "const ketQua = pm.response.json();",
+                  "pm.test('Mã và thân lỗi đúng đặc tả', () => {",
+                  "  pm.expect(ketQua.code).to.eql(\"SERVICE_UNAVAILABLE\");",
+                  "  pm.expect(ketQua.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.traceId).to.be.a('string').and.not.empty;",
+                  "  pm.expect(ketQua.details).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "code=503, example=SERVICE_UNAVAILABLE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{pmktBaseUrl}}/v1/reconciliations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TXN0000000002\",\n  \"allocations\": [\n    {\n      \"invoiceNo\": \"HD000101\",\n      \"amount\": 1250000\n    }\n  ],\n  \"advanceAmount\": 0,\n  \"note\": \"Kế toán công nợ xác nhận hoá đơn theo chứng từ chuyển khoản.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

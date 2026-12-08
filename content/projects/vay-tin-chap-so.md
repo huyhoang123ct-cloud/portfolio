@@ -2,7 +2,7 @@
 title: Vay tín chấp số
 headline: Phân tích và đề xuất luồng vay tín chấp trên app ngân hàng
 slug: vay-tin-chap-so
-order: 1
+order: 2
 group: ngan-hang
 tag: Ngân hàng · Dự án cá nhân
 tag_style: bank

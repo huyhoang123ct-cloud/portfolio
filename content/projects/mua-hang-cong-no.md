@@ -2,7 +2,7 @@
 title: Mua hàng – công nợ
 headline: Rà soát đặc tả mua hàng có hạn mức tín dụng và duyệt nhiều cấp
 slug: mua-hang-cong-no
-order: 3
+order: 4
 group: upbase
 tag: Hạn mức · Duyệt nhiều cấp
 tag_style: bank

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối soát công nợ · DN Mẫu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#0f172a;--blue:#1e3a8a;--gold:#a16207;--bg:#f8fafc;--ink:#020617;--muted:#475569;--line:#e2e8f0;--soft:#e8ecf1;--red:#b91c1c;--shadow:0 1px 2px #0f172a0d;--sm:8px;--md:16px;--lg:24px;--xl:32px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',sans-serif}button,input,select{font:inherit}button,select,input[type=checkbox],summary{cursor:pointer}button{transition:background .2s,color .2s,opacity .2s}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:2px solid var(--blue);outline-offset:3px}input:focus,select:focus{border-color:var(--navy)}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:34px;line-height:1.15;letter-spacing:-.75px}h2{font-size:19px;line-height:1.3}h3{font-size:16px}small,.muted{color:var(--muted)}strong{font-weight:600}time,.numeric,.money{font-variant-numeric:tabular-nums}code{font:13px/1.4 'IBM Plex Sans',sans-serif;letter-spacing:.015em}h1:focus{outline:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{background:var(--navy);color:white;padding:var(--lg) var(--md);display:flex;flex-direction:column;gap:var(--xl)}.brand{display:flex;align-items:center;gap:12px;padding:4px var(--sm)}.mark{width:38px;height:38px;border-radius:9px;background:#24314a;display:grid;place-items:center;color:#f5cf85}.brand strong{display:block;font-size:17px}.brand small,.sidefoot{color:#cbd5e1}.sidebar nav{display:grid;gap:6px}.nav{width:100%;display:flex;text-align:left;align-items:center;gap:11px;padding:12px;border:0;border-radius:8px;color:#e2e8f0;background:transparent;font-weight:500}.nav:hover{background:#22314b}.nav[aria-current=page]{background:#25385d;color:#fff;box-shadow:inset 3px 0 #dfab52}.nav:focus-visible{outline-color:white}.ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.sidefoot{margin-top:auto;padding:var(--md) var(--sm) 0;border-top:1px solid #334155;font-size:13px}
+.content{min-width:0;display:flex;flex-direction:column}.topbar{background:white;border-bottom:1px solid var(--line);padding:13px var(--xl);display:flex;gap:var(--sm) var(--lg);align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:14px}.topbar strong{color:var(--navy)}main{width:100%;max-width:1600px;margin:0 auto;padding:var(--xl);flex:1}.heading{display:flex;justify-content:space-between;align-items:end;gap:var(--md);margin-bottom:var(--lg)}.heading p{margin-top:var(--sm);color:var(--muted)}.period{white-space:nowrap;color:var(--blue);background:#eaf0ff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px}footer{border-top:1px solid var(--line);padding:var(--md) var(--xl);color:var(--muted);font-size:13px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:0}.pad{padding:var(--lg)}.toolbar{display:flex;align-items:end;gap:var(--md);padding:var(--md) var(--lg);flex-wrap:wrap}.toolbar label,.field{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}.search{flex:1 1 260px;max-width:380px}.count{margin-left:auto;padding-bottom:10px;white-space:nowrap}.input{border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--ink);height:44px;min-width:0;padding:8px 12px;font-size:16px;transition:border-color .2s}.input[type=number]{width:132px}.button{padding:11px 19px;border:1px solid transparent;border-radius:8px;font-weight:600;min-height:42px}.primary{background:var(--gold);color:white}.primary:not(:disabled):hover{background:#854d0e}.secondary{background:white;color:var(--navy);border:2px solid var(--navy)}.secondary:hover{background:var(--bg)}.small-button{padding:5px 12px;min-height:36px;font-size:13px;color:var(--blue);background:#edf2ff}.small-button:hover{background:#dbe7ff}.link{border:0;background:transparent;color:var(--blue);text-align:left;padding:2px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}.link:hover{color:var(--gold)}
+.scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}th{background:#f1f5f9;color:#334155;font-size:13px;font-weight:600}th:first-child,td:first-child{padding-left:var(--lg)}th:last-child,td:last-child{padding-right:var(--lg)}.transactions{min-width:990px}.queue{min-width:770px}.queue td:last-child{text-align:right}.transaction-row{cursor:pointer}.transaction-row:hover,.transaction-row:focus-within{background:#f1f5ff}.money{text-align:right;white-space:nowrap;font-weight:600}.subline{display:block;font-size:12px;color:var(--muted);margin-top:2px}.state{display:inline-block;border-radius:6px;padding:3px 8px;background:#eef2f6;color:#334155;font-size:12px;font-weight:600;white-space:nowrap}.state.auto,.state.manual{background:#dcfce7;color:#14532d}.state.pending,.state.approval{background:#fef3c7;color:#713f12}.state.other{background:#e0e7ff;color:#312e81}.queue-age{color:#9a3412;font-weight:600}.empty{text-align:center;padding:var(--lg);color:var(--muted)}.paging{display:flex;align-items:center;justify-content:space-between;gap:var(--sm);padding:12px var(--lg);border-top:1px solid var(--line)}.paging span{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:var(--lg);align-items:start}.facts{display:grid;gap:12px;margin-top:var(--md)}.facts dt{font-size:13px;color:var(--muted)}.facts dd{margin-top:2px;overflow-wrap:anywhere}.big{font-size:28px;font-weight:600;letter-spacing:-.45px}.suggestion{margin:var(--md) 0;padding:var(--md);border:1px solid #e9d5a8;border-left:4px solid var(--gold);border-radius:8px;background:#fffbeb}.suggestion h3{color:#713f12}.suggestion p{margin:4px 0 8px}.manual-table{min-width:460px;margin-top:var(--md)}.manual-table th:first-child,.manual-table td:first-child{padding-left:12px}.manual-table th:last-child,.manual-table td:last-child{padding-right:12px}.manual-table label{display:flex;align-items:center;gap:var(--sm);font-weight:600;cursor:pointer}.check{width:18px;height:18px;accent-color:var(--blue)}.totals{margin-top:var(--md);border-radius:8px;background:#f1f5f9;padding:var(--md);display:grid;gap:var(--sm)}.total-line{display:flex;justify-content:space-between;gap:var(--sm);flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:var(--sm);margin-top:var(--md)}.message{margin-top:var(--sm);color:var(--red);font-size:14px}.message:empty{display:none}.success{padding:var(--md);background:#ecfdf5;border:1px solid #bbf7d0;color:#14532d;border-radius:8px}.approval-box{margin-top:var(--md);padding:var(--md);background:#fffbeb;border:1px solid #e9d5a8;border-radius:8px}.approval-box p,.approval-box .field{margin-top:var(--sm)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--md);margin-bottom:var(--lg)}.metric{padding:var(--md) 20px;min-width:0}.metric strong{display:block;font-size:30px;line-height:1.2;margin:4px 0;letter-spacing:-.5px;color:var(--navy)}.metric.highlight{border-top:3px solid var(--gold);padding-top:14px}.report-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--lg);align-items:start}.report-grid section+section{margin-top:var(--md)}.report-grid h2{margin-bottom:var(--sm)}.bar-chart{padding:0;list-style:none;margin:var(--md) 0 0;display:grid;gap:10px}.bar-chart li{display:grid;grid-template-columns:42px minmax(0,1fr) 34px;gap:10px;align-items:center}.track{height:13px;border-radius:3px;background:#eef2f7}.bar{height:100%;border-radius:3px;background:var(--blue)}.bar.event{background:var(--gold)}.bar-value{text-align:right;font-weight:600}.report-table{margin-top:var(--sm)}.report-table td,.report-table th{padding:7px 8px}.report-table td:last-child{text-align:right;font-weight:600}.report-table th:last-child{text-align:right}
+dialog{border:1px solid var(--line);border-radius:16px;padding:var(--lg);box-shadow:0 20px 25px #0f172a26;width:min(92vw,580px);max-height:90vh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#0f172a88;backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:var(--sm)}.dialog-section{margin-top:var(--md);border-top:1px solid var(--line);padding-top:var(--md)}.journal{padding-left:20px;margin:var(--sm) 0 0}.journal li+li{margin-top:4px}
+@media(max-width:1150px){.shell{grid-template-columns:210px minmax(0,1fr)}main,.topbar,footer{padding-left:var(--lg);padding-right:var(--lg)}.layout,.report-grid{gap:var(--md)}}
+@media(max-width:900px){.layout,.report-grid{grid-template-columns:minmax(0,1fr)}.pad{padding:var(--md)}}
+@media(max-width:700px){.shell{grid-template-columns:minmax(0,1fr)}.sidebar{gap:var(--sm);padding:12px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{padding:8px;font-size:13px;min-height:42px}.nav .ico{width:16px;height:16px}.sidefoot{display:none}.topbar,main,footer{padding-left:var(--md);padding-right:var(--md)}main{padding-top:var(--lg)}.heading{align-items:start;flex-direction:column;gap:var(--sm)}h1{font-size:29px}.toolbar{padding:var(--md);gap:var(--sm)}.toolbar label{width:100%;max-width:none;flex:auto}.count{margin-left:0;padding-bottom:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sm)}.metric{padding:12px}.metric strong{font-size:25px}.paging{padding:10px 12px}.actions .button{flex:1 1 auto}.scroll:focus-visible{outline-offset:-3px}}
+.scroll{position:relative}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><div class="brand"><div class="mark" id="brand-icon" aria-hidden="true"></div><div><strong>Đối soát công nợ</strong><small>Phần mềm kế toán</small></div></div><nav aria-label="Màn hình nghiệp vụ" id="nav"></nav><div class="sidefoot">DN Mẫu · Ngân hàng X</div></aside>
+  <div class="content"><header class="topbar"><strong>DN Mẫu</strong><span>Kế toán công nợ · VND</span></header><main id="main"></main><footer>Bản mẫu, dữ liệu giả lập</footer></div>
+</div>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<script>
+'use strict';
+const titles = ['Danh sách giao dịch','Hàng chờ ngoại lệ','Khớp thủ công','Báo cáo đối soát'];
+const icons = ['<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 10v9"/>','<path d="M3 4h18v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 14h5l2 2h4l2-2h5"/>','<path d="M4 7h11m0 0-3-3m3 3-3 3m8 7H9m0 0 3-3m-3 3 3 3"/>','<path d="M4 4v16h16M8 16v-4m5 4V7m5 9v-6"/>'];
+const labels = {
+  RECEIVED:['Đã nhận',''], AUTO_MATCHED:['Khớp tự động','auto'],
+  PENDING_REVIEW:['Chờ xử lý','pending'], MANUALLY_MATCHED:['Khớp thủ công','manual'],
+  RESOLVED_OTHER:['Xử lý khác','other']
+};
+const reasons = {EX01:'Sai cú pháp', EX02:'Không xác định người trả', EX03:'Phân bổ lệch', EX04:'Hoàn tiền lệch'};
+const period = {unique:242, events:250, auto:187, exceptions:55, duplicate:8, receipts:182, payments:5,
+  byCase:[103,15,10,8,46,30,25,8,5], invoices:[['PAID','Đã thanh toán',153],['PARTIALLY_PAID','Thanh toán một phần',15],['UNPAID','Chưa thanh toán',32],['CANCELLED','Đã huỷ',0]]};
+const vi = new Intl.NumberFormat('vi-VN');
+const clock = new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
+const money = amount => `${vi.format(amount)} ₫`;
+const percent = (count,total) => `${(count / total * 100).toFixed(1).replace('.',',')}%`;
+const pad = (value,length) => String(value).padStart(length,'0');
+const hd = n => `HD${pad(n,6)}`;
+const kh = n => `KH${pad(n,3)}`;
+const customerName = n => `Công ty Khách hàng ${pad(n,3)}`;
+const docId = (prefix,n) => `${prefix}-2026-${pad(n,5)}`;
+const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/đ/gi,'d').toLowerCase().trim();
+const status = key => `<span class="state ${labels[key][1]}">${labels[key][0]}</span><code class="subline">${key}</code>`;
+const icon = body => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+const main = document.getElementById('main');
+const detail = document.getElementById('detail');
+const periodEnd = Date.parse('2026-11-30T23:59:00+07:00');
+
+// 30 biến động duy nhất. KT08 là sự kiện gửi lại gắn với dòng KT01 tương ứng.
+const seeds = [
+  [6,1850000,55,'CK HOA DON 167',167],[1,4800000,1,'TT HD000001'],[7,920000,null,'THANH TOAN'],
+  [2,3200000,44,'TT HD000104'],[3,3200000,45,'TT HD000119',null,2800000],[4,7200000,46,'TT HD000129 HD000130'],
+  [5,1500000,47,'TT HD000149'],[5,2500000,47,'TT HD000149'],[6,4100000,56,'TT HD00168',168],
+  [1,6380000,2,'TT HD000002'],[1,2800000,3,'TT HD000003'],[9,400000,45,'HOAN HD000119'],
+  [7,2310000,null,'CK TIEN HANG'],[1,5500000,4,'TT HD000004'],[4,5700000,48,'TT HD000131 HD000132 HD000133'],
+  [1,3400000,5,'TT HD000005'],[3,4200000,49,'TT HD000120',null,3700000],[2,850000,50,'TT HD000105'],
+  [6,2600000,57,'TT HD000000',169],[1,7250000,6,'TT HD000006'],[7,1250000,null,'GUI TIEN'],
+  [1,1640000,7,'TT HD000007'],[5,1200000,51,'TT HD000150'],[5,2000000,51,'TT HD000150'],
+  [5,1000000,51,'TT HD000150'],[2,640000,52,'TT HD000106'],[3,5400000,53,'TT HD000121',null,4900000],
+  [6,1150000,58,'TRA HOA DON 170',170],[9,500000,49,'HOAN HD000120'],[7,2020000,null,'CHUYEN TIEN']
+];
+// Hoàn tiền và các lần trả tiếp nối có thời điểm sau giao dịch trước đó.
+const times = ['30T14:30','30T11:16','30T10:04','30T09:32','27T16:26','29T13:22','26T09:45','29T09:12','29T08:10','28T14:20','28T13:05','30T08:30','28T09:17','27T10:02','27T09:15','26T15:24','25T16:33','24T14:03','24T10:25','23T14:08','22T11:30','22T10:40','20T09:44','21T10:15','23T09:35','21T08:50','19T17:30','18T10:33','26T10:20','17T09:20'];
+let receipt = 0;
+let payment = 0;
+const transactions = seeds.map(([rule,amount,customer,memo,suggested,applied], index) => {
+  const exception = {6:'EX01',7:'EX02'}[rule];
+  const txn = {id:`TXN${pad(index + 1,10)}`, at:`2026-11-${times[index]}:00+07:00`,
+    rule:`KT${pad(rule,2)}`, amount, customer, memo, direction:rule === 9 ? 'DEBIT' : 'CREDIT',
+    mask:`******${pad(customer ? 1200 + customer : 2100 + index,4)}`,
+    exception, suggested,
+    confidence: [94,88,91,83][[0,8,18,27].indexOf(index)], applied,
+    hint: ({0:'Phần số 167 trong nội dung trùng với đuôi mã hóa đơn. Số tiền bằng khoản còn phải thu.',
+      8:'Nội dung thiếu một chữ số. Phần số 168 trùng với đuôi mã hóa đơn.',
+      18:'Mã ghi trong nội dung không tồn tại. Số tiền bằng khoản còn phải thu của hóa đơn gợi ý.',
+      27:'Phần số 170 trong nội dung trùng với đuôi mã hóa đơn. Số tiền bằng khoản còn phải thu.'})[index],
+    status: exception ? 'PENDING_REVIEW' : 'AUTO_MATCHED',
+    doc: exception ? null : rule === 9 ? docId('CTG',++payment) : docId('TTG',++receipt),
+    journal:[['Đã nhận biến động số dư',`2026-11-${times[index]}:00+07:00`]]};
+  txn.journal.push([exception ? `Chờ xử lý · ${exception}` : `Khớp tự động · ${txn.rule} · ${txn.doc}`,txn.at]);
+  if (rule === 4) {
+    const amounts = index === 5 ? [3000000,4200000] : [1600000,1900000,2200000];
+    txn.allocations = memo.split(' ').slice(1).map((id,line) => ({id,amount:amounts[line]}));
+  }
+  if (index === 1) {
+    txn.duplicate = {id:'EVT0000000002', at:'2026-11-30T11:17:00+07:00'};
+    txn.journal.push(['KT08 · HTTP 200 · DUPLICATE',txn.duplicate.at]);
+  }
+  return txn;
+}).sort((a,b) => b.at.localeCompare(a.at));
+const invoices = [
+  [167,55,1850000],[171,55,950000],[172,55,1400000],[168,56,3100000],[173,56,1000000],
+  [169,57,2600000],[174,57,1900000],[170,58,1150000],[175,58,650000],[199,59,2900000],[200,60,3800000]
+].map(([n,customer,due]) => ({id:hd(n),customer,due}));
+let nextReceipt = period.receipts + 1;
+const app = {view:0, page:0, search:'', txnStatus:'', ex:'', selected:null, draft:null};
+const findTxn = id => transactions.find(txn => txn.id === id);
+const pending = () => transactions.filter(txn => txn.status === 'PENDING_REVIEW');
+const age = txn => Math.floor((periodEnd - Date.parse(txn.at)) / 3600000);
+const date = value => `<time datetime="${value}">${clock.format(new Date(value))}</time>`;
+const sampleTime = () => new Date().toLocaleString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).replace(' ','T') + '+07:00';
+const purchaser = txn => txn.customer ? customerName(txn.customer) : 'Chưa xác định';
+
+function heading(index,description) {
+  return `<div class="heading"><div><h1 tabindex="-1">${titles[index]}</h1><p>${description}</p></div><span class="period">Kỳ 11/2026</span></div>`;
+}
+
+function go(view,focus=true) {
+  app.view = view;
+  document.querySelectorAll('.nav').forEach((button,index) => {
+    if (index === view) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  [renderTransactions,renderQueue,renderManual,renderReport][view]();
+  if (focus) main.querySelector('h1').focus();
+}
+
+function renderTransactions() {
+  main.innerHTML = heading(0,'Tra cứu biến động ngân hàng và chứng từ đối soát.') + `<section class="card">
+    <div class="toolbar"><label class="search">Tìm giao dịch<input class="input" id="txn-search" type="search" placeholder="Mã giao dịch, nội dung, chứng từ…"></label>
+    <label>Trạng thái khớp<select class="input" id="txn-status"><option value="">Tất cả trạng thái</option>${Object.entries(labels).map(([key,[label]]) => `<option value="${key}">${label}</option>`).join('')}</select></label><span class="count muted" id="txn-count" aria-live="polite"></span></div>
+    <div class="scroll" tabindex="0" aria-label="Bảng giao dịch, có thể cuộn ngang"><table class="transactions"><thead><tr><th scope="col">Mã giao dịch</th><th scope="col">Thời gian</th><th scope="col" class="money">Số tiền</th><th scope="col">Chiều</th><th scope="col">Nội dung</th><th scope="col">Người chuyển</th><th scope="col">Trạng thái khớp</th><th scope="col">Mã KT</th><th scope="col">Chứng từ</th></tr></thead><tbody id="txn-rows"></tbody></table></div>
+    <div class="paging"><span id="page-info"></span><div><button class="button small-button" id="prev">Trang trước</button> <button class="button small-button" id="next">Trang sau</button></div></div></section>`;
+  const search = document.getElementById('txn-search');
+  const filter = document.getElementById('txn-status');
+  search.value = app.search;
+  filter.value = app.txnStatus;
+  search.oninput = () => { app.search = search.value; app.page = 0; updateTransactions(); };
+  filter.onchange = () => { app.txnStatus = filter.value; app.page = 0; updateTransactions(); };
+  document.getElementById('prev').onclick = () => { app.page--; updateTransactions(); };
+  document.getElementById('next').onclick = () => { app.page++; updateTransactions(); };
+  document.getElementById('txn-rows').onclick = event => {
+    const row = event.target.closest('tr[data-id]');
+    if (row) showDetail(findTxn(row.dataset.id),row.querySelector('button'));
+  };
+  updateTransactions();
+}
+
+function updateTransactions() {
+  const query = normalize(app.search);
+  const rows = transactions.filter(txn => (!app.txnStatus || txn.status === app.txnStatus) &&
+    normalize([txn.id,txn.memo,txn.doc,txn.mask,purchaser(txn),txn.rule,txn.exception,txn.duplicate && 'KT08 DUPLICATE'].join(' ')).includes(query));
+  const size = 9;
+  app.page = Math.max(0,Math.min(app.page,Math.ceil(rows.length / size) - 1));
+  const start = app.page * size;
+  document.getElementById('txn-rows').innerHTML = rows.slice(start,start + size).map(txn => `<tr class="transaction-row" data-id="${txn.id}">
+    <td><button class="link">${txn.id}</button></td><td>${date(txn.at)}</td><td class="money">${money(txn.amount)}</td>
+    <td>${txn.direction === 'DEBIT' ? 'Tiền ra' : 'Tiền vào'}<code class="subline">${txn.direction}</code></td><td>${txn.memo}</td>
+    <td>${purchaser(txn)}<code class="subline">${txn.mask}</code></td><td>${status(txn.status)}</td><td><code>${txn.rule}</code>${txn.duplicate ? '<span class="subline">Có gửi lại KT08</span>' : ''}</td><td><code>${txn.doc || '—'}</code></td></tr>`).join('') || '<tr><td class="empty" colspan="9">Không tìm thấy giao dịch.</td></tr>';
+  document.getElementById('txn-count').textContent = `${rows.length} giao dịch`;
+  document.getElementById('page-info').textContent = rows.length ? `${start + 1}–${Math.min(start + size,rows.length)} / ${rows.length}` : '0 giao dịch';
+  document.getElementById('prev').disabled = start === 0;
+  document.getElementById('next').disabled = start + size >= rows.length;
+}
+
+function postings(txn) {
+  if (!txn.doc) return ['Chưa ghi sổ.'];
+  if (txn.direction === 'DEBIT') return [`Nợ 131 · Khách trả trước ${money(txn.amount)}`,`Có 1121 · ${money(txn.amount)}`];
+  const credit = txn.allocations ? txn.allocations.map(item => `Có 131 · ${item.id} · ${money(item.amount)}`)
+    : [`Có 131 · ${txn.memo.replace('TT ','')} · ${money(txn.applied ?? txn.amount)}`];
+  const advance = txn.advance ?? (txn.applied ? txn.amount - txn.applied : 0);
+  return [`Nợ 1121 · ${money(txn.amount)}`, ...credit, ...(advance ? [`Có 131 · Khách trả trước ${money(advance)}`] : [])];
+}
+
+function showDetail(txn,trigger) {
+  detail.innerHTML = `<div class="dialog-head"><div><h2 id="detail-title">${txn.id}</h2><p class="muted">${date(txn.at)}</p></div><form method="dialog"><button class="button small-button" autofocus>Đóng</button></form></div>
+  <dl class="facts"><div><dt>Số tiền</dt><dd class="big">${money(txn.amount)}</dd></div><div><dt>Nội dung</dt><dd>${txn.memo}</dd></div><div><dt>Người chuyển</dt><dd>${purchaser(txn)} · ${txn.mask}</dd></div><div><dt>Trạng thái</dt><dd>${status(txn.status)}</dd></div></dl>
+  <section class="dialog-section"><h3>Chứng từ</h3><p>${txn.doc ? `${txn.doc} · ${txn.direction === 'DEBIT' ? 'Chứng từ chi tiền gửi (BANK_PAYMENT)' : 'Chứng từ thu tiền gửi (BANK_RECEIPT)'}` : 'Chưa lập chứng từ'}</p></section>
+  <section class="dialog-section"><h3>Bút toán</h3><ul class="journal">${postings(txn).map(line => `<li>${line}</li>`).join('')}</ul></section>
+  <section class="dialog-section"><h3>Nhật ký</h3><ul class="journal">${txn.journal.map(([note,at]) => `<li>${note}<span class="subline">${date(at)}</span></li>`).join('')}</ul>${txn.duplicate ? `<p class="muted">Sự kiện gửi lại ${txn.duplicate.id} dùng lại ${txn.id}.</p>` : ''}</section>`;
+  detail.onclose = () => trigger?.focus();
+  detail.showModal();
+}
+
+function renderQueue() {
+  main.innerHTML = heading(1,'Xem các giao dịch chờ xử lý theo mã ngoại lệ và tuổi hàng chờ.') + `<section class="card"><div class="toolbar"><label>Mã ngoại lệ<select class="input" id="ex-filter"><option value="">Tất cả mã EX</option>${Object.entries(reasons).map(([code,label]) => `<option value="${code}">${code} · ${label}</option>`).join('')}</select></label><span class="count muted" id="ex-count" aria-live="polite"></span></div>
+    <div class="scroll" tabindex="0" aria-label="Bảng hàng chờ, có thể cuộn ngang"><table class="queue"><thead><tr><th scope="col">Mã giao dịch</th><th scope="col" class="money">Số tiền</th><th scope="col">Mã ngoại lệ</th><th scope="col">Tuổi (giờ)</th><th scope="col">Gợi ý AI</th><th scope="col">Độ tin cậy</th><th scope="col"><span class="sr">Thao tác</span></th></tr></thead><tbody id="ex-rows"></tbody></table></div></section>`;
+  const filter = document.getElementById('ex-filter');
+  const body = document.getElementById('ex-rows');
+  const update = () => {
+    const rows = pending().filter(txn => !app.ex || txn.exception === app.ex).sort((a,b) => age(b) - age(a));
+    document.getElementById('ex-count').textContent = `${rows.length} giao dịch chờ xử lý`;
+    body.innerHTML = rows.map(txn => `<tr><td><strong>${txn.id}</strong>${txn.approval ? '<span class="subline">Chờ KTT duyệt</span>' : ''}</td><td class="money">${money(txn.amount)}</td><td><strong>${txn.exception}</strong><span class="subline">${reasons[txn.exception]}</span></td><td class="numeric ${age(txn) >= 24 ? 'queue-age' : ''}">${vi.format(age(txn))}</td><td>${txn.suggested ? hd(txn.suggested) : '—'}</td><td>${txn.confidence ? `${txn.confidence}%` : '—'}</td><td><button class="button small-button" data-open="${txn.id}">Xử lý</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Không có giao dịch chờ xử lý theo bộ lọc.</td></tr>';
+  };
+  filter.value = app.ex;
+  filter.onchange = () => { app.ex = filter.value; update(); };
+  body.onclick = event => {
+    const button = event.target.closest('[data-open]');
+    if (button) openManual(button.dataset.open);
+  };
+  update();
+}
+
+function openManual(id) {
+  app.selected = id;
+  app.draft = {amounts:new Map(), query:'', advance:false, proposal:false};
+  go(2);
+}
+
+function renderManual() {
+  const txn = findTxn(app.selected);
+  if (!txn) {
+    main.innerHTML = heading(2,'Chọn một giao dịch trong hàng chờ để xác nhận đối soát.') + '<section class="card pad"><button class="button primary" id="queue-back">Mở hàng chờ ngoại lệ</button></section>';
+    document.getElementById('queue-back').onclick = () => go(1);
+    return;
+  }
+  const draft = app.draft;
+  const open = txn.status === 'PENDING_REVIEW' && !txn.approval;
+  main.innerHTML = heading(2,'Chọn hóa đơn và phân bổ khoản tiền đã nhận.') + `<div class="layout"><section class="card pad"><h2>Giao dịch ngân hàng</h2><dl class="facts">
+    <div><dt>Mã giao dịch</dt><dd><strong>${txn.id}</strong></dd></div><div><dt>Số tiền</dt><dd class="big">${money(txn.amount)}</dd></div><div><dt>Thời gian</dt><dd>${date(txn.at)}</dd></div><div><dt>Người chuyển</dt><dd>${purchaser(txn)}<span class="subline">${txn.mask}</span></dd></div><div><dt>Nội dung</dt><dd>${txn.memo}</dd></div><div><dt>Mã ngoại lệ</dt><dd>${txn.exception} · ${reasons[txn.exception]}</dd></div><div><dt>Trạng thái</dt><dd>${status(txn.status)}</dd></div></dl><button class="link" id="queue-back" style="margin-top:16px">Về hàng chờ ngoại lệ</button></section>
+    <section class="card pad"><h2>${open ? 'Phân bổ vào hóa đơn' : 'Kết quả xử lý'}</h2>
+    ${txn.approval ? `<div class="approval-box" role="status"><span class="state approval">Chờ KTT duyệt</span><p>${txn.approval}</p><p class="muted">Giao dịch đang ở trạng thái PENDING_REVIEW.</p></div>` : ''}
+    ${txn.status === 'MANUALLY_MATCHED' ? `<p class="success" style="margin-top:16px" role="status">Đã xác nhận đối soát và lập chứng từ ${txn.doc}.</p><button class="link" id="show-posting" style="margin-top:16px">Xem chứng từ, bút toán và nhật ký</button>` : ''}
+    ${open ? `${txn.suggested ? `<aside class="suggestion"><h3>Gợi ý AI · ${txn.confidence}% · ${txn.confidence >= 90 ? 'Tin cậy cao' : 'Cần kiểm'}</h3><p class="subline">Gợi ý, chưa ghi sổ. Chứng từ chỉ lập sau khi bấm Xác nhận đối soát.</p><p><strong>${hd(txn.suggested)}</strong> · Tài khoản chuyển thuộc ${kh(txn.customer)}. ${txn.hint}</p><button class="button small-button" id="apply-suggestion">Chọn hóa đơn gợi ý</button></aside>` : ''}
+      <label class="field" style="margin-top:16px">Tìm hóa đơn<input class="input" id="invoice-search" type="search" placeholder="Mã hóa đơn hoặc tên khách"></label>
+      <div class="scroll" tabindex="0" aria-label="Bảng phân bổ, có thể cuộn ngang"><table class="manual-table"><thead><tr><th scope="col">Hóa đơn / Khách hàng</th><th scope="col" class="money">Còn phải thu</th><th scope="col">Phân bổ (VND)</th></tr></thead><tbody id="invoice-rows"></tbody></table></div>
+      <div class="totals"><div class="total-line"><span>Đã phân bổ vào hóa đơn</span><strong id="allocated"></strong></div><div class="total-line"><label><input class="check" type="checkbox" id="advance"> Ghi phần còn lại vào khách trả trước</label><strong id="advance-value"></strong></div><div class="total-line"><strong>Còn lại chưa phân bổ</strong><strong id="remaining"></strong></div></div>
+      <p class="message" id="allocation-error" aria-live="polite"></p><div class="actions"><button class="button primary" id="confirm">Xác nhận đối soát</button>${txn.exception === 'EX02' ? '<button class="button secondary" id="proposal">Đề xuất xử lý khác</button>' : ''}</div>
+      <div id="proposal-form"></div>` : ''}</section></div>`;
+  document.getElementById('queue-back').onclick = () => go(1);
+  const posting = document.getElementById('show-posting');
+  if (posting) posting.onclick = () => showDetail(txn,posting);
+  if (!open) return;
+  const search = document.getElementById('invoice-search');
+  const invoiceRows = document.getElementById('invoice-rows');
+  const advance = document.getElementById('advance');
+  search.value = draft.query;
+  advance.checked = draft.advance;
+  search.oninput = () => { draft.query = search.value; renderInvoices(txn); };
+  advance.onchange = () => { draft.advance = advance.checked; updateAllocation(txn); };
+  invoiceRows.onchange = event => {
+    const checkbox = event.target.closest('[data-invoice]');
+    if (!checkbox) return;
+    const invoice = invoices.find(item => item.id === checkbox.dataset.invoice);
+    if (checkbox.checked) {
+      const existing = getAllocation(txn).total;
+      draft.amounts.set(invoice.id,String(Math.min(invoice.due,Math.max(0,txn.amount - existing))));
+    } else draft.amounts.delete(invoice.id);
+    renderInvoices(txn);
+    const replacement = checkbox.checked ? `[data-amount="${invoice.id}"]` : `[data-invoice="${invoice.id}"]`;
+    invoiceRows.querySelector(replacement)?.focus();
+    updateAllocation(txn);
+  };
+  invoiceRows.oninput = event => {
+    const field = event.target.closest('[data-amount]');
+    if (!field) return;
+    draft.amounts.set(field.dataset.amount,field.validity.badInput ? '' : field.value);
+    updateAllocation(txn);
+  };
+  const suggestion = document.getElementById('apply-suggestion');
+  if (suggestion) suggestion.onclick = () => {
+    const invoice = invoices.find(item => item.id === hd(txn.suggested) && item.due > 0);
+    if (!invoice) return;
+    draft.amounts.clear();
+    draft.amounts.set(invoice.id,String(Math.min(txn.amount,invoice.due)));
+    draft.query = '';
+    search.value = '';
+    renderInvoices(txn);
+    updateAllocation(txn);
+  };
+  document.getElementById('confirm').onclick = () => confirmAllocation(txn);
+  const proposal = document.getElementById('proposal');
+  if (proposal) proposal.onclick = () => showProposal(txn);
+  renderInvoices(txn);
+  updateAllocation(txn);
+  if (draft.proposal) showProposal(txn);
+}
+
+function renderInvoices(txn) {
+  const {amounts,query} = app.draft;
+  const selected = invoices.find(invoice => amounts.has(invoice.id));
+  const customer = txn.customer ?? selected?.customer;
+  const rows = invoices.filter(invoice => invoice.due > 0 && (!customer || invoice.customer === customer) &&
+    (amounts.has(invoice.id) || normalize(`${invoice.id} ${customerName(invoice.customer)}`).includes(normalize(query))));
+  document.getElementById('invoice-rows').innerHTML = rows.map(invoice => {
+    const checked = amounts.has(invoice.id);
+    return `<tr><td><label><input class="check" type="checkbox" data-invoice="${invoice.id}" ${checked ? 'checked' : ''}>${invoice.id}</label><span class="subline">${customerName(invoice.customer)}</span></td><td class="money">${money(invoice.due)}</td>
+    <td><input class="input" type="number" min="1" max="${invoice.due}" step="1" inputmode="numeric" aria-label="Số phân bổ cho ${invoice.id}" data-amount="${invoice.id}" value="${checked ? Number(amounts.get(invoice.id)) || '' : ''}" ${checked ? '' : 'disabled'}></td></tr>`;
+  }).join('') || '<tr><td class="empty" colspan="3">Không có hóa đơn còn phải thu theo bộ lọc.</td></tr>';
+}
+
+function getAllocation(txn) {
+  const entries = [...app.draft.amounts].map(([id,value]) => {
+    const invoice = invoices.find(item => item.id === id);
+    return {id,invoice,amount:Number(value)};
+  });
+  const total = entries.reduce((sum,item) => sum + item.amount,0);
+  const customer = txn.customer ?? entries[0]?.invoice.customer;
+  const invalid = entries.some(({invoice,amount}) => !Number.isSafeInteger(amount) || amount <= 0 || amount > invoice.due || invoice.customer !== customer);
+  const advance = !invalid && customer && app.draft.advance ? Math.max(0,txn.amount - total) : 0;
+  const remaining = txn.amount - total - advance;
+  return {entries,total,advance,remaining,customer,invalid,valid:!invalid && entries.length > 0 && remaining === 0 && Boolean(customer)};
+}
+
+function updateAllocation(txn) {
+  const result = getAllocation(txn);
+  document.getElementById('allocated').textContent = money(result.total);
+  document.getElementById('advance-value').textContent = money(result.advance);
+  document.getElementById('remaining').textContent = money(result.remaining);
+  document.getElementById('advance').disabled = result.entries.length === 0;
+  document.getElementById('confirm').disabled = !result.valid;
+  document.getElementById('allocation-error').textContent = result.valid ? '' :
+    `ALLOCATION_MISMATCH · ${result.invalid ? 'Mỗi khoản phân bổ phải là số nguyên dương và không vượt số còn phải thu.' : result.entries.length ? 'Tổng phân bổ và phần trả trước phải bằng số tiền giao dịch.' : 'Chọn ít nhất một hóa đơn để phân bổ.'}`;
+}
+
+function confirmAllocation(txn) {
+  const result = getAllocation(txn);
+  if (!result.valid || txn.status !== 'PENDING_REVIEW' || txn.approval) return;
+  txn.allocations = result.entries.map(({id,invoice,amount}) => {
+    invoice.due -= amount;
+    return {id,amount};
+  });
+  txn.customer = result.customer;
+  txn.advance = result.advance;
+  txn.status = 'MANUALLY_MATCHED';
+  txn.doc = docId('TTG',nextReceipt++);
+  txn.journal.push([`KTCN xác nhận đối soát · MANUALLY_MATCHED · ${txn.doc}`,sampleTime()]);
+  go(2);
+}
+
+function showProposal(txn) {
+  app.draft.proposal = true;
+  const box = document.getElementById('proposal-form');
+  box.innerHTML = `<form class="approval-box" id="approval-form"><h3>Đề xuất KTT duyệt</h3><label class="field">Hình thức xử lý<select class="input" id="proposal-type"><option>Tạm giữ vào tài khoản 3388</option><option>Trả lại người chuyển</option></select></label><button class="button primary" style="margin-top:12px">Gửi đề xuất duyệt</button></form>`;
+  document.getElementById('proposal-type').focus();
+  box.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    if (txn.status !== 'PENDING_REVIEW' || txn.approval || txn.exception !== 'EX02') return;
+    txn.approval = document.getElementById('proposal-type').value;
+    txn.journal.push([`KTCN đề xuất ${txn.approval.toLowerCase()} · Chờ KTT duyệt`,sampleTime()]);
+    go(2);
+  };
+}
+
+function renderReport() {
+  const stats = [
+    ['Giao dịch duy nhất',vi.format(period.unique),'Sau khi loại sự kiện gửi lại'],['Sự kiện webhook',vi.format(period.events),'Nhận trong tháng 11/2026'],
+    ['Khớp tự động',percent(period.auto,period.unique),`${period.auto} / ${period.unique} giao dịch`],
+    ['Ngoại lệ',percent(period.exceptions,period.unique),`${period.exceptions} / ${period.unique} giao dịch`],
+    ['Sự kiện trùng',percent(period.duplicate,period.events),`${period.duplicate} / ${period.events} sự kiện`],
+    ['Chứng từ tự động',vi.format(period.receipts + period.payments),`${period.receipts} chứng từ thu · ${period.payments} chứng từ chi`]
+  ];
+  const buckets = [['Dưới 24 giờ',0,24],['24 đến dưới 48 giờ',24,48],['Từ 48 giờ',48,Infinity]];
+  main.innerHTML = heading(3,'Tổng hợp biến động, kết quả khớp và công nợ tháng 11/2026.') + `
+    <section class="metrics" aria-label="Chỉ số đối soát">${stats.map(([label,value,context],index) => `<article class="card metric ${index === 2 ? 'highlight' : ''}"><h3>${label}</h3><strong>${value}</strong><small>${context}</small></article>`).join('')}</section>
+    <div class="report-grid"><section class="card pad"><h2>Kết quả theo mã KT</h2><p class="muted">Đơn vị là giao dịch. Cột vàng KT08 tính theo sự kiện gửi lại.</p><ul class="bar-chart">${period.byCase.map((value,index) => `<li><code>KT${pad(index + 1,2)}</code><div class="track" aria-hidden="true"><div class="bar ${index === 7 ? 'event' : ''}" style="width:${value / Math.max(...period.byCase) * 100}%"></div></div><span class="bar-value">${value}</span></li>`).join('')}</ul></section>
+    <div><section class="card pad"><h2>Trạng thái hóa đơn cuối kỳ</h2><table class="report-table"><thead><tr><th scope="col">Trạng thái</th><th scope="col">Số hóa đơn</th></tr></thead><tbody>${period.invoices.map(([key,label,value]) => `<tr><td>${label}<code class="subline">${key}</code></td><td>${value}</td></tr>`).join('')}</tbody></table></section>
+    <section class="card pad"><h2>Tuổi hàng chờ</h2><p class="muted">Các giao dịch chờ trong bản mẫu, tính đến cuối 30/11/2026.</p><table class="report-table"><thead><tr><th scope="col">Nhóm tuổi</th><th scope="col">Giao dịch</th></tr></thead><tbody>${buckets.map(([label,min,max]) => `<tr><td>${label}</td><td>${pending().filter(txn => age(txn) >= min && age(txn) < max).length}</td></tr>`).join('')}</tbody></table></section></div></div>`;
+}
+
+document.getElementById('brand-icon').innerHTML = icon('<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3v3h-6z"/>');
+const nav = document.getElementById('nav');
+nav.innerHTML = titles.map((title,index) => `<button class="nav" data-view="${index}">${icon(icons[index])}${title}</button>`).join('');
+nav.onclick = event => {
+  const button = event.target.closest('[data-view]');
+  if (button) go(Number(button.dataset.view));
+};
+go(0,false);
+</script>
+</body>
+</html>
