@@ -13,7 +13,7 @@ org:
 result: Sơ đồ quy trình, **BRD 22 yêu cầu chức năng**, **15 user story** trên Jira và **30 test case** UAT; bộ test chưa chạy thực tế.
 cover: assets/img/covers/vay-tin-chap-so.svg
 cover_alt: Màn đề nghị vay và tiến trình bốn bước
-tools: BPMN 2.0 (draw.io) | Jira | Confluence | Word | Excel
+tools: BPMN 2.0 (bpmn.io) | draw.io | Jira | Confluence | Word | Excel
 downloads: BRD (Word)=files/vay-tin-chap-so/brd.docx | Deck (PowerPoint)=files/vay-tin-chap-so/deck.pptx
 ai: AI (Claude, Codex) hỗ trợ soạn nháp tài liệu, dựng wireframe và deck theo đặc tả. Tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.
 ---
@@ -28,25 +28,30 @@ Dự án luyện bốn kỹ năng thường gặp trong tin tuyển BA ngân hà
 Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank, theo góc nhìn khách hàng, không có dữ liệu nội bộ. Phần xử lý phía sau (chấm điểm, thẩm định, tra CIC, giải ngân) là thiết kế giả định cho một "Ngân hàng X". CIC là Trung tâm Thông tin tín dụng quốc gia.
 
 ## Cách tiếp cận
-**1. Quy trình hiện tại.** Không chụp app, không nộp hồ sơ thật. Dựng 13 bước từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Xác định 9 điểm có thể cải thiện từ góc nhìn khách hàng. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.
+**1. Quy trình hiện tại.** Dựng 13 bước từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Xác định 9 điểm có thể cải thiện từ góc nhìn khách hàng. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.
 
-**2. Quy trình đề xuất.** 9 thay đổi, vẽ bằng BPMN (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi rõ điều ngân hàng phải đánh đổi. Ví dụ: hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết cho vay.
-
-:::truoc-sau
-![Trước: Hành trình hiện tại theo nguồn công khai; ô đỏ là điểm khách dễ bị vướng.](assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png)
-![Sau: Quy trình đề xuất cấp 1, vẽ trên draw.io.](assets/img/vay-tin-chap-so/quy-trinh-moi.png)
-:::
+**2. Quy trình đề xuất.** 9 thay đổi, vẽ bằng BPMN 2.0 (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi rõ điều ngân hàng phải đánh đổi. Ví dụ: hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết cho vay.
 
 **3. Yêu cầu và backlog.** BRD (tài liệu yêu cầu nghiệp vụ) gồm 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ và 15 chỉ số đo. Yêu cầu được chia thành 15 user story (yêu cầu viết từ góc nhìn người dùng, kèm tiêu chí nghiệm thu), nhập vào Jira và lập Sprint 1.
 
 **4. Wireframe và kiểm thử.** Wireframe 8 màn bấm thử được, mỗi màn có trạng thái chờ và lỗi. 30 test case UAT (kiểm thử chấp nhận người dùng) phủ cả 15 story, gồm 13 luồng lỗi như sai OTP hay CIC không phản hồi.
 
 ## Bằng chứng
-![Sơ đồ BPMN cấp 2 bước thẩm định trên draw.io, gồm luồng tra CIC và mốc báo trễ hạn.](assets/img/vay-tin-chap-so/bpmn-tham-dinh.png)
-![User story trên Jira, kèm tiêu chí nghiệm thu và liên kết về yêu cầu nghiệp vụ.](assets/img/vay-tin-chap-so/jira-story.png)
-![Đặc tả màn thông tin: tách dữ liệu có sẵn khỏi phần khách cần bổ sung.](assets/img/vay-tin-chap-so/wireframe-dong-y.png)
+:::truoc-sau
+![Trước: BPMN cấp 1 quy trình hiện tại; phần giả định vẽ nét đứt.](assets/img/vay-tin-chap-so/bpmn-l1-hien-tai.png)
+![Sau: BPMN cấp 1 quy trình đề xuất; nhãn số đánh dấu 9 thay đổi.](assets/img/vay-tin-chap-so/bpmn-l1-moi.png)
+:::
+
+:::truoc-sau
+![Trước: Hành trình khách hàng hiện tại; số đỏ là điểm khách dễ bị vướng.](assets/img/vay-tin-chap-so/hanh-trinh-hien-tai.png)
+![Sau: Hành trình khách hàng đề xuất; số vàng là thay đổi.](assets/img/vay-tin-chap-so/hanh-trinh-moi.png)
+:::
 :::xem-them
-![Danh sách yêu cầu và trạng thái duyệt trong BRD bản 1.2 trên Confluence.](assets/img/vay-tin-chap-so/confluence-brd.png)
+![BPMN cấp 2 bước thẩm định: tra CIC và mốc báo trễ hạn.](assets/img/vay-tin-chap-so/bpmn-l2-tham-dinh.png)
+![BPMN cấp 2 bước giải ngân.](assets/img/vay-tin-chap-so/bpmn-l2-giai-ngan.png)
+![User story trên Jira, kèm tiêu chí nghiệm thu.](assets/img/vay-tin-chap-so/jira-story.png)
+![Đặc tả màn thông tin: phần có sẵn và phần khách bổ sung.](assets/img/vay-tin-chap-so/wireframe-dong-y.png)
+![Danh sách yêu cầu trong BRD bản 1.2 trên Confluence.](assets/img/vay-tin-chap-so/confluence-brd.png)
 :::
 
 ## Kết quả

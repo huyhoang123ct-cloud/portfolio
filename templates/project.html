@@ -1,28 +1,41 @@
-<article>
-  <header class="hero project-hero">
-    <div class="wrap">
-      <a class="back-link" href="{{ root }}index.html">← Trang chủ</a>
+<div class="project-page">
+  <div class="wrap project-layout">
+    <aside class="project-sidebar">
+      <a class="back-link" href="{{ home }}">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m-7-7h14"/></svg>
+        {{ home_label }}
+      </a>
       {{ tag }}
-      <h1>{{ title }}</h1>
-      <p class="role">{{ headline }}</p>
       <dl class="project-facts">
-        <div><dt>Vai trò</dt><dd>{{ role }}</dd></div>
-        <div><dt>Thời gian</dt><dd>{{ period }}</dd></div>
-        <div><dt>Phạm vi</dt><dd>{{ scope }}</dd></div>
-        <div><dt>Công cụ</dt><dd>{{ tools }}</dd></div>
+        <div><dt>{{ role_label }}</dt><dd>{{ role }}</dd></div>
+        <div><dt>{{ period_label }}</dt><dd>{{ period }}</dd></div>
+        <div><dt>{{ scope_label }}</dt><dd>{{ scope }}</dd></div>
+        <div><dt>{{ tools_label }}</dt><dd>{{ tools }}</dd></div>
       </dl>
       {{ downloads }}
-    </div>
-  </header>
-  <div class="wrap block prose">
-    {{ body }}
-    {{ ai_note }}
+      <nav class="project-toc toc-desktop" aria-label="{{ toc }}">
+        <h2>{{ toc }}</h2>
+        {{ toc_links }}
+      </nav>
+      <details class="project-toc toc-mobile">
+        <summary>{{ toc }}</summary>
+        <nav aria-label="{{ toc }}">{{ toc_links }}</nav>
+      </details>
+    </aside>
+    <article class="prose project-content">
+      <header class="project-heading">
+        <h1>{{ title }}</h1>
+        <p class="role">{{ headline }}</p>
+      </header>
+      {{ body }}
+      {{ ai_note }}
+    </article>
   </div>
-</article>
+</div>
 
 <section class="block related">
   <div class="wrap">
-    <div class="section-heading"><h2>Dự án khác</h2></div>
+    <div class="section-heading"><h2>{{ related }}</h2></div>
     <div class="grid grid-three">{{ cards }}</div>
   </div>
 </section>

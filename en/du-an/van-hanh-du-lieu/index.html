@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Process standardization, data reconciliation, and survey analysis">
+  <title>Operations and data – Giáp Huy Hoàng</title>
+  <link rel="alternate" hreflang="vi" href="../../../du-an/van-hanh-du-lieu/index.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='21' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <script type="application/json" id="lightbox-labels">{"title": "Enlarged image", "close": "Close", "zoom": "Actual size", "previous": "Previous image", "next": "Next image"}</script>
+  <script src="../../../assets/js/lightbox.js" defer></script>
+  <script src="../../../assets/js/project-toc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="../../../en/index.html">Giáp Huy Hoàng</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../../../en/index.html#du-an">Projects</a></li>
+          <li><a href="../../../en/index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../../en/index.html#ky-nang">Skills</a></li>
+          <li><a href="#lien-he">Contact</a></li>
+          <li><a class="nav-cv" href="../../../files/CV_GiapHuyHoang_BA.pdf" download>CV (Vietnamese)</a></li>
+        </ul>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Language"><a href="../../../du-an/van-hanh-du-lieu/index.html" hreflang="vi" lang="vi">VI</a><span aria-hidden="true">|</span><span aria-current="page" lang="en">EN</span></div>
+    </div>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    <div class="project-page">
+  <div class="wrap project-layout">
+    <aside class="project-sidebar">
+      <a class="back-link" href="../../../en/index.html">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m-7-7h14"/></svg>
+        Home
+      </a>
+      <span class="tag">Operations · Data</span>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Process standardization and data reconciliation · UpBase, undergraduate thesis</dd></div>
+        <div><dt>Period</dt><dd>09–12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Livestream operations at UpBase and a survey for an undergraduate thesis</dd></div>
+        <div><dt>Tools</dt><dd><ul class="tool-list"><li>Lark Docs, Lark Base</li><li>PostgreSQL (read-only SQL)</li><li>SPSS</li></ul></dd></div>
+      </dl>
+
+      <nav class="project-toc toc-desktop" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul><li><a href="#tom-tat">Summary</a></li><li><a href="#boi-canh">Context</a></li><li><a href="#cach-tiep-can">Approach</a></li><li><a href="#bang-chung">Evidence</a></li><li><a href="#ket-qua">Results</a></li><li><a href="#bai-hoc">Lessons and next steps</a></li></ul>
+      </nav>
+      <details class="project-toc toc-mobile">
+        <summary>Contents</summary>
+        <nav aria-label="Contents"><ul><li><a href="#tom-tat">Summary</a></li><li><a href="#boi-canh">Context</a></li><li><a href="#cach-tiep-can">Approach</a></li><li><a href="#bang-chung">Evidence</a></li><li><a href="#ket-qua">Results</a></li><li><a href="#bai-hoc">Lessons and next steps</a></li></ul></nav>
+      </details>
+    </aside>
+    <article class="prose project-content">
+      <header class="project-heading">
+        <h1>Operations and data</h1>
+        <p class="role">Process standardization, data reconciliation, and survey analysis</p>
+      </header>
+      <section class="article-section article-wide" aria-labelledby="tom-tat"><h2 id="tom-tat">Summary</h2>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Context.</strong> Livestream hours had no common reconciliation cutoff, and figures differed across systems.</p>
+<p class="summary-item"><strong>Role.</strong> I rewrote the procedure, reconciled data using read-only SQL, and conducted the thesis survey.</p>
+<p class="summary-item"><strong>Result.</strong> Procedure v3.0 was issued in 10/2026 with a month-end reconciliation step involving 6 parties. SQL reconciled 3 sources, and the survey yielded 123 valid responses.</p></div>
+</section>
+<section class="article-section" aria-labelledby="boi-canh"><h2 id="boi-canh">Context</h2>
+<p>The company has livestream studios in Hanoi and Ho Chi Minh City and works with more than 100 contractors. Brands book livestream hours each month. After each session, hours are reconciled with brands for billing and with contractors for payment.</p>
+<p>The scheduling documentation still described old rules, and each party finalized its figures differently.</p>
+</section>
+<section class="article-section" aria-labelledby="cach-tiep-can"><h2 id="cach-tiep-can">Approach</h2>
+<p><strong>1. Documenting the live workflow.</strong> Recorded how the system worked on a reference date and documented 5 subprocesses in a shared index. Added acceptance and month-end reconciliation checkpoints involving 6 parties. Accounting agreed to the changes before publication.</p>
+<p><strong>2. Reconciling 3 sources with read-only SQL.</strong> Compared schedules, reporting tables, and session counts from the platform. Identified discrepancies from reports that could be backfilled only once or from additional sessions that had yet to be recorded. Reported progress by region so managers could follow up with the relevant teams.</p>
+<p><strong>3. Classifying feedback.</strong> Grouped feedback into system issues, missing rules, and user errors. Documented exceptions such as overnight shifts as proposals supported by evidence.</p>
+<p><strong>4. Automating the bulletin with AI assistance.</strong> Compared each item with the manually prepared version. Included only items with agreed definitions.</p>
+<p><strong>5. Thesis survey.</strong> Examined which factors influence operations staff&#x27;s intention to use a new system. Of 151 responses received, 123 met preset criteria. Used SPSS for EFA (exploratory factor analysis) and multiple regression under UTAUT (Unified Theory of Acceptance and Use of Technology). The model covered 4 factors: performance expectancy, effort expectancy, social influence, and facilitating conditions.</p>
+</section>
+<section class="article-section article-wide" aria-labelledby="bang-chung"><h2 id="bang-chung">Evidence</h2>
+<div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../../assets/img/van-hanh-du-lieu/nguon-va-dong-bo.png"><img src="../../../assets/img/van-hanh-du-lieu/nguon-va-dong-bo.png" loading="lazy" width="2400" height="1500" alt="Data sources, synchronization direction, and fields requiring manual entry."></a><figcaption>Data sources, synchronization direction, and fields requiring manual entry.</figcaption></figure><figure><a href="../../../assets/img/van-hanh-du-lieu/sql-doi-chieu.png"><img src="../../../assets/img/van-hanh-du-lieu/sql-doi-chieu.png" loading="lazy" width="2400" height="1500" alt="Read-only query reconciling 3 sources and grouping discrepancies by region."></a><figcaption>Read-only query reconciling 3 sources and grouping discrepancies by region.</figcaption></figure><figure><a href="../../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png"><img src="../../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png" loading="lazy" width="2400" height="1500" alt="Month-end reconciliation checkpoint for 6 parties, agreed with Accounting."></a><figcaption>Month-end reconciliation checkpoint for 6 parties, agreed with Accounting.</figcaption></figure><figure><a href="../../../assets/img/van-hanh-du-lieu/khao-sat-utaut.png"><img src="../../../assets/img/van-hanh-du-lieu/khao-sat-utaut.png" loading="lazy" width="2400" height="1500" alt="Multiple regression of 4 UTAUT factors. Only social influence was statistically significant."></a><figcaption>Multiple regression of 4 UTAUT factors. Only social influence was statistically significant.</figcaption></figure></div>
+<details class="more-evidence"><summary>More evidence (3 images)</summary><div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../../assets/img/van-hanh-du-lieu/muc-luc-quy-trinh.png"><img src="../../../assets/img/van-hanh-du-lieu/muc-luc-quy-trinh.png" loading="lazy" width="2400" height="1500" alt="Shared index of 5 subprocesses and 4 application guides."></a><figcaption>Shared index of 5 subprocesses and 4 application guides.</figcaption></figure><figure><a href="../../../assets/img/van-hanh-du-lieu/raci-order-thang.png"><img src="../../../assets/img/van-hanh-du-lieu/raci-order-thang.png" loading="lazy" width="2400" height="1500" alt="RACI (responsible, accountable, consulted, informed) matrix and approval cycle for monthly bookings."></a><figcaption>RACI (responsible, accountable, consulted, informed) matrix and approval cycle for monthly bookings.</figcaption></figure><figure><a href="../../../assets/img/van-hanh-du-lieu/luat-xep-lich.png"><img src="../../../assets/img/van-hanh-du-lieu/luat-xep-lich.png" loading="lazy" width="2400" height="1500" alt="Scheduling rules rewritten to reflect the live system."></a><figcaption>Scheduling rules rewritten to reflect the live system.</figcaption></figure></div></details>
+</section>
+<section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
+<ul>
+<li><strong>Procedure.</strong> Livestream procedure v3.0 was issued in 10/2026, with its documents organized in a shared index.</li>
+<li><strong>Reconciliation.</strong> A query compared 3 sources, and regional progress reports supported management meetings at the start of the month.</li>
+<li><strong>Bulletin.</strong> A single command generates the bulletin and eliminates manual copying of figures.</li>
+<li><strong>Survey.</strong> Of the 4 factors, only social influence was statistically significant (beta = 0.431, p &lt; 0.001). The model explained 60.7% of the variance in intention to use the system. Using one questionnaire as the data source may introduce bias.</li>
+</ul>
+</section>
+<section class="article-section" aria-labelledby="bai-hoc"><h2 id="bai-hoc">Lessons and next steps</h2>
+<ul>
+<li><strong>Lesson.</strong> Documentation needs to reflect how the system worked on a defined date. Recording data sources and synchronization direction helps explain discrepancies.</li>
+<li><strong>What I would change.</strong> Combine questionnaire responses with actual system usage data to reduce single-source bias.</li>
+<li><strong>Further learning.</strong> Advanced SQL and data modeling.</li>
+</ul>
+</section>
+      <aside class="ai-note"><strong>Role of AI.</strong> AI helped run read-only queries, draft responses, write code for the bulletin, and redraw images. I classified the issues, checked the results, and proposed rules.</aside>
+    </article>
+  </div>
+</div>
+
+<section class="block related">
+  <div class="wrap">
+    <div class="section-heading"><h2>Other projects</h2></div>
+    <div class="grid grid-three"><a class="card card-compact" href="../../../en/du-an/vay-tin-chap-so/index.html">
+<div class="card-body"><span class="tag bank">Banking · Personal project</span><h3>Digital unsecured lending</h3><p class="card-headline">Analysis and proposed unsecured lending flow for a banking app</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/so-sanh-ngan-hang/index.html">
+<div class="card-body"><span class="tag bank">Banking · Financial analysis</span><h3>What drives MB&#x27;s ROE?</h3><p class="card-headline">Comparing MB with 4 banks using 2021-2025 financial statements</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">Personal project</span> · <span class="nowrap">12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/mua-hang-cong-no/index.html">
+<div class="card-body"><span class="tag bank">Credit limits · Multilevel approvals</span><h3>Purchasing and accounts payable</h3><p class="card-headline">Reviewing purchasing specifications for credit limits and multilevel approvals</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/campaign-hub/index.html">
+<div class="card-body"><span class="tag">Change control</span><h3>Campaign Hub</h3><p class="card-headline">Web application for campaign approvals and tracking</p><div class="card-meta"><span><span class="nowrap">Product Owner and Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">09–12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a></div>
+  </div>
+</section>
+
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am seeking a Business Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+          <a class="btn btn-ghost" href="../../../files/CV_GiapHuyHoang_BA.pdf" download>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            CV (Vietnamese)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Giáp Huy Hoàng</footer>
+</body>
+</html>

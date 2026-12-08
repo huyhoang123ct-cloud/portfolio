@@ -17,7 +17,8 @@ Viết theo `design-system/portfolio/VAN-PHONG.md`.
 | `headline` | Bắt buộc | `Chuẩn hóa cách kiểm tra dữ liệu` | Mô tả ngắn dưới tên dự án và trên thẻ dự án. |
 | `slug` | Bắt buộc | `doi-soat-mau` | Tên dùng trong địa chỉ trang. Dùng chữ thường `a–z`, số `0–9` và gạch nối giữa các cụm. Mỗi dự án có một slug riêng. |
 | `order` | Bắt buộc | `5` | Số nguyên để sắp xếp thẻ dự án. Số nhỏ đứng trước. Chọn số riêng để thứ tự dễ kiểm soát. |
-| `group` | Tùy chọn | `upbase` | Chọn `ngan-hang` cho dự án ngân hàng tự làm hoặc `upbase` cho công việc tại UpBase. Thẻ được xếp theo `order` trong nhóm. Bỏ khóa này thì thẻ vào nhóm cuối. |
+| `group` | Tùy chọn | `upbase` | Dùng `ngan-hang` hoặc `fintech` để hiện thẻ lớn cùng nhóm Ngân hàng và fintech. Dùng `upbase` cho công việc tại UpBase. Thẻ xếp theo `order` trong nhóm. Bỏ khóa này thì thẻ vào nhóm cuối. |
+| `hidden` | Tùy chọn | `true` | Ẩn dự án khỏi trang chủ và danh sách liên quan, đồng thời bỏ qua bước tạo trang VI và EN trong lần dựng. |
 | `role` | Bắt buộc | `Business Analyst` | Vai trò của bạn. |
 | `period` | Bắt buộc | `11/2026` | Thời gian thực hiện. |
 | `scope` | Bắt buộc | `Dự án cá nhân, dữ liệu minh họa` | Phạm vi công việc và nguồn dữ liệu. |
@@ -38,7 +39,7 @@ Giữ đúng sáu tiêu đề `##` theo thứ tự sau.
 1. **Tóm tắt.** Viết đúng ba dòng `- **Bối cảnh.** …`, `- **Vai trò.** …`, `- **Kết quả.** …` để hiện thành ba ô.
 2. **Bối cảnh.** Nêu lý do thực hiện và giới hạn nguồn dữ liệu.
 3. **Cách tiếp cận.** Đánh số các bước đã làm.
-4. **Bằng chứng.** Đặt sau Cách tiếp cận và trước Kết quả. Hiện sẵn 3–4 ảnh, mỗi ảnh một dòng. Đưa ảnh còn lại vào khối Xem thêm bằng chứng.
+4. **Bằng chứng.** Đặt sau Cách tiếp cận và trước Kết quả. Hiện sẵn 3–4 ảnh. Có thể dùng hai khối trước/sau để hiện đủ bốn ảnh. Đưa ảnh còn lại vào khối Xem thêm bằng chứng.
 5. **Kết quả.** Nêu sản phẩm, số liệu đo được và giới hạn.
 6. **Bài học và hướng học tiếp.** Viết 2–6 dòng bắt đầu bằng `- `, nêu bài học và việc cần tìm hiểu thêm.
 
@@ -50,10 +51,20 @@ Giữ đúng sáu tiêu đề `##` theo thứ tự sau.
 
 Dùng khối trước/sau ở bất kỳ mục nào. Đặt ảnh cũ trước ảnh mới, mỗi ảnh trên một dòng.
 
+Bước dựng trang lấy tỉ lệ của ảnh cao hơn so với bề rộng để làm khung chung cho cả cặp. Nếu một ảnh có tỉ lệ từ 2,2:1 trở lên, hai ảnh xếp dọc và dùng toàn bộ bề rộng vùng ảnh. Các cặp còn lại nằm cạnh nhau từ 768 px. Bấm vào ảnh trong cặp để xem ở kích thước gốc, rồi dùng nút **Kích thước gốc** để chuyển về chế độ vừa khung hoặc phóng lại.
+
 ```markdown
 :::truoc-sau
 ![Trước: Bảng kiểm tra theo từng nguồn.](assets/img/doi-soat-mau/truoc.png)
 ![Sau: Bảng đối soát chung.](assets/img/doi-soat-mau/sau.png)
+:::
+```
+
+Trong mục Bằng chứng, gom ảnh hiện khi người đọc mở phần xem thêm vào khối sau.
+
+```markdown
+:::xem-them
+![Bảng đối chiếu từng nguồn.](assets/img/doi-soat-mau/bang-kiem.png)
 :::
 ```
 
@@ -71,6 +82,29 @@ SELECT cot_trang_thai
 FROM bang_mau;
 ```
 ````
+
+## Số liệu và cách làm việc với AI trên trang chủ
+
+Điền các khóa sau trong phần thông tin đầu file của `content/site.md` và `content/en/site.md`. Dùng dấu `|` giữa các mục.
+
+| Khóa | Nội dung |
+| --- | --- |
+| `stats` | Đúng ba mục theo dạng `số=nhãn`. Đối chiếu mỗi số với tài liệu dự án. |
+| `ai_title` | Tiêu đề mục làm việc với AI. |
+| `ai_lead` | Đoạn mở đầu ngắn về phạm vi AI hỗ trợ và phần bạn quyết định. |
+| `ai_items` | Đúng bốn mục theo dạng `Nhãn=Mô tả`. Trang tự đánh số theo thứ tự nhập. |
+| `ai_result` | Dòng kết quả dưới bốn thẻ. |
+
+## Bản tiếng Anh
+
+- Chép trang chủ vào `content/en/site.md` và từng dự án vào `content/en/projects/<slug>.md`. Giữ nguyên slug, nhóm, thứ tự, đường dẫn ảnh và file tải xuống. Dịch chữ hiển thị, gồm tên nút tải xuống và chú thích ảnh.
+- Giữ thứ tự sáu mục `Summary`, `Context`, `Approach`, `Evidence`, `Results`, `Lessons and next steps`. Ba nhãn tóm tắt lần lượt là `**Context.**`, `**Role.**`, `**Result.**`. Chú thích cặp ảnh bắt đầu bằng `Before:` và `After:`.
+- Thân bài tiếng Anh tối đa 750 từ. Áp dụng cùng giới hạn ảnh và chú thích như bản Việt. Nút `CV (Vietnamese)` dùng CV tiếng Việt.
+- Chạy `python build.py` để tạo `en/index.html` và `en/du-an/<slug>/index.html`. Khi thiếu bản dịch dự án, build báo `thiếu bản tiếng Anh: <slug>` và nút EN của dự án dẫn tới trang chủ tiếng Anh.
+
+## Vị trí dự án ngân hàng và fintech thứ ba
+
+Tạo bản nháp với `group: fintech` hoặc `group: ngan-hang` và `hidden: true`, hoặc bổ sung file khi nội dung đã sẵn sàng. Để bật dự án, bỏ `hidden` hoặc đổi thành `hidden: false`, thêm bản tiếng Anh cùng slug rồi chạy build. Khối thẻ lớn tự thêm hàng theo số dự án đang hiện. Nếu dự án đã từng được xuất bản, rà lại trang HTML sinh từ lần dựng cũ trước khi đăng.
 
 ## Cảnh báo khi tạo trang
 
@@ -92,7 +126,7 @@ FROM bang_mau;
 | `phần thân có hơn 5 ảnh hiện sẵn` | Đưa ảnh bổ sung vào khối `:::xem-them` trong mục Bằng chứng. |
 | Cảnh báo về ảnh trong mục Bằng chứng | Giữ 3–4 ảnh hiện sẵn, mỗi ảnh một dòng. Rút chú thích còn tối đa 140 ký tự. |
 | Cảnh báo về khối trước/sau, khung nhúng hoặc dòng đóng | So lại cú pháp với các ví dụ trong hướng dẫn. |
-| `group phải là ngan-hang hoặc upbase` | Chọn giá trị hợp lệ hoặc bỏ khóa. |
+| `group phải là ngan-hang, fintech hoặc upbase` | Chọn giá trị hợp lệ hoặc bỏ khóa. |
 | `có mã nội bộ trong nội dung` | Bỏ mã như `US-01` và mô tả bằng từ phổ thông. |
 | `có chuỗi giống số điện thoại` | Bỏ số điện thoại hoặc viết lại đoạn có chuỗi số bị nhận nhầm. |
 | `mục tải xuống sai định dạng` | Viết `Nhãn=đường/dẫn/file` với đủ hai vế. |

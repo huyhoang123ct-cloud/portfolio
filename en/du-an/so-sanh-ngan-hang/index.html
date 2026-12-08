@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparing MB with 4 banks using 2021-2025 financial statements">
+  <title>What drives MB&#x27;s ROE? – Giáp Huy Hoàng</title>
+  <link rel="alternate" hreflang="vi" href="../../../du-an/so-sanh-ngan-hang/index.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='21' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <script type="application/json" id="lightbox-labels">{"title": "Enlarged image", "close": "Close", "zoom": "Actual size", "previous": "Previous image", "next": "Next image"}</script>
+  <script src="../../../assets/js/lightbox.js" defer></script>
+  <script src="../../../assets/js/project-toc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="../../../en/index.html">Giáp Huy Hoàng</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../../../en/index.html#du-an">Projects</a></li>
+          <li><a href="../../../en/index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../../en/index.html#ky-nang">Skills</a></li>
+          <li><a href="#lien-he">Contact</a></li>
+          <li><a class="nav-cv" href="../../../files/CV_GiapHuyHoang_BA.pdf" download>CV (Vietnamese)</a></li>
+        </ul>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Language"><a href="../../../du-an/so-sanh-ngan-hang/index.html" hreflang="vi" lang="vi">VI</a><span aria-hidden="true">|</span><span aria-current="page" lang="en">EN</span></div>
+    </div>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    <div class="project-page">
+  <div class="wrap project-layout">
+    <aside class="project-sidebar">
+      <a class="back-link" href="../../../en/index.html">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m-7-7h14"/></svg>
+        Home
+      </a>
+      <span class="tag bank">Banking · Financial analysis</span>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Business Analyst · Personal project</dd></div>
+        <div><dt>Period</dt><dd>12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Personal analysis exercise using publicly available audited financial statements</dd></div>
+        <div><dt>Tools</dt><dd><ul class="tool-list"><li>Excel (formulas, charts)</li><li>SQL (SQLite)</li><li>Web dashboard (Chart.js)</li><li>Python</li><li>Consolidated financial statements</li></ul></dd></div>
+      </dl>
+      <div class="actions"><a class="btn btn-primary" href="../../../files/so-sanh-ngan-hang/phan-tich-ngan-hang.xlsx" download>Excel workbook</a> <a class="btn btn-primary" href="../../../files/so-sanh-ngan-hang/memo.docx" download>Memo (Word)</a> <a class="btn btn-primary" href="../../../files/so-sanh-ngan-hang/truy-van.sql" download>SQL queries</a> <a class="btn btn-primary" href="../../../files/so-sanh-ngan-hang/dashboard/index.html" target="_blank" rel="noopener">Open web dashboard</a></div>
+      <nav class="project-toc toc-desktop" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul><li><a href="#tom-tat">Summary</a></li><li><a href="#boi-canh">Context</a></li><li><a href="#cach-tiep-can">Approach</a></li><li><a href="#bang-chung">Evidence</a></li><li><a href="#ket-qua">Results</a></li><li><a href="#bai-hoc">Lessons and next steps</a></li></ul>
+      </nav>
+      <details class="project-toc toc-mobile">
+        <summary>Contents</summary>
+        <nav aria-label="Contents"><ul><li><a href="#tom-tat">Summary</a></li><li><a href="#boi-canh">Context</a></li><li><a href="#cach-tiep-can">Approach</a></li><li><a href="#bang-chung">Evidence</a></li><li><a href="#ket-qua">Results</a></li><li><a href="#bai-hoc">Lessons and next steps</a></li></ul></nav>
+      </details>
+    </aside>
+    <article class="prose project-content">
+      <header class="project-heading">
+        <h1>What drives MB&#x27;s ROE?</h1>
+        <p class="role">Comparing MB with 4 banks using 2021-2025 financial statements</p>
+      </header>
+      <section class="article-section article-wide" aria-labelledby="tom-tat"><h2 id="tom-tat">Summary</h2>
+<div class="grid grid-three summary-grid"><p class="summary-item"><strong>Context.</strong> This personal analysis exercise explored the drivers of MB&#x27;s ROE (return on equity) relative to Vietcombank, Techcombank, ACB, and VPBank in 2021-2025.</p>
+<p class="summary-item"><strong>Role.</strong> I reconciled the data, decomposed ROE in Excel, recalculated it in SQL, and built a dashboard for this personal project.</p>
+<p class="summary-item"><strong>Result.</strong> MB had the highest average ROE in the group in 2021-2025, at 23.5%. Income margin on assets and leverage were the main contributors.</p></div>
+</section>
+<section class="article-section" aria-labelledby="boi-canh"><h2 id="boi-canh">Context</h2>
+<p>Personal analysis exercise based on public data; not an assessment or investment recommendation.</p>
+<p>The aim was to practice reading bank financial statements by breaking ROE down into its contributing factors. The analysis uses public disclosures and contains no internal data.</p>
+</section>
+<section class="article-section" aria-labelledby="cach-tiep-can"><h2 id="cach-tiep-can">Approach</h2>
+<p><strong>1. Source tracking.</strong> Recorded the document, page, and link for nearly 20 line items per bank per year. Of 125 comparisons for 2021-2025, 25 differed because of restatements. The analysis uses the latest reported figures.</p>
+<p><strong>2. Calculation conventions.</strong> ROE uses profit and equity attributable to the parent bank&#x27;s shareholders. Averages use opening and closing balances. CAR (capital adequacy ratio) is blank for years where no figure was found.</p>
+<p><strong>3. ROE decomposition in Excel.</strong> Broke ROE down into net interest income divided by average total assets (a proxy for NIM, or net interest margin), noninterest income, expenses, provisions, taxes, and leverage. A check column compares the decomposed ROE with the direct calculation.</p>
+<p><strong>4. Recalculation in SQL.</strong> Used the same source figures to recalculate the metrics, including the NIM proxy, ROE, and the components of ROA (return on assets). All 10 checked figures matched Excel.</p>
+<div class="embed"><iframe src="../../../files/so-sanh-ngan-hang/dashboard/index.html" loading="lazy" title="Web dashboard with filters for bank, individual year, or 2021-2025 average"></iframe><a class="btn btn-ghost" href="../../../files/so-sanh-ngan-hang/dashboard/index.html" target="_blank" rel="noopener">Open full screen</a></div>
+</section>
+<section class="article-section article-wide" aria-labelledby="bang-chung"><h2 id="bang-chung">Evidence</h2>
+<div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../../assets/img/so-sanh-ngan-hang/excel-tach-roe.png"><img src="../../../assets/img/so-sanh-ngan-hang/excel-tach-roe.png" loading="lazy" width="2312" height="1013" alt="Formula-based ROE breakdown with a validation column, shown for 3 banks."></a><figcaption>Formula-based ROE breakdown with a validation column, shown for 3 banks.</figcaption></figure><figure><a href="../../../assets/img/so-sanh-ngan-hang/sql-doi-chieu.png"><img src="../../../assets/img/so-sanh-ngan-hang/sql-doi-chieu.png" loading="lazy" width="1120" height="635" alt="SQL recalculation of the metrics, with 10 results checked against Excel."></a><figcaption>SQL recalculation of the metrics, with 10 results checked against Excel.</figcaption></figure><figure><a href="../../../assets/img/so-sanh-ngan-hang/nguon-doi-chieu.png"><img src="../../../assets/img/so-sanh-ngan-hang/nguon-doi-chieu.png" loading="lazy" width="1120" height="865" alt="Source register showing the source page for each figure and retaining original values for reconciliation."></a><figcaption>Source register showing the source page for each figure and retaining original values for reconciliation.</figcaption></figure><figure class="portrait"><a href="../../../assets/img/so-sanh-ngan-hang/dashboard-excel.png"><img src="../../../assets/img/so-sanh-ngan-hang/dashboard-excel.png" loading="lazy" width="2160" height="2756" alt="Excel dashboard with 8 charts comparing banks over 2021-2025."></a><figcaption>Excel dashboard with 8 charts comparing banks over 2021-2025.</figcaption></figure></div>
+</section>
+<section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">2021-2025 average</th><th scope="col">MB</th><th scope="col">Techcombank</th><th scope="col">ACB</th></tr></thead><tbody><tr><td>ROA</td><td>2.37%</td><td>2.80%</td><td>2.12%</td></tr><tr><td>Leverage</td><td>10.2×</td><td>6.4×</td><td>10.8×</td></tr><tr><td>ROE</td><td>23.5%</td><td>17.6%</td><td>22.9%</td></tr></tbody></table></div>
+<ul>
+<li><strong>2021-2025 averages.</strong> Techcombank had a higher ROA than MB. Leverage of 10.2× contributed to MB&#x27;s higher ROE. MB&#x27;s provision expense was 1.06% of average assets, the second-highest in the group.</li>
+<li><strong>Metrics to monitor.</strong> In 2025, MB&#x27;s loans increased by 39.6% and customer deposits by 29.0%. Nonperforming loan coverage fell from 268% in 2021 to 94% in 2025. The 2025 CAR also warrants monitoring. The metrics use MB&#x27;s consolidated figures, excluding MBV.</li>
+<li><strong>Limits.</strong> A risk assessment would require additional information on each bank&#x27;s loan mix and strategy.</li>
+<li><strong>Deliverables.</strong> An Excel workbook with 5 sheets, annotated SQL, a web dashboard, a 2-page memo, a source register, and a reconciliation table.</li>
+</ul>
+<p>Sources include 2021-2025 audited consolidated financial statements for 5 banks and annual reports for CAR. The ratios were calculated for this exercise.</p>
+</section>
+<section class="article-section" aria-labelledby="bai-hoc"><h2 id="bai-hoc">Lessons and next steps</h2>
+<ul>
+<li><strong>Lesson.</strong> Comparisons require consistent formulas and reporting scope. Retaining originally reported and restated figures supports traceability.</li>
+<li><strong>What I would change.</strong> Add asset quality by loan classification and loan portfolio mix before interpreting provision expenses.</li>
+<li><strong>Further learning.</strong> Basel capital standards, CAR interpretation, financial statement notes, and Power BI dashboard development.</li>
+</ul>
+</section>
+      <aside class="ai-note"><strong>Role of AI.</strong> Claude and Codex helped read reports, write code, and draft content. I set the calculation conventions, cross-checked each figure, and interpreted the results.</aside>
+    </article>
+  </div>
+</div>
+
+<section class="block related">
+  <div class="wrap">
+    <div class="section-heading"><h2>Other projects</h2></div>
+    <div class="grid grid-three"><a class="card card-compact" href="../../../en/du-an/vay-tin-chap-so/index.html">
+<div class="card-body"><span class="tag bank">Banking · Personal project</span><h3>Digital unsecured lending</h3><p class="card-headline">Analysis and proposed unsecured lending flow for a banking app</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/mua-hang-cong-no/index.html">
+<div class="card-body"><span class="tag bank">Credit limits · Multilevel approvals</span><h3>Purchasing and accounts payable</h3><p class="card-headline">Reviewing purchasing specifications for credit limits and multilevel approvals</p><div class="card-meta"><span><span class="nowrap">Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">11/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/campaign-hub/index.html">
+<div class="card-body"><span class="tag">Change control</span><h3>Campaign Hub</h3><p class="card-headline">Web application for campaign approvals and tracking</p><div class="card-meta"><span><span class="nowrap">Product Owner and Business Analyst</span> · <span class="nowrap">UpBase</span> · <span class="nowrap">09–12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>
+<a class="card card-compact" href="../../../en/du-an/van-hanh-du-lieu/index.html">
+<div class="card-body"><span class="tag">Operations · Data</span><h3>Operations and data</h3><p class="card-headline">Process standardization, data reconciliation, and survey analysis</p><div class="card-meta"><span><span class="nowrap">Process standardization and data reconciliation</span> · <span class="nowrap">UpBase, undergraduate thesis</span> · <span class="nowrap">09–12/2026</span></span><span class="more">View project<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a></div>
+  </div>
+</section>
+
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am seeking a Business Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+          <a class="btn btn-ghost" href="../../../files/CV_GiapHuyHoang_BA.pdf" download>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            CV (Vietnamese)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Giáp Huy Hoàng</footer>
+</body>
+</html>
