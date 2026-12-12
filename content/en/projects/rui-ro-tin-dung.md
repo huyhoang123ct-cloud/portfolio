@@ -14,7 +14,7 @@ cover: assets/img/covers/rui-ro-tin-dung.svg
 cover_alt: Line of default rate by approval rate, with a marker at a 75% approval rate
 tools: SQL (DuckDB) | Python (pandas, scikit-learn) | Power BI (DAX) | Mermaid
 downloads: Data Analyst CV (PDF, Vietnamese)=files/CV_GiapHuyHoang_DA.pdf
-ai: AI agents (Claude Code, Codex) wrote the SQL and Python and built dashboard pages 2–3 from work tickets; a separate agent recomputed the results independently to check them. I set the analysis questions, approved each ticket and result, and built Power BI page 1 myself.
+ai: AI agents (Claude Code, Codex) wrote the SQL and Python and built dashboard pages 2–3 from work tickets; a separate agent recomputed the results independently to check them. I recomputed the key figures in Excel, set the analysis questions, approved each ticket and result, and built Power BI page 1 myself.
 ---
 ## Summary
 - **Context.** A consumer finance company needs to know what share of loan applications to approve and which risk signals can be trusted.
@@ -51,7 +51,7 @@ The data is the Home Credit Default Risk dataset on Kaggle: 307,511 applications
 - **Proposed cut-off.** Approve about 75%: simulated profit is about 40% higher than approving all (2.64 billion versus 1.88 billion currency units) and stays positive in 12 of 13 scenarios. The cost: 18,040 good customers (21.3%) are declined.
 - **Behavioural signals.** Customers using over 70% of their card limit default at 15.59–18.95%, versus 5.61% for those not using it. Customers with more than half of past applications refused: 15.93%, versus 7.07%.
 - **No credit history elsewhere.** These customers default at 10.12%, close to those with past late payments (10.41%), so they should not be treated as clean.
-- **Checking AI work.** The code was written by AI and checked by recomputing results a different way: 41 of 41 numbers in the report matched. The [log](https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit/blob/main/docs/nhat-ky-kiem-chung-ai.md) records 8 real errors, 3 of them partly the ticket writer's, such as `NTILE` splitting customers with the same income into two groups.
+- **Checking AI work.** I designed the verification process: AI wrote the code, a separate agent recomputed the results independently (41 of 41 numbers matched), and I recomputed the key figures myself in Excel. The [log](https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit/blob/main/docs/nhat-ky-kiem-chung-ai.md) records 8 real errors, such as `NTILE` splitting customers with the same income into two groups.
 - **Limits.** Foreign data; the test split is by application ID, with no out-of-time check. Profit is simulated. Results are correlations, not causes. The code was written by AI; I read it and reviewed the results, and did not write it all myself.
 
 Code, management report and verification log: [GitHub](https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit).

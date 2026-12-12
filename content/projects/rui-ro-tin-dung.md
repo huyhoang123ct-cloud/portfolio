@@ -14,7 +14,7 @@ cover: assets/img/covers/rui-ro-tin-dung.svg
 cover_alt: Đường tỷ lệ nợ xấu theo mức duyệt, điểm đánh dấu ở mức duyệt 75%
 tools: SQL (DuckDB) | Python (pandas, scikit-learn) | Power BI (DAX) | Mermaid
 downloads: CV Data Analyst (PDF)=files/CV_GiapHuyHoang_DA.pdf
-ai: AI (Claude Code, Codex) viết mã SQL, Python và dựng trang 2–3 dashboard theo phiếu việc; một agent khác tính lại độc lập để soát. Tôi chốt câu hỏi phân tích, duyệt từng phiếu và kết quả, tự dựng trang 1 Power BI.
+ai: AI (Claude Code, Codex) viết mã SQL, Python và dựng trang 2–3 dashboard theo phiếu việc; một agent khác tính lại độc lập để soát. Tôi tự tính lại các số chính bằng Excel, chốt câu hỏi phân tích, duyệt từng phiếu và kết quả, tự dựng trang 1 Power BI.
 ---
 ## Tóm tắt
 - **Bối cảnh.** Công ty tài chính tiêu dùng cần biết nên duyệt bao nhiêu phần trăm hồ sơ vay và tín hiệu rủi ro nào đáng tin.
@@ -50,7 +50,7 @@ Dữ liệu Home Credit Default Risk (Kaggle): 307.511 hồ sơ, nợ xấu 8,07
 ## Kết quả
 - **Ngưỡng đề xuất.** Lợi nhuận mô phỏng cao hơn khoảng 40% so với duyệt tất cả (2,64 tỷ so với 1,88 tỷ đơn vị tiền), có lãi ở 12/13 kịch bản. Cái giá: 18.040 khách tốt (21,3%) bị từ chối.
 - **Tín hiệu hành vi.** Dùng trên 70% hạn mức thẻ: nợ xấu 15,59–18,95%, so với 5,61% ở khách có thẻ nhưng không dùng. Hơn nửa số hồ sơ trước bị từ chối: 15,93%, so với 7,07% ở khách chưa từng bị từ chối.
-- **Kiểm chứng AI.** Mã do AI viết, được soát bằng cách tính lại theo cách khác: 41/41 số trong báo cáo khớp. [Nhật ký](https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit/blob/main/docs/nhat-ky-kiem-chung-ai.md) ghi 8 lỗi thật, 3 lỗi có phần của người giao việc.
+- **Kiểm chứng AI.** Thiết kế quy trình kiểm chứng: AI viết mã, một agent khác tính lại độc lập (41/41 số khớp), tôi tự tính lại các số chính bằng Excel; [nhật ký](https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit/blob/main/docs/nhat-ky-kiem-chung-ai.md) ghi 8 lỗi thật.
 - **Giới hạn.** Dữ liệu nước ngoài; chưa kiểm theo thời gian; lợi nhuận là mô phỏng; kết quả là tương quan. Mã do AI viết, tôi đọc hiểu và duyệt kết quả.
 
 [Mã nguồn và báo cáo trên GitHub](https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit).

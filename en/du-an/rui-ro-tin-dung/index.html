@@ -87,7 +87,7 @@
 <li><strong>Proposed cut-off.</strong> Approve about 75%: simulated profit is about 40% higher than approving all (2.64 billion versus 1.88 billion currency units) and stays positive in 12 of 13 scenarios. The cost: 18,040 good customers (21.3%) are declined.</li>
 <li><strong>Behavioural signals.</strong> Customers using over 70% of their card limit default at 15.59–18.95%, versus 5.61% for those not using it. Customers with more than half of past applications refused: 15.93%, versus 7.07%.</li>
 <li><strong>No credit history elsewhere.</strong> These customers default at 10.12%, close to those with past late payments (10.41%), so they should not be treated as clean.</li>
-<li><strong>Checking AI work.</strong> The code was written by AI and checked by recomputing results a different way: 41 of 41 numbers in the report matched. The <a href="https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit/blob/main/docs/nhat-ky-kiem-chung-ai.md">log</a> records 8 real errors, 3 of them partly the ticket writer&#x27;s, such as `NTILE` splitting customers with the same income into two groups.</li>
+<li><strong>Checking AI work.</strong> I designed the verification process: AI wrote the code, a separate agent recomputed the results independently (41 of 41 numbers matched), and I recomputed the key figures myself in Excel. The <a href="https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit/blob/main/docs/nhat-ky-kiem-chung-ai.md">log</a> records 8 real errors, such as `NTILE` splitting customers with the same income into two groups.</li>
 <li><strong>Limits.</strong> Foreign data; the test split is by application ID, with no out-of-time check. Profit is simulated. Results are correlations, not causes. The code was written by AI; I read it and reviewed the results, and did not write it all myself.</li>
 </ul>
 <p>Code, management report and verification log: <a href="https://github.com/huyhoang123ct-cloud/credit-risk-scorecard-home-credit">GitHub</a>.</p>
@@ -100,7 +100,7 @@
 <li><strong>To learn.</strong> Vietnam&#x27;s loan classification rules and CIC data; how banks validate scoring models; advanced DAX.</li>
 </ul>
 </section>
-      <aside class="ai-note"><strong>Role of AI.</strong> AI agents (Claude Code, Codex) wrote the SQL and Python and built dashboard pages 2–3 from work tickets; a separate agent recomputed the results independently to check them. I set the analysis questions, approved each ticket and result, and built Power BI page 1 myself.</aside>
+      <aside class="ai-note"><strong>Role of AI.</strong> AI agents (Claude Code, Codex) wrote the SQL and Python and built dashboard pages 2–3 from work tickets; a separate agent recomputed the results independently to check them. I recomputed the key figures in Excel, set the analysis questions, approved each ticket and result, and built Power BI page 1 myself.</aside>
     </article>
   </div>
 </div>
