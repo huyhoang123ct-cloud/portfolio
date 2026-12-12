@@ -56,10 +56,10 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 
 ## Kết quả
 - **Sản phẩm.** Sơ đồ quy trình, BRD (Word và Confluence), backlog Jira, wireframe 8 màn, 30 test case, deck 10 slide.
-- **Giới hạn.** Quy trình hiện tại chỉ dựa trên nguồn công khai; ngưỡng và mục tiêu chỉ số là giả định; bộ test chưa chạy.
+- **Giới hạn.** Quy trình hiện tại chỉ dựa trên nguồn công khai; ngưỡng và mục tiêu chỉ số là giả định (dự án [Rủi ro tín dụng](du-an/rui-ro-tin-dung/) chọn ngưỡng từ dữ liệu); bộ test chưa chạy.
 
 ## Bài học và hướng học tiếp
 - **Bài học.** Mỗi đề xuất cần kèm điều ngân hàng phải đánh đổi; nhờ đó người duyệt cân nhắc được cả lợi ích và rủi ro.
 - **Bài học.** Khi chỉ có nguồn công khai, các điểm chưa biết cần được ghi lại; chúng thành danh sách câu hỏi cho dự án thật.
-- **Sẽ làm khác.** Trao đổi với một số người đã vay qua app trước khi chốt các điểm có thể cải thiện, thay vì chỉ dựa vào bài hướng dẫn.
+- **Sẽ làm khác.** Hỏi một số người đã vay qua app trước khi chốt các điểm có thể cải thiện.
 - **Cần học thêm.** Quy định hiện hành về cho vay tiêu dùng và eKYC; đo hành trình khách bằng dữ liệu thật (tỉ lệ rớt theo bước).

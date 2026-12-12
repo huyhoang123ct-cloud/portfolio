@@ -27,6 +27,8 @@ The project covers four skills commonly listed in bank BA job postings: requirem
 
 The customer journey was reconstructed from public guidance for the MB and VPBank apps, from a customer's perspective and without internal data. The internal process was designed for a hypothetical Bank X and covers credit scoring, underwriting, checks with CIC (National Credit Information Center), and disbursement.
 
+The approval cut-off in this project is an assumption. The [consumer credit risk](du-an/rui-ro-tin-dung/) project uses public data to choose that cut-off from a data analyst's side.
+
 ## Approach
 **1. Current process.** Reconstructed 13 steps from five public guides and flagged gaps in the sources. Identified 9 opportunities for improvement from a customer's perspective. Each includes a reason a bank might keep its current approach, since many steps manage risk.
 

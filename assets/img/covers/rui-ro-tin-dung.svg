@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid meet" font-family="IBM Plex Sans, sans-serif">
+  <rect width="1200" height="750" fill="#EEF2F7"/>
+  <rect x="64" y="70" width="1072" height="610" rx="28" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="120" y="160" font-size="44" font-weight="700" fill="#0F172A">Chọn ngưỡng duyệt vay</text>
+  <text x="120" y="208" font-size="28" fill="#475569">Nợ xấu trong nhóm được duyệt theo mức duyệt</text>
+  <g stroke="#E2E8F0" stroke-width="2">
+    <path d="M150 300h900"/><path d="M150 400h900"/><path d="M150 500h900"/>
+  </g>
+  <path d="M150 600h900" stroke="#94A3B8" stroke-width="3"/>
+  <path d="M150 300v300" stroke="#94A3B8" stroke-width="3"/>
+  <path d="M750 270v330" stroke="#A16207" stroke-width="4" stroke-dasharray="12 10"/>
+  <polyline points="190,566 280,556 370,540 460,527 550,510 640,488 730,462 820,432 910,396 1000,350" fill="none" stroke="#1E3A8A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#1E3A8A">
+    <circle cx="190" cy="566" r="9"/><circle cx="370" cy="540" r="9"/><circle cx="550" cy="510" r="9"/><circle cx="910" cy="396" r="9"/><circle cx="1000" cy="350" r="9"/>
+  </g>
+  <circle cx="750" cy="455" r="16" fill="#A16207"/>
+  <rect x="770" y="250" width="230" height="64" rx="12" fill="#A16207"/>
+  <text x="885" y="292" text-anchor="middle" font-size="30" font-weight="600" fill="#fff">Duyệt 75%</text>
+  <text x="150" y="645" font-size="24" fill="#475569">Mức duyệt 40% → 90%</text>
+</svg>
