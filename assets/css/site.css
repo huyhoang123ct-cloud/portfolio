@@ -187,7 +187,8 @@ a:hover { text-decoration-thickness: 2px; }
 .hero, .block, .contact { padding-block: var(--section-space); }
 .hero { color: var(--on-navy); background: var(--navy); }
 .hero { padding-block: var(--s4); }
-.hero .lead { max-width: 32em; font-size: var(--fs-md); }
+.home-stats { padding-block-start: var(--s6); }
+.hero .lead { max-width: 40em; font-size: var(--fs-md); }
 .hero h1 { font-size: 40px; }
 .hero .actions .facts { margin: 0; }
 .hero .facts span + span::before { content: "·"; margin-inline-end: var(--s1); }
@@ -488,7 +489,6 @@ footer {
   }
   .hero .wrap > * { grid-column: 1; }
   .hero .hero-highlights { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin-block: 0; }
-  .hero { padding-block: var(--s6); }
   .home-stats .figure-strip { grid-auto-flow: column; }
   :root { --gutter: var(--s6); --section-space: var(--s12); }
   .card-grid, .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
