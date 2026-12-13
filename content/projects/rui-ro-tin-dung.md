@@ -12,7 +12,7 @@ tools: SQL (DuckDB) | Python (pandas, scikit-learn) | Power BI (DAX) | Mermaid
 downloads: Báo cáo lãnh đạo (HTML)=files/rui-ro-tin-dung/bao-cao-lanh-dao.html
 ai: AI (Claude Code, Codex) viết mã SQL, Python và dựng trang 2–3 dashboard theo phiếu việc; một agent khác tính lại độc lập để soát. Tôi đối chiếu các số chính trên dashboard với số kiểm, chốt câu hỏi phân tích, duyệt từng phiếu và kết quả, tự dựng trang 1 Power BI.
 card_role: Data Analyst · dự án cá nhân
-thumb: assets/img/rui-ro-tin-dung/danh-doi-duyet-no-xau.png
+thumb: assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png
 thumb_alt: Đường tỷ lệ nợ xấu theo mức duyệt, đánh dấu ngưỡng được đề xuất
 skills: SQL | Power BI | Python
 figures: 75%=Tỷ lệ duyệt đề xuất | 4,60%=Nợ xấu nhóm được duyệt | 8,11%=Nợ xấu khi duyệt tất cả

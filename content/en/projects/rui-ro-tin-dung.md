@@ -12,7 +12,7 @@ tools: SQL (DuckDB) | Python (pandas, scikit-learn) | Power BI (DAX) | Mermaid
 downloads: Management report (HTML, Vietnamese)=files/rui-ro-tin-dung/bao-cao-lanh-dao.html
 ai: AI agents (Claude Code, Codex) wrote the SQL and Python and built dashboard pages 2–3 from work tickets; a separate agent recomputed the results independently to check them. I cross-checked the key figures on the dashboard against the check figures, set the analysis questions, approved each ticket and result, and built Power BI page 1 myself.
 card_role: Data Analyst · personal project
-thumb: assets/img/rui-ro-tin-dung/danh-doi-duyet-no-xau.png
+thumb: assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png
 thumb_alt: Line chart of the default rate by approval rate, with the proposed cut-off marked
 skills: SQL | Power BI | Python
 figures: 75%=Proposed approval rate | 4.60%=Default rate among approved applications | 8.11%=Default rate when approving all
