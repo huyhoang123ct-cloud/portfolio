@@ -673,7 +673,7 @@ def layout(page, template, site, body, title, description, scripts="", *, projec
         "email": escape(site.get("email", "")),
         "contact_text": escape(site.get("contact_text", "")),
         "cv": page.path(CV),
-        "stylesheet": page.path(Path("assets/css/site.css")),
+        "stylesheet": page.path(Path("assets/css/site.css")) + "?v=" + sha256(Path(__file__).with_name("assets").joinpath("css", "site.css").read_bytes()).hexdigest()[:8],
         "home": home,
         "page": body,
         "page_title": escape(title),
