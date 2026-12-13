@@ -1,9 +1,9 @@
 ---
 name: Giáp Huy Hoàng
 eyebrow: Business Analyst / Data Analyst · Ngân hàng – Tài chính
-lead: Tôi là sinh viên năm cuối ngành Kinh doanh Số, đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi đã thực tập BA tại Big Lead (05–07/2026), rồi thực tập và thử việc mảng Chuyển đổi số tại UpBase (09–12/2026). Ở UpBase, tôi làm Product Owner kiêm BA cho Campaign Hub, ứng dụng đã sẵn sàng thí điểm với 4 thương hiệu. Việc tôi làm nhiều nhất là viết yêu cầu, vẽ quy trình BPMN, viết test case UAT, và dùng SQL, Power BI, Excel để kiểm số và phân tích.
-highlights: BRD có 22 yêu cầu chức năng, 15 user story trên Jira và 30 test case UAT ·=vay-tin-chap-so | Tách ROE của 5 ngân hàng giai đoạn 2021-2025; SQL tính lại khớp cả 10 số kiểm với Excel ·=so-sanh-ngan-hang | Đối chiếu 3 nguồn bằng SQL chỉ đọc; quy trình v3.0 có bước đối soát cuối tháng giữa 6 bên ·=van-hanh-du-lieu
-facts: **NEU** · Kinh doanh Số (Digital Business), 2027 | **GPA** 3.45/4.00 | **IELTS** 6.5 | Hà Nội
+lead: Sinh viên năm cuối ngành Kinh doanh Số, NEU (đã hoàn thành các học phần, chờ nhận bằng 2027), tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính. Tôi đã thực tập BA tại Big Lead và Chuyển đổi số tại UpBase, nơi tôi làm Product Owner kiêm BA cho Campaign Hub. Tôi làm tốt nhất việc viết yêu cầu, vẽ quy trình BPMN, viết test case UAT, và dùng SQL, Power BI, Excel để kiểm số.
+highlights: BRD 22 yêu cầu, 15 user story, 30 test case UAT ·=vay-tin-chap-so | Tách ROE 5 ngân hàng 2021-2025; SQL khớp cả 10 số kiểm với Excel ·=so-sanh-ngan-hang | Đối chiếu 3 nguồn bằng SQL chỉ đọc; đối soát cuối tháng giữa 6 bên ·=van-hanh-du-lieu
+facts: **NEU** | **GPA** 3.45/4.00 | **IELTS** 6.5 | Hà Nội
 cv: files/CV_GiapHuyHoang_DA.pdf
 email: huyhoang123ct@gmail.com
 contact_text: Tôi đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi muốn học từ công việc thật và góp phần vào việc của nhóm. Rất mong được trao đổi thêm về các dự án trên.

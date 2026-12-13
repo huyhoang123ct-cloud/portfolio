@@ -1,9 +1,9 @@
 ---
 name: Giáp Huy Hoàng
 eyebrow: Business Analyst / Data Analyst · Banking and Finance
-lead: I am a final-year Digital Business student looking for a BA or DA internship or entry-level role in banking and finance from 2027. I interned as a BA at Big Lead (May–Jul 2026), then completed an internship and probation period in digital transformation at UpBase (Sep–Dec 2026). At UpBase, I was Product Owner and BA for Campaign Hub, an app now ready for a pilot with 4 brands. Most of my work has been writing requirements, drawing BPMN process diagrams, writing UAT test cases, and using SQL, Power BI and Excel to check figures and analyze data.
-highlights: A BRD with 22 functional requirements, 15 user stories in Jira and 30 UAT test cases ·=vay-tin-chap-so | ROE decomposed for 5 banks over 2021-2025; SQL recalculation matched all 10 checked figures in Excel ·=so-sanh-ngan-hang | 3 sources reconciled with read-only SQL; procedure v3.0 adds month-end reconciliation among 6 parties ·=van-hanh-du-lieu
-facts: **NEU** · Digital Business, 2027 | **GPA** 3.45/4.00 | **IELTS** 6.5 | Hanoi
+lead: Final-year Digital Business student at NEU (coursework completed, degree expected in 2027), looking for a BA or DA internship or entry-level role in banking and finance. I interned as a BA at Big Lead and in digital transformation at UpBase, where I was Product Owner and BA for Campaign Hub. The work I do best is writing requirements, drawing BPMN process diagrams, writing UAT test cases, and using SQL, Power BI and Excel to check figures.
+highlights: BRD with 22 requirements, 15 user stories, 30 UAT test cases ·=vay-tin-chap-so | ROE of 5 banks decomposed, 2021-2025; SQL matched all 10 checked figures in Excel ·=so-sanh-ngan-hang | 3 sources reconciled with read-only SQL; month-end reconciliation among 6 parties ·=van-hanh-du-lieu
+facts: **NEU** | **GPA** 3.45/4.00 | **IELTS** 6.5 | Hanoi
 cv: files/CV_GiapHuyHoang_DA.pdf
 email: huyhoang123ct@gmail.com
 contact_text: I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.
