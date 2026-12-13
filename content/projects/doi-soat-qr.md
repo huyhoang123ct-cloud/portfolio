@@ -10,7 +10,7 @@ scope: Dự án cá nhân; phần mềm kế toán, Hub kết nối ngân hàng 
 result: SQL khớp tự động 187/242 giao dịch (77,3%) trên dữ liệu giả lập.
 tools: BPMN 2.0 (bpmn.io) | PlantUML | OpenAPI 3 | Postman | dbdiagram (DBML) | SQL (SQLite) | Excel | Word | Jira | Confluence
 downloads: BRS (Word)=files/doi-soat-qr/brs.docx | Bảng quy tắc khớp (Excel)=files/doi-soat-qr/quy-tac-khop.xlsx | OpenAPI (YAML)=files/doi-soat-qr/openapi.yaml | Postman collection (JSON)=files/doi-soat-qr/doi-soat-qr.postman_collection.json | Test case UAT (Excel)=files/doi-soat-qr/uat-test-cases.xlsx | Bản mẫu màn hình=files/doi-soat-qr/man-hinh/index.html
-ai: AI (Claude Code, Codex) dựng dữ liệu mẫu, truy vấn SQL, đặc tả API, sơ đồ và bản mẫu màn hình theo đặc tả; tôi chọn đề tài, duyệt quy tắc khớp và ngưỡng tin cậy của AI, kiểm tra chéo kết quả.
+ai: Dữ liệu mẫu, truy vấn SQL, đặc tả API, sơ đồ và bản mẫu màn hình làm với sự hỗ trợ của công cụ AI. Tôi chọn đề tài, duyệt quy tắc khớp và ngưỡng gợi ý, rồi kiểm chéo kết quả.
 card_role: Business Analyst · dự án cá nhân
 thumb: assets/img/doi-soat-qr/man-2-hang-cho.png
 thumb_alt: Màn hàng chờ giao dịch ngoại lệ có lý do và độ tin cậy của gợi ý khớp
@@ -21,9 +21,9 @@ figures: 77,3%=Giao dịch giả lập khớp tự động | 55=Giao dịch vào
 ## Bài toán
 
 Doanh nghiệp vừa và nhỏ nhận chuyển khoản trả hoá đơn, rồi kế toán tải sao kê và dò từng dòng với sổ công nợ.
-Dự án cá nhân: viết BRS (tài liệu yêu cầu nghiệp vụ), quy tắc khớp, đặc tả API, backlog và kịch bản UAT (kiểm thử chấp nhận người dùng).
+Đây là dự án cá nhân. Tôi viết BRS (tài liệu yêu cầu nghiệp vụ), quy tắc khớp, đặc tả API, backlog và kịch bản UAT (kiểm thử chấp nhận người dùng).
 
-Đề tài giả định phần mềm kế toán nhận thông báo biến động số dư (webhook) từ "Hub kết nối ngân hàng", tự khớp với hoá đơn, lập chứng từ thu và đưa giao dịch không khớp vào hàng chờ. Dữ liệu là giả lập; phân tích thị trường chỉ dùng tài liệu công khai.
+Đề tài giả định phần mềm kế toán nhận thông báo biến động số dư (webhook) từ "Hub kết nối ngân hàng". Phần mềm tự khớp giao dịch với hoá đơn, lập chứng từ thu và đưa giao dịch không khớp vào hàng chờ. Dữ liệu là giả lập; phân tích thị trường chỉ dùng tài liệu công khai.
 
 ## Cách làm
 
@@ -68,6 +68,6 @@ Dự án cá nhân: viết BRS (tài liệu yêu cầu nghiệp vụ), quy tắc
 ## Giới hạn và hướng học tiếp
 
 - **Giới hạn.** Dữ liệu tự sinh nên tỷ lệ khớp chỉ minh hoạ cách đo; một số điểm pháp lý cần kiểm lại. Chưa chạy trên hệ thống thật.
-- **Bài học.** Chốt bộ mã trạng thái và mã lỗi trước khi viết giúp BRS, API, SQL và test case không lệch nhau.
+- **Điều tôi học được.** Chốt bộ mã trạng thái và mã lỗi trước khi viết giúp BRS, API, SQL và test case không lệch nhau.
 - **Sẽ làm khác.** Hỏi người làm kế toán công nợ cách họ dò sao kê trước khi vẽ quy trình hiện tại.
 - **Cần học thêm.** Bảo mật API và webhook; chuẩn QR và thanh toán liên ngân hàng tại Việt Nam; kế toán công nợ và chứng từ điện tử; ISO 20022.

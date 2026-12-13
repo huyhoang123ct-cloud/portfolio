@@ -1,21 +1,25 @@
-<article class="wrap project-layout prose">
+<article>
   <header class="project-heading">
-    <h1>{{ title }}</h1>
-    <p class="lead">{{ headline }}</p>
-    <dl class="project-facts">
-      <div><dt>{{ role_label }}</dt><dd>{{ role }}</dd></div>
-      <div><dt>{{ period_label }}</dt><dd>{{ period }}</dd></div>
-      <div><dt>{{ scope_label }}</dt><dd>{{ scope }}</dd></div>
-      <div><dt>{{ tools_label }}</dt><dd>{{ tools }}</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>{{ title }}</h1>
+      <p class="lead">{{ headline }}</p>
+      <dl class="project-facts">
+        <div><dt>{{ role_label }}</dt><dd>{{ role }}</dd></div>
+        <div><dt>{{ period_label }}</dt><dd>{{ period }}</dd></div>
+        <div><dt>{{ scope_label }}</dt><dd>{{ scope }}</dd></div>
+        <div><dt>{{ tools_label }}</dt><dd>{{ tools }}</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="{{ toc }}">
-    <h2>{{ toc }}</h2>
-    <ul>{{ toc_links }}</ul>
-  </nav>
-  {{ body }}
-  <section class="article-section article-wide related" aria-labelledby="{{ related_id }}">
-    <h2 id="{{ related_id }}">{{ related }}</h2>
-    <div class="card-grid">{{ cards }}</div>
-  </section>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="{{ toc }}">
+      <h2>{{ toc }}</h2>
+      <ul>{{ toc_links }}</ul>
+    </nav>
+    {{ body }}
+    <section class="article-section article-wide related" aria-labelledby="{{ related_id }}">
+      <h2 id="{{ related_id }}">{{ related }}</h2>
+      <div class="card-grid">{{ cards }}</div>
+    </section>
+  </div>
 </article>

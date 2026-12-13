@@ -1,16 +1,15 @@
 ---
 name: Giáp Huy Hoàng
 eyebrow: Business Analyst / Data Analyst · Ngân hàng – Tài chính
-lead: Định hướng phân tích nghiệp vụ và dữ liệu trong ngân hàng – tài chính. Qua thực tập và dự án cá nhân: mô hình hoá quy trình, viết yêu cầu, kiểm thử; dùng SQL, Power BI, Excel để đối soát số liệu và phân tích rủi ro tín dụng.
+lead: Tôi là sinh viên năm cuối ngành Kinh doanh Số, đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi đã thực tập BA tại Big Lead (05–07/2026), rồi thực tập và thử việc mảng Chuyển đổi số tại UpBase (09–12/2026). Ở UpBase, tôi làm Product Owner kiêm BA cho Campaign Hub, ứng dụng đã sẵn sàng thí điểm với 4 thương hiệu. Việc tôi làm nhiều nhất là viết yêu cầu, vẽ quy trình BPMN, viết test case UAT, và dùng SQL, Power BI, Excel để kiểm số và phân tích.
+highlights: BRD có 22 yêu cầu chức năng, 15 user story trên Jira và 30 test case UAT ·=vay-tin-chap-so | Tách ROE của 5 ngân hàng giai đoạn 2021-2025; SQL tính lại khớp cả 10 số kiểm với Excel ·=so-sanh-ngan-hang | Đối chiếu 3 nguồn bằng SQL chỉ đọc; quy trình v3.0 có bước đối soát cuối tháng giữa 6 bên ·=van-hanh-du-lieu
 facts: **NEU** · Kinh doanh Số (Digital Business), 2027 | **GPA** 3.45/4.00 | **IELTS** 6.5 | Hà Nội
 cv: files/CV_GiapHuyHoang_DA.pdf
 email: huyhoang123ct@gmail.com
-contact_text: Tôi đang tìm vị trí Business Analyst hoặc Data Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.
+contact_text: Tôi đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi muốn học từ công việc thật và góp phần vào việc của nhóm. Rất mong được trao đổi thêm về các dự án trên.
 stats: 77,3%=giao dịch khớp tự động trên dữ liệu giả lập=doi-soat-qr | 4,60% so với 8,11%=nợ xấu nhóm được duyệt khi duyệt 75% hồ sơ, so với duyệt tất cả, trên dữ liệu công khai (Kaggle)=rui-ro-tin-dung | 266=đầu việc chuẩn hoá thành checklist tự sinh=campaign-hub
-ai_title: Cách tôi làm việc với AI agent
-ai_lead: Ở Campaign Hub và khi dựng portfolio này, agent AI (Claude Code, Codex) viết mã và soạn nháp theo phiếu việc tôi soạn. Phạm vi, số liệu và quyết định duyệt do tôi chốt.
-ai_items: Phiếu việc=Mỗi việc có một phiếu ghi file được sửa, file không được động tới, đầu ra và tiêu chí đạt. Agent chỉ làm trong phạm vi phiếu. | Người viết và người soát tách biệt=Một agent viết, một agent khác soát độc lập theo tiêu chí trong phiếu. Chưa đạt thì giao sửa và soát lại. | Kiểm soát chất lượng=Mỗi thay đổi database có phương án hoàn tác, được thử trong giao dịch luôn huỷ rồi mới trình duyệt. Trang portfolio tự cảnh báo từ tự khen, mã nội bộ, số điện thoại và được chụp kiểm ở hai khổ màn hình. | Giới hạn=Agent không tự thêm số liệu; mỗi số phải có nguồn trong tài liệu. Không giao hai agent sửa cùng một thư mục cùng lúc, vì đã gặp trường hợp agent sau ghi đè định dạng của agent trước.
-ai_result: Ở Campaign Hub, khoảng 120 thay đổi mã và gần 50 thay đổi database đi qua cùng một bước duyệt; không có sự cố mất dữ liệu.
+ai_title: Cách tôi làm việc
+ai_items: Chia việc=Mỗi việc có một phiếu ghi rõ file được sửa, file không được động tới, đầu ra và tiêu chí đạt. | Kiểm tra=Bên làm và bên soát tách riêng. Tôi soát từng việc theo tiêu chí trong phiếu và đối chiếu số chính với nguồn; chưa đạt thì trả lại sửa. | Kiểm soát thay đổi=Mỗi thay đổi database có phương án hoàn tác và được thử trong giao dịch luôn huỷ trước khi áp. Không giao hai luồng việc cùng sửa một thư mục một lúc. | Công cụ=Tôi dùng Claude Code và Codex để hỗ trợ viết mã và soạn nháp. Mỗi số đưa lên trang phải có nguồn trong tài liệu.
 projects_title: Dự án tiêu biểu
 projects_note: Mỗi trang dự án có hình bằng chứng; bấm vào hình để phóng to.
 ---
@@ -32,10 +31,10 @@ projects_note: Mỗi trang dự án có hình bằng chứng; bấm vào hình �
 - Excel (Pivot, XLOOKUP, SUMIFS, INDEX/MATCH) · 3 dự án.
 - Phân tích báo cáo tài chính · 1 dự án.
 
-## Công cụ và AI agent
+## Công cụ
 
 - Jira và Confluence · 2 dự án.
 - draw.io · 1 dự án.
 - Lark · 3 dự án.
 - Kiểm soát thay đổi · 1 dự án.
-- Làm việc với AI agent · 7 dự án.
+- Công cụ AI hỗ trợ viết mã (Claude Code, Codex) · 7 dự án.

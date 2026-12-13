@@ -12,15 +12,15 @@
   <script src="../../assets/js/lightbox.js" defer></script>
   <script src="../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Dự án</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Làm việc với AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Dự án</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">Cách làm việc</a></li>
           <li><a href="../../index.html#ky-nang">Kỹ năng</a></li>
           <li><a href="#lien-he">Liên hệ</a></li>
         </ul>
@@ -29,29 +29,32 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>ROE của MB đến từ đâu</h1>
-    <p class="lead">So sánh MB với 4 ngân hàng qua báo cáo tài chính 2021-2025</p>
-    <dl class="project-facts">
-      <div><dt>Vai trò</dt><dd>Business Analyst · Dự án cá nhân</dd></div>
-      <div><dt>Thời gian</dt><dd>12/2026</dd></div>
-      <div><dt>Phạm vi</dt><dd>Bài tập phân tích cá nhân trên báo cáo tài chính công khai đã kiểm toán</dd></div>
-      <div><dt>Công cụ</dt><dd>Excel (công thức, biểu đồ) · SQL (SQLite) · Dashboard web (Chart.js) · Python · Báo cáo tài chính hợp nhất</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>ROE của MB đến từ đâu</h1>
+      <p class="lead">So sánh MB với 4 ngân hàng qua báo cáo tài chính 2021-2025</p>
+      <dl class="project-facts">
+        <div><dt>Vai trò</dt><dd>Business Analyst · Dự án cá nhân</dd></div>
+        <div><dt>Thời gian</dt><dd>12/2026</dd></div>
+        <div><dt>Phạm vi</dt><dd>Bài tập phân tích cá nhân trên báo cáo tài chính công khai đã kiểm toán</dd></div>
+        <div><dt>Công cụ</dt><dd>Excel (công thức, biểu đồ) · SQL (SQLite) · Dashboard web (Chart.js) · Python · Báo cáo tài chính hợp nhất</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Mục lục">
-    <h2>Mục lục</h2>
-    <ul><li><a href="#bai-toan">Bài toán</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Mục lục">
+      <h2>Mục lục</h2>
+      <ul><li><a href="#bai-toan">Bài toán</a></li>
 <li><a href="#cach-lam">Cách làm</a></li>
 <li><a href="#ket-qua">Kết quả</a></li>
 <li><a href="#bang-chung">Bằng chứng</a></li>
 <li><a href="#gioi-han">Giới hạn và hướng học tiếp</a></li>
 <li><a href="#du-an-lien-quan">Dự án liên quan</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
 <p>So sánh ROE (lợi nhuận trên vốn chủ sở hữu) của MB với Vietcombank, Techcombank, ACB và VPBank giai đoạn 2021-2025 để luyện đọc báo cáo tài chính.</p>
-<p>Đối chiếu số liệu, tách ROE bằng Excel, tính lại bằng SQL và dựng dashboard.</p>
+<p>Tôi đối chiếu số liệu, tách ROE bằng Excel, tính lại bằng SQL và dựng dashboard.</p>
 <p>Bài tập phân tích cá nhân dựa trên số liệu công khai, không phải đánh giá hay khuyến nghị đầu tư.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Cách làm</h2>
@@ -59,12 +62,13 @@
 <p><strong>2. Chốt quy ước.</strong> ROE dùng lợi nhuận và vốn chủ thuộc cổ đông ngân hàng mẹ. Số bình quân lấy đầu và cuối kỳ. CAR (tỷ lệ an toàn vốn) để trống ở năm chưa tìm thấy số.</p>
 <p><strong>3. Tách ROE trong Excel.</strong> Các thành phần: thu nhập lãi thuần / tổng tài sản bình quân (xấp xỉ NIM, biên lãi thuần), thu ngoài lãi, chi phí, dự phòng, thuế và đòn bẩy. Cột kiểm tra đối chiếu ROE tách với ROE tính trực tiếp.</p>
 <p><strong>4. Tính lại bằng SQL.</strong> Từ cùng số liệu gốc, tính lại các chỉ số, gồm xấp xỉ NIM, ROE và tách ROA. Cả 10 số kiểm khớp với Excel.</p>
+<p class="ai-note"><strong>Công cụ AI.</strong> Phần đọc báo cáo, viết mã và soạn nháp làm với sự hỗ trợ của công cụ AI. Tôi chốt quy ước, đối chiếu từng số và rút nhận xét.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Kết quả</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">23,5%</p><p class="figure-label">ROE bình quân của MB</p></div><div class="figure-cell"><p class="figure-number">10,2 lần</p><p class="figure-label">Đòn bẩy bình quân của MB</p></div></div><ul>
 <li><strong>ROE của MB.</strong> Bình quân cao nhất nhóm, chủ yếu nhờ biên thu nhập trên tài sản và đòn bẩy.</li>
 </ul>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Bình quân 2021-2025</th><th scope="col">MB</th><th scope="col">Techcombank</th><th scope="col">ACB</th></tr></thead><tbody><tr><td>ROA</td><td>2,37%</td><td>2,80%</td><td>2,12%</td></tr><tr><td>Đòn bẩy</td><td>10,2 lần</td><td>6,4 lần</td><td>10,8 lần</td></tr><tr><td>ROE</td><td>23,5%</td><td>17,6%</td><td>22,9%</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table><thead><tr><th scope="col">Bình quân 2021-2025</th><th scope="col">MB</th><th scope="col">Techcombank</th><th scope="col">ACB</th></tr></thead><tbody><tr><td>ROA</td><td>2,37%</td><td>2,80%</td><td>2,12%</td></tr><tr><td>Đòn bẩy</td><td>10,2 lần</td><td>6,4 lần</td><td>10,8 lần</td></tr><tr><td>ROE</td><td>23,5%</td><td>17,6%</td><td>22,9%</td></tr></tbody></table></div>
 <ul>
 <li><strong>Bình quân 2021-2025.</strong> Techcombank có ROA cao hơn MB. Chi phí dự phòng của MB bằng 1,06% tài sản bình quân, cao thứ hai nhóm.</li>
 <li><strong>Chỉ số cần theo dõi.</strong> Năm 2025, cho vay của MB tăng 39,6%, tiền gửi khách hàng tăng 29,0%. Tỷ lệ bao phủ nợ xấu giảm từ 268% năm 2021 xuống 94% năm 2025. Theo dõi thêm CAR 2025. Các chỉ số lấy theo phạm vi hợp nhất của MB, ngoài MBV.</li>
@@ -98,29 +102,32 @@ FROM v_binh_quan;</code></pre>
 </section>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Giới hạn và hướng học tiếp</h2>
 <ul>
-<li><strong>Giới hạn.</strong> Các chỉ số chưa đủ để kết luận về rủi ro; cần thêm cơ cấu cho vay và chiến lược từng ngân hàng.</li>
-<li><strong>Bài học.</strong> So sánh cần cùng công thức, cùng phạm vi số liệu; giữ cả số công bố ban đầu và số trình bày lại để truy vết.</li>
+<li><strong>Giới hạn.</strong> Các chỉ số chưa đủ để kết luận về rủi ro; cần thêm cơ cấu cho vay và định hướng kinh doanh của từng ngân hàng.</li>
+<li><strong>Điều tôi học được.</strong> So sánh chỉ có nghĩa khi cùng công thức và cùng phạm vi số liệu. Giữ cả số công bố ban đầu và số trình bày lại giúp truy vết.</li>
 <li><strong>Sẽ làm khác.</strong> Bổ sung chất lượng tài sản theo nhóm nợ và cơ cấu cho vay trước khi nhận xét về chi phí dự phòng.</li>
 <li><strong>Cần học thêm.</strong> Chuẩn an toàn vốn Basel và cách đọc CAR; đọc thuyết minh báo cáo tài chính; dựng dashboard bằng Power BI.</li>
-</ul><aside class="ai-note"><strong>Vai trò của AI.</strong> Claude và Codex hỗ trợ đọc báo cáo, viết mã và soạn nháp. Tôi chốt quy ước, đối chiếu từng số và rút nhận xét.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Dự án liên quan</h2>
-    <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Dự án liên quan</h2>
+      <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Đường tỷ lệ nợ xấu theo mức duyệt, đánh dấu ngưỡng được đề xuất"></div><div class="card-body"><p class="card-role">Data Analyst · dự án cá nhân</p><h3>Rủi ro tín dụng tiêu dùng và ngưỡng duyệt vay</h3><p class="card-result">Duyệt 75% hồ sơ cho tỷ lệ nợ xấu nhóm được duyệt là 4,60%, so với 8,11% khi duyệt tất cả, trên tập kiểm tra 92.221 hồ sơ.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a>
 <a class="card" href="../doi-soat-qr/index.html">
 <div class="card-thumb"><img src="../../assets/img/doi-soat-qr/man-2-hang-cho.png" loading="lazy" width="1440" height="945" alt="Màn hàng chờ giao dịch ngoại lệ có lý do và độ tin cậy của gợi ý khớp"></div><div class="card-body"><p class="card-role">Business Analyst · dự án cá nhân</p><h3>Thu tiền bằng QR động và tự động đối soát</h3><p class="card-result">SQL khớp tự động 187/242 giao dịch (77,3%) trên dữ liệu giả lập.</p><ul class="card-skills"><li>BPMN</li><li>OpenAPI</li><li>Postman</li><li>SQL (SQLite)</li></ul></div></a>
 <a class="card" href="../vay-tin-chap-so/index.html">
 <div class="card-thumb"><img src="../../assets/img/vay-tin-chap-so/bpmn-l1-moi.png" loading="lazy" width="2400" height="1542" alt="Sơ đồ BPMN luồng vay đề xuất với các thay đổi được đánh dấu"></div><div class="card-body"><p class="card-role">Business Analyst · dự án cá nhân</p><h3>Vay tín chấp số</h3><p class="card-result">Bộ đặc tả gồm BRD với 22 yêu cầu chức năng, 15 user story trên Jira và 30 test case UAT.</p><ul class="card-skills"><li>BPMN</li><li>Jira</li><li>Confluence</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Liên hệ</h2>
-      <p>Tôi đang tìm vị trí Business Analyst hoặc Data Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Liên hệ</h2>
+        <p>Tôi đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi muốn học từ công việc thật và góp phần vào việc của nhóm. Rất mong được trao đổi thêm về các dự án trên.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

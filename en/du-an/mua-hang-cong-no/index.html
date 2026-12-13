@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,37 +29,41 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Purchasing and accounts payable</h1>
-    <p class="lead">Reviewing purchasing specifications for credit limits and multilevel approvals</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Business Analyst · UpBase</dd></div>
-      <div><dt>Period</dt><dd>11/2026</dd></div>
-      <div><dt>Scope</dt><dd>Requirements specification before development of the purchasing system</dd></div>
-      <div><dt>Tools</dt><dd>Lark Base · Lark Docs, Sheets · Lark Whiteboard · HTML wireframe</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Purchasing and accounts payable</h1>
+      <p class="lead">Reviewing purchasing specifications for credit limits and multilevel approvals</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Business Analyst · UpBase</dd></div>
+        <div><dt>Period</dt><dd>11/2026</dd></div>
+        <div><dt>Scope</dt><dd>Requirements specification before development of the purchasing system</dd></div>
+        <div><dt>Tools</dt><dd>Lark Base · Lark Docs, Sheets · Lark Whiteboard · HTML wireframe</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
-<p>Purchasing process documents had yet to be checked against live data before development. As Business Analyst, I reconciled the sources, wrote specifications, and designed the approval flow, permissions, and wireframe.</p>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+<p>Before development, the purchasing process documents still needed a check against live data. As the Business Analyst, I reconciled the sources, wrote the specifications, mapped the approval flow, defined permissions and drafted the wireframe.</p>
 <p>For outright purchases, the company carries the inventory and the payable. Each delivery increases the payable balance within a credit limit granted by the brand. The review covered whether the planning, ordering, and payment documentation was ready for development.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Approach</h2>
 <p><strong>1. Source review.</strong> Read three source documents, their comments, and five linked diagrams. Compared them with the live data structure using read-only access. The consolidated document tracks the review status of each source.</p>
 <p><strong>2. Possible double-counting.</strong> Each item row stores the full order value, so summing rows counts the same balance repeatedly. Reported the suspected issue and proposed separating the order header from the line items.</p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Storage design</th><th scope="col">Order</th><th scope="col">Line items</th><th scope="col" class="numeric">Calculated payable balance</th></tr></thead><tbody><tr><td>Current</td><td>1 order worth 100</td><td>3 rows, each recording 100</td><td class="numeric">300</td></tr><tr><td>Proposed</td><td>Order header records 100</td><td>3 rows with values of 40, 35, and 25</td><td class="numeric">100</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">Storage design</th><th scope="col">Order</th><th scope="col">Line items</th><th scope="col" class="numeric">Calculated payable balance</th></tr></thead><tbody><tr><td>Current</td><td>1 order worth 100</td><td>3 rows, each recording 100</td><td class="numeric">300</td></tr><tr><td>Proposed</td><td>Order header records 100</td><td>3 rows with values of 40, 35, and 25</td><td class="numeric">100</td></tr></tbody></table></div>
 <p>Figures are illustrative and use arbitrary units.</p>
 <p><strong>3. Proposed control sequence.</strong> Based on Finance&#x27;s comments, proposed checking the credit limit and stock before placing an order, then reconciling the cost of goods against the invoice.</p>
 <p><strong>4. Specifications and wireframe.</strong> Specified 59 features, the multilevel approval flow, and permissions by role. A rejection must return the request with a reason. Repeated submissions of the same request must create a single order. The wireframe has 8 sections and went through several rounds of feedback.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools to help review the documents, write the consolidated summary, build the wireframe and redraw the images. I reviewed the sources and finalized the discrepancies and recommendations.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">59</p><p class="figure-label">Features specified</p></div><div class="figure-cell"><p class="figure-number">about 10</p><p class="figure-label">Discrepancies and open items</p></div></div><ul>
@@ -74,29 +78,32 @@
 </section>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
-<li><strong>Limits.</strong> The proposed order structure was submitted and remains unimplemented. The suspected balance issue still needs validation against the data. Evidence images are redrawings of internal documents.</li>
-<li><strong>Lesson.</strong> Document comments can contain business rules missing from process diagrams.</li>
+<li><strong>Limits.</strong> The proposed order structure was submitted but has not been implemented. The suspected balance issue still needs validation against the data. Evidence images are redrawings of internal documents.</li>
+<li><strong>What I learned.</strong> Document comments can contain business rules missing from process diagrams.</li>
 <li><strong>What I would change.</strong> Validate the finding against the data and finalize the purchase order structure before detailing the screens.</li>
 <li><strong>Further learning.</strong> Accounts payable accounting and cost-of-goods reconciliation.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> AI (Claude Code, Codex) helped review documentation, draft the consolidated summary, build the wireframe, and redraw the images. I reviewed the sources and finalized the discrepancies and recommendations.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../campaign-hub/index.html">
-<div class="card-thumb"><img src="../../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Diagram of the shared application for tracking progress with role-based access"></div><div class="card-body"><p class="card-role">Product Owner and BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">The application was ready for a pilot with 4 brands and was handed over.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Claude Code, Codex</li></ul></div></a>
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../campaign-hub/index.html">
+<div class="card-thumb"><img src="../../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Diagram of the shared application for tracking progress with role-based access"></div><div class="card-body"><p class="card-role">Product Owner and BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">The application was ready for a pilot with 4 brands and was handed over.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Change control</li></ul></div></a>
 <a class="card" href="../van-hanh-du-lieu/index.html">
 <div class="card-thumb"><img src="../../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png" loading="lazy" width="2400" height="1500" alt="Diagram of the parties reconciling livestream hours and the two billing and payment paths"></div><div class="card-body"><p class="card-role">Digital transformation · Data operations (UpBase, internship and probation)</p><h3>Operations and data</h3><p class="card-result">Livestream procedure v3.0, issued in 10/2026, established month-end reconciliation among 6 parties.</p><ul class="card-skills"><li>Lark Docs, Lark Base</li><li>PostgreSQL (read-only SQL)</li><li>SPSS</li></ul></div></a>
 <a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Line chart of the default rate by approval rate, with the proposed cut-off marked"></div><div class="card-body"><p class="card-role">Data Analyst · personal project</p><h3>Consumer credit risk and loan approval cut-off</h3><p class="card-result">At a 75% approval rate, the default rate among approved applications is 4.60% versus 8.11% when approving all, on a test set of 92,221 applications.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

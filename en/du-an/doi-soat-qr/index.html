@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,27 +29,30 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>QR payments and automated reconciliation</h1>
-    <p class="lead">Business analysis of bank-connected payment collection for small and medium-sized businesses</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Business Analyst</dd></div>
-      <div><dt>Period</dt><dd>12/2026</dd></div>
-      <div><dt>Scope</dt><dd>Personal project; the accounting software, bank connection hub, and data are hypothetical; not deployed</dd></div>
-      <div><dt>Tools</dt><dd>BPMN 2.0 (bpmn.io) · PlantUML · OpenAPI 3 · Postman · dbdiagram (DBML) · SQL (SQLite) · Excel · Word · Jira · Confluence</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>QR payments and automated reconciliation</h1>
+      <p class="lead">Business analysis of bank-connected payment collection for small and medium-sized businesses</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Business Analyst</dd></div>
+        <div><dt>Period</dt><dd>12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Personal project; the accounting software, bank connection hub, and data are hypothetical; not deployed</dd></div>
+        <div><dt>Tools</dt><dd>BPMN 2.0 (bpmn.io) · PlantUML · OpenAPI 3 · Postman · dbdiagram (DBML) · SQL (SQLite) · Excel · Word · Jira · Confluence</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
 <p>Small and medium-sized businesses receive bank transfers for invoices. Accountants then download bank statements and match each line against the receivables ledger by hand. In this personal project, I wrote the BRS (business requirements specification), matching rules, API specification, backlog, and UAT (user acceptance testing) scenarios.</p>
 <p>The project assumes accounting software that receives balance-change notifications (webhooks) from a bank connection hub. The software matches each payment to an invoice, posts a receipt, and routes unmatched transactions to a queue. All data is simulated, and the market review uses only public sources.</p>
 </section>
@@ -57,9 +60,10 @@
 <p><strong>1. Review the market.</strong> Compared 4 groups of existing solutions and proposed 5 improvements, each with its trade-offs.</p>
 <p><strong>2. Fix shared codes first.</strong> One shared specification holds the statuses, 9 matching scenarios, 4 exception codes, and 14 API error codes used by every document.</p>
 <p><strong>3. Model the process.</strong> Drew four BPMN (Business Process Model and Notation) diagrams that validate against the BPMN 2.0 schema.</p>
-<p><strong>4. Specify the integration.</strong> A sequence diagram covers webhook retries and an idempotency key, which ensures a transaction is posted only once. The OpenAPI 3 specification has 5 APIs with HMAC signatures. The Postman collection passed 96/96 checks on a mock server.</p>
+<p><strong>4. Specify the integration.</strong> A sequence diagram covers webhook retries and an idempotency key, so a transaction is posted only once. The OpenAPI 3 specification has 5 APIs with HMAC signatures. The Postman collection passed 96/96 checks on a mock server.</p>
 <p><strong>5. Test the rules in SQL.</strong> Generated 200 invoices and 250 webhook events covering all 9 scenarios, including partial payments, overpayments, and refunds.</p>
 <p><strong>6. Try AI match suggestions.</strong> Scored 30 transactions with invalid payment references. Chose a 0.9 threshold because it produced no wrong suggestions; other cases go to a reviewer.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools to help prepare the sample data, SQL queries, API specification, diagrams and screen prototype. I chose the topic, approved the matching rules and suggestion threshold, and cross-checked the results.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">77.3%</p><p class="figure-label">Simulated transactions auto-matched</p></div><div class="figure-cell"><p class="figure-number">55</p><p class="figure-label">Transactions routed to the exception queue</p></div><div class="figure-cell"><p class="figure-number">38</p><p class="figure-label">UAT test cases</p></div></div><ul>
@@ -76,29 +80,32 @@
 </section>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
-<li><strong>Limits.</strong> The data is self-generated, so the match rate only illustrates how to measure it. Some legal points still need review. They have yet to be run on a live system.</li>
-<li><strong>Lesson.</strong> Fixing status and error codes before writing kept the BRS, API, SQL, and test cases consistent.</li>
+<li><strong>Limits.</strong> The data is self-generated, so the match rate only illustrates how to measure it. Some legal points still need review. I have not tested the matching rules on a live system.</li>
+<li><strong>What I learned.</strong> Fixing status and error codes before writing kept the BRS, API, SQL, and test cases consistent.</li>
 <li><strong>What I would change.</strong> Ask receivables accountants how they match statements before modeling the current process.</li>
 <li><strong>Further learning.</strong> API and webhook security, QR and interbank payment standards in Vietnam, receivables accounting and electronic accounting vouchers, and ISO 20022.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> AI (Claude Code, Codex) generated the sample data, SQL queries, API specification, diagrams, and screen prototype from the specification. I chose the topic, approved the matching rules and the AI confidence threshold, and cross-checked the results.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Line chart of the default rate by approval rate, with the proposed cut-off marked"></div><div class="card-body"><p class="card-role">Data Analyst · personal project</p><h3>Consumer credit risk and loan approval cut-off</h3><p class="card-result">At a 75% approval rate, the default rate among approved applications is 4.60% versus 8.11% when approving all, on a test set of 92,221 applications.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a>
 <a class="card" href="../vay-tin-chap-so/index.html">
 <div class="card-thumb"><img src="../../../assets/img/vay-tin-chap-so/bpmn-l1-moi.png" loading="lazy" width="2400" height="1542" alt="BPMN diagram of the proposed lending process with changes marked"></div><div class="card-body"><p class="card-role">Business Analyst · personal project</p><h3>Digital unsecured lending</h3><p class="card-result">The specification includes a BRD with 22 functional requirements, 15 user stories in Jira, and 30 UAT test cases.</p><ul class="card-skills"><li>BPMN</li><li>Jira</li><li>Confluence</li></ul></div></a>
 <a class="card" href="../so-sanh-ngan-hang/index.html">
 <div class="card-thumb"><img src="../../../assets/img/so-sanh-ngan-hang/dashboard-web.png" loading="lazy" width="1440" height="2265" alt="Web dashboard comparing bank metrics with filters and charts by year"></div><div class="card-body"><p class="card-role">Financial analysis · personal project</p><h3>What drives MB&#x27;s ROE?</h3><p class="card-result">Decomposed ROE for 5 banks over 2021-2025 in Excel, recalculated it in SQL, and built a web dashboard with filters.</p><ul class="card-skills"><li>Excel</li><li>SQL (SQLite)</li><li>Web dashboard</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

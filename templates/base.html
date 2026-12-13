@@ -10,14 +10,14 @@
   <link rel="stylesheet" href="{{ stylesheet }}">
   {{ scripts }}
 </head>
-<body>
+<body class="{{ page_class }}">
   <a class="skip-link" href="#noi-dung">{{ skip }}</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="{{ home }}">{{ name }}</a>
       <nav class="site-nav" aria-label="{{ nav }}">
         <ul class="nav-links">
-          <li><a href="{{ home }}#du-an">{{ projects }}</a></li>
+          <li><a href="{{ home }}#du-an"{{ projects_current }}>{{ projects }}</a></li>
           {{ ai_nav }}
           <li><a href="{{ home }}#ky-nang">{{ skills_label }}</a></li>
           <li><a href="#lien-he">{{ contact }}</a></li>
@@ -28,12 +28,14 @@
   </header>
   <main id="noi-dung" tabindex="-1">
     {{ page }}
-    <section class="wrap contact" id="lien-he">
-      <h2>{{ contact }}</h2>
-      <p>{{ contact_text }}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="{{ cv }}" download>{{ cv_label }}</a>
-        <a class="btn btn-secondary" href="mailto:{{ email }}">{{ email }}</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>{{ contact }}</h2>
+        <p>{{ contact_text }}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="{{ cv }}" download>{{ cv_label }}</a>
+          <a class="btn btn-secondary" href="mailto:{{ email }}">{{ email }}</a>
+        </div>
       </div>
     </section>
   </main>

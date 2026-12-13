@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,37 +29,41 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Operations and data</h1>
-    <p class="lead">Process standardization, data reconciliation, and survey analysis</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Process standardization and data reconciliation · UpBase, undergraduate thesis</dd></div>
-      <div><dt>Period</dt><dd>09–12/2026</dd></div>
-      <div><dt>Scope</dt><dd>Livestream operations at UpBase and a survey for an undergraduate thesis</dd></div>
-      <div><dt>Tools</dt><dd>Lark Docs, Lark Base · PostgreSQL (read-only SQL) · SPSS</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Operations and data</h1>
+      <p class="lead">Process standardization, data reconciliation, and survey analysis</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Process standardization and data reconciliation · UpBase, undergraduate thesis</dd></div>
+        <div><dt>Period</dt><dd>09–12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Livestream operations at UpBase and a survey for an undergraduate thesis</dd></div>
+        <div><dt>Tools</dt><dd>Lark Docs, Lark Base · PostgreSQL (read-only SQL) · SPSS</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
 <p>Livestream hours had no common reconciliation cutoff, and figures differed across systems. I rewrote the procedure, reconciled data using read-only SQL, and conducted the thesis survey.</p>
-<p>The company has livestream studios in Hanoi and Ho Chi Minh City and works with more than 100 contractors. Brands book livestream hours each month. After each session, hours are reconciled with brands for billing and with contractors for payment.</p>
+<p>The company has livestream studios in Hanoi and Ho Chi Minh City and works with more than 100 contractors. Brands book livestream hours each month. After each session, the company reconciles hours with brands for billing and with contractors for payment.</p>
 <p>The scheduling documentation still described old rules, and each party finalized its figures differently.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Approach</h2>
 <p><strong>1. Documenting the live workflow.</strong> Recorded how the system worked on a reference date and documented 5 subprocesses in a shared index. Added acceptance and month-end reconciliation checkpoints involving 6 parties. Accounting agreed to the changes before publication.</p>
 <p><strong>2. Reconciling 3 sources with read-only SQL.</strong> Compared schedules, reporting tables, and session counts from the platform. Identified discrepancies from reports that could be backfilled only once or from additional sessions that had yet to be recorded. Reported progress by region so managers could follow up with the relevant teams.</p>
 <p><strong>3. Classifying feedback.</strong> Grouped feedback into system issues, missing rules, and user errors. Documented exceptions such as overnight shifts as proposals supported by evidence.</p>
-<p><strong>4. Automating the bulletin with AI assistance.</strong> Compared each item with the manually prepared version. Included only items with agreed definitions.</p>
+<p><strong>4. Automating the bulletin.</strong> Compared each item with the manually prepared version. Included only items with agreed definitions.</p>
 <p><strong>5. Thesis survey.</strong> Examined which factors influence operations staff&#x27;s intention to use a new system. Of 151 responses received, 123 met preset criteria. Used SPSS for EFA (exploratory factor analysis) and multiple regression under UTAUT (Unified Theory of Acceptance and Use of Technology). The model covered 4 factors: performance expectancy, effort expectancy, social influence, and facilitating conditions.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools to help run read-only queries, draft responses, write the bulletin code and redraw the images. I classified the issues, checked the results and proposed rules.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">6</p><p class="figure-label">Parties in month-end reconciliation</p></div><div class="figure-cell"><p class="figure-number">3</p><p class="figure-label">Sources reconciled with SQL</p></div><div class="figure-cell"><p class="figure-number">123</p><p class="figure-label">Valid survey responses</p></div></div><ul>
@@ -76,28 +80,31 @@
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
 <li><strong>Limits.</strong> Using one questionnaire as the data source may introduce bias.</li>
-<li><strong>Lesson.</strong> Documentation needs to reflect how the system worked on a defined date. Recording data sources and synchronization direction helps explain discrepancies.</li>
+<li><strong>What I learned.</strong> Documentation needs to reflect how the system worked on a defined date. Recording the source tables and synchronization direction helps explain discrepancies.</li>
 <li><strong>What I would change.</strong> Combine questionnaire responses with actual system usage data to reduce single-source bias.</li>
 <li><strong>Further learning.</strong> Advanced SQL and data modeling.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> AI helped run read-only queries, draft responses, write code for the bulletin, and redraw images. I classified the issues, checked the results, and proposed rules.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../mua-hang-cong-no/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../mua-hang-cong-no/index.html">
 <div class="card-thumb"><img src="../../../assets/img/mua-hang-cong-no/chuoi-duyet.png" loading="lazy" width="2400" height="1500" alt="Multilevel approval diagram from planning to payment"></div><div class="card-body"><p class="card-role">Business Analyst · UpBase</p><h3>Purchasing and accounts payable</h3><p class="card-result">Identified about 10 discrepancies between documentation and the existing system before development, including possible double-counting of payables that could trigger false credit limit alerts.</p><ul class="card-skills"><li>Lark Base</li><li>Lark Docs, Sheets</li><li>Lark Whiteboard</li><li>HTML wireframe</li></ul></div></a>
 <a class="card" href="../campaign-hub/index.html">
-<div class="card-thumb"><img src="../../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Diagram of the shared application for tracking progress with role-based access"></div><div class="card-body"><p class="card-role">Product Owner and BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">The application was ready for a pilot with 4 brands and was handed over.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Claude Code, Codex</li></ul></div></a>
+<div class="card-thumb"><img src="../../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Diagram of the shared application for tracking progress with role-based access"></div><div class="card-body"><p class="card-role">Product Owner and BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">The application was ready for a pilot with 4 brands and was handed over.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Change control</li></ul></div></a>
 <a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Line chart of the default rate by approval rate, with the proposed cut-off marked"></div><div class="card-body"><p class="card-role">Data Analyst · personal project</p><h3>Consumer credit risk and loan approval cut-off</h3><p class="card-result">At a 75% approval rate, the default rate among approved applications is 4.60% versus 8.11% when approving all, on a test set of 92,221 applications.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

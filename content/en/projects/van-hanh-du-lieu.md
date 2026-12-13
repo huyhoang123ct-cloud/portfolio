@@ -11,7 +11,7 @@ scope: Livestream operations at UpBase and a survey for an undergraduate thesis
 result: Livestream procedure v3.0, issued in 10/2026, established month-end reconciliation among 6 parties.
 tools: Lark Docs, Lark Base | PostgreSQL (read-only SQL) | SPSS
 downloads:
-ai: AI helped run read-only queries, draft responses, write code for the bulletin, and redraw images. I classified the issues, checked the results, and proposed rules.
+ai: I used AI tools to help run read-only queries, draft responses, write the bulletin code and redraw the images. I classified the issues, checked the results and proposed rules.
 card_role: Digital transformation · Data operations (UpBase, internship and probation)
 thumb: assets/img/van-hanh-du-lieu/doi-soat-6-ben.png
 thumb_alt: Diagram of the parties reconciling livestream hours and the two billing and payment paths
@@ -24,7 +24,7 @@ figures: 6=Parties in month-end reconciliation | 3=Sources reconciled with SQL |
 Livestream hours had no common reconciliation cutoff, and figures differed across systems.
 I rewrote the procedure, reconciled data using read-only SQL, and conducted the thesis survey.
 
-The company has livestream studios in Hanoi and Ho Chi Minh City and works with more than 100 contractors. Brands book livestream hours each month. After each session, hours are reconciled with brands for billing and with contractors for payment.
+The company has livestream studios in Hanoi and Ho Chi Minh City and works with more than 100 contractors. Brands book livestream hours each month. After each session, the company reconciles hours with brands for billing and with contractors for payment.
 
 The scheduling documentation still described old rules, and each party finalized its figures differently.
 
@@ -36,7 +36,7 @@ The scheduling documentation still described old rules, and each party finalized
 
 **3. Classifying feedback.** Grouped feedback into system issues, missing rules, and user errors. Documented exceptions such as overnight shifts as proposals supported by evidence.
 
-**4. Automating the bulletin with AI assistance.** Compared each item with the manually prepared version. Included only items with agreed definitions.
+**4. Automating the bulletin.** Compared each item with the manually prepared version. Included only items with agreed definitions.
 
 **5. Thesis survey.** Examined which factors influence operations staff's intention to use a new system. Of 151 responses received, 123 met preset criteria. Used SPSS for EFA (exploratory factor analysis) and multiple regression under UTAUT (Unified Theory of Acceptance and Use of Technology). The model covered 4 factors: performance expectancy, effort expectancy, social influence, and facilitating conditions.
 
@@ -62,6 +62,6 @@ The scheduling documentation still described old rules, and each party finalized
 ## Limits and next steps
 
 - **Limits.** Using one questionnaire as the data source may introduce bias.
-- **Lesson.** Documentation needs to reflect how the system worked on a defined date. Recording data sources and synchronization direction helps explain discrepancies.
+- **What I learned.** Documentation needs to reflect how the system worked on a defined date. Recording the source tables and synchronization direction helps explain discrepancies.
 - **What I would change.** Combine questionnaire responses with actual system usage data to reduce single-source bias.
 - **Further learning.** Advanced SQL and data modeling.

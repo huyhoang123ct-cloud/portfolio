@@ -11,7 +11,7 @@ scope: Requirements specification before development of the purchasing system
 result: Identified about 10 discrepancies between documentation and the existing system before development, including possible double-counting of payables that could trigger false credit limit alerts.
 tools: Lark Base | Lark Docs, Sheets | Lark Whiteboard | HTML wireframe
 downloads:
-ai: AI (Claude Code, Codex) helped review documentation, draft the consolidated summary, build the wireframe, and redraw the images. I reviewed the sources and finalized the discrepancies and recommendations.
+ai: I used AI tools to help review the documents, write the consolidated summary, build the wireframe and redraw the images. I reviewed the sources and finalized the discrepancies and recommendations.
 card_role: Business Analyst · UpBase
 thumb: assets/img/mua-hang-cong-no/chuoi-duyet.png
 thumb_alt: Multilevel approval diagram from planning to payment
@@ -21,8 +21,8 @@ figures: 59=Features specified | about 10=Discrepancies and open items
 
 ## Problem
 
-Purchasing process documents had yet to be checked against live data before development.
-As Business Analyst, I reconciled the sources, wrote specifications, and designed the approval flow, permissions, and wireframe.
+Before development, the purchasing process documents still needed a check against live data.
+As the Business Analyst, I reconciled the sources, wrote the specifications, mapped the approval flow, defined permissions and drafted the wireframe.
 
 For outright purchases, the company carries the inventory and the payable. Each delivery increases the payable balance within a credit limit granted by the brand. The review covered whether the planning, ordering, and payment documentation was ready for development.
 
@@ -66,7 +66,7 @@ Figures are illustrative and use arbitrary units.
 
 ## Limits and next steps
 
-- **Limits.** The proposed order structure was submitted and remains unimplemented. The suspected balance issue still needs validation against the data. Evidence images are redrawings of internal documents.
-- **Lesson.** Document comments can contain business rules missing from process diagrams.
+- **Limits.** The proposed order structure was submitted but has not been implemented. The suspected balance issue still needs validation against the data. Evidence images are redrawings of internal documents.
+- **What I learned.** Document comments can contain business rules missing from process diagrams.
 - **What I would change.** Validate the finding against the data and finalize the purchase order structure before detailing the screens.
 - **Further learning.** Accounts payable accounting and cost-of-goods reconciliation.

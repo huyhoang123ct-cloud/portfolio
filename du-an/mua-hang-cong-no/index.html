@@ -12,15 +12,15 @@
   <script src="../../assets/js/lightbox.js" defer></script>
   <script src="../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Dự án</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Làm việc với AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Dự án</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">Cách làm việc</a></li>
           <li><a href="../../index.html#ky-nang">Kỹ năng</a></li>
           <li><a href="#lien-he">Liên hệ</a></li>
         </ul>
@@ -29,37 +29,41 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Mua hàng – công nợ</h1>
-    <p class="lead">Rà soát đặc tả mua hàng có hạn mức tín dụng và duyệt nhiều cấp</p>
-    <dl class="project-facts">
-      <div><dt>Vai trò</dt><dd>Business Analyst · UpBase</dd></div>
-      <div><dt>Thời gian</dt><dd>11/2026</dd></div>
-      <div><dt>Phạm vi</dt><dd>Giai đoạn đặc tả, trước khi xây hệ thống mua hàng</dd></div>
-      <div><dt>Công cụ</dt><dd>Lark Base · Lark Docs, Sheets · Lark Whiteboard · Wireframe HTML</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Mua hàng – công nợ</h1>
+      <p class="lead">Rà soát đặc tả mua hàng có hạn mức tín dụng và duyệt nhiều cấp</p>
+      <dl class="project-facts">
+        <div><dt>Vai trò</dt><dd>Business Analyst · UpBase</dd></div>
+        <div><dt>Thời gian</dt><dd>11/2026</dd></div>
+        <div><dt>Phạm vi</dt><dd>Giai đoạn đặc tả, trước khi xây hệ thống mua hàng</dd></div>
+        <div><dt>Công cụ</dt><dd>Lark Base · Lark Docs, Sheets · Lark Whiteboard · Wireframe HTML</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Mục lục">
-    <h2>Mục lục</h2>
-    <ul><li><a href="#bai-toan">Bài toán</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Mục lục">
+      <h2>Mục lục</h2>
+      <ul><li><a href="#bai-toan">Bài toán</a></li>
 <li><a href="#cach-lam">Cách làm</a></li>
 <li><a href="#ket-qua">Kết quả</a></li>
 <li><a href="#bang-chung">Bằng chứng</a></li>
 <li><a href="#gioi-han">Giới hạn và hướng học tiếp</a></li>
 <li><a href="#du-an-lien-quan">Dự án liên quan</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
-<p>Tài liệu quy trình mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây hệ thống. Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.</p>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
+<p>Trước khi xây hệ thống, cần đối chiếu tài liệu quy trình mua hàng với dữ liệu thật. Tôi làm Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.</p>
 <p>Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ, trong giới hạn hạn mức do thương hiệu (brand) cấp. Nhiệm vụ là kiểm tra tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán đã đủ để xây hay chưa.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Cách làm</h2>
 <p><strong>1. Đọc hết nguồn trước khi kết luận.</strong> Đọc ba tài liệu gốc, bình luận và năm sơ đồ liên kết, rồi so với cấu trúc dữ liệu thật bằng quyền chỉ đọc. Tài liệu tổng hợp ghi trạng thái đọc của từng nguồn.</p>
 <p><strong>2. Ghi rõ nghi vấn dư nợ.</strong> Mỗi dòng mặt hàng lưu giá trị của cả đơn, nên cộng theo dòng thì dư nợ bị tính lặp. Phát hiện và báo cáo nghi vấn này, kèm đề xuất tách đầu phiếu khỏi dòng hàng.</p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Cách lưu</th><th scope="col">Đơn</th><th scope="col">Dòng hàng</th><th scope="col" class="numeric">Dư nợ tính ra</th></tr></thead><tbody><tr><td>Hiện tại</td><td>1 đơn, giá trị 100</td><td>3 dòng, mỗi dòng ghi 100</td><td class="numeric">300</td></tr><tr><td>Đề xuất</td><td>Đầu phiếu ghi 100</td><td>3 dòng: 40, 35, 25</td><td class="numeric">100</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table><thead><tr><th scope="col">Cách lưu</th><th scope="col">Đơn</th><th scope="col">Dòng hàng</th><th scope="col" class="numeric">Dư nợ tính ra</th></tr></thead><tbody><tr><td>Hiện tại</td><td>1 đơn, giá trị 100</td><td>3 dòng, mỗi dòng ghi 100</td><td class="numeric">300</td></tr><tr><td>Đề xuất</td><td>Đầu phiếu ghi 100</td><td>3 dòng: 40, 35, 25</td><td class="numeric">100</td></tr></tbody></table></div>
 <p>Số minh hoạ, đơn vị tùy ý.</p>
 <p><strong>3. Đề xuất đổi thứ tự kiểm soát.</strong> Dựa trên bình luận của bộ phận tài chính, đề xuất kiểm hạn mức và tồn kho trước khi đặt hàng, sau đó đối chiếu giá vốn theo hoá đơn.</p>
 <p><strong>4. Đặc tả và phác thảo màn hình.</strong> Đặc tả 59 tính năng, chuỗi duyệt nhiều cấp và quyền của từng vai trò. Mỗi lần từ chối phải trả phiếu kèm lý do. Yêu cầu tạo đơn gửi lại nhiều lần vẫn chỉ tạo một đơn. Wireframe chia 8 khu, chỉnh qua nhiều vòng góp ý.</p>
+<p class="ai-note"><strong>Công cụ AI.</strong> Bản tổng hợp, wireframe và hình vẽ lại làm với sự hỗ trợ của công cụ AI, cả khi đọc tài liệu. Tôi rà soát nguồn, chốt các điểm lệch và đề xuất.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Kết quả</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">59</p><p class="figure-label">Tính năng được đặc tả</p></div><div class="figure-cell"><p class="figure-number">khoảng 10</p><p class="figure-label">Điểm lệch và việc còn mở</p></div></div><ul>
@@ -74,29 +78,32 @@
 </section>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Giới hạn và hướng học tiếp</h2>
 <ul>
-<li><strong>Giới hạn.</strong> Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai; nghi vấn dư nợ cần được xác nhận trên dữ liệu. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.</li>
-<li><strong>Bài học.</strong> Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.</li>
+<li><strong>Giới hạn.</strong> Đề xuất sửa cấu trúc đơn mua đã trình nhưng chưa triển khai. Cần kiểm tra dữ liệu để xác nhận nghi vấn dư nợ. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.</li>
+<li><strong>Điều tôi học được.</strong> Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.</li>
 <li><strong>Sẽ làm khác.</strong> Xác nhận nghi vấn trên dữ liệu và chốt cấu trúc đơn mua trước khi viết chi tiết màn hình.</li>
 <li><strong>Cần học thêm.</strong> Kế toán công nợ và đối chiếu giá vốn.</li>
-</ul><aside class="ai-note"><strong>Vai trò của AI.</strong> AI (Claude Code, Codex) hỗ trợ đọc tài liệu, soạn bản tổng hợp, dựng wireframe và vẽ lại hình; tôi rà soát nguồn, chốt các điểm lệch và đề xuất.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Dự án liên quan</h2>
-    <div class="card-grid"><a class="card" href="../campaign-hub/index.html">
-<div class="card-thumb"><img src="../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Bản vẽ ứng dụng chung theo dõi tiến độ, có quyền xem theo vai trò"></div><div class="card-body"><p class="card-role">Product Owner kiêm BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">Ứng dụng sẵn sàng thí điểm với 4 thương hiệu và đã bàn giao.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Claude Code, Codex</li></ul></div></a>
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Dự án liên quan</h2>
+      <div class="card-grid"><a class="card" href="../campaign-hub/index.html">
+<div class="card-thumb"><img src="../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Bản vẽ ứng dụng chung theo dõi tiến độ, có quyền xem theo vai trò"></div><div class="card-body"><p class="card-role">Product Owner kiêm BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">Ứng dụng sẵn sàng thí điểm với 4 thương hiệu và đã bàn giao.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Kiểm soát thay đổi</li></ul></div></a>
 <a class="card" href="../van-hanh-du-lieu/index.html">
 <div class="card-thumb"><img src="../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png" loading="lazy" width="2400" height="1500" alt="Sơ đồ các bên tham gia đối soát số giờ livestream và hai nhánh thanh toán"></div><div class="card-body"><p class="card-role">Chuyển đổi số · Vận hành dữ liệu (UpBase, thực tập và thử việc)</p><h3>Vận hành và dữ liệu</h3><p class="card-result">Quy trình livestream v3.0 ban hành 10/2026 có bước đối soát cuối tháng giữa 6 bên.</p><ul class="card-skills"><li>Lark Docs, Base</li><li>PostgreSQL (SQL chỉ đọc)</li><li>SPSS</li></ul></div></a>
 <a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Đường tỷ lệ nợ xấu theo mức duyệt, đánh dấu ngưỡng được đề xuất"></div><div class="card-body"><p class="card-role">Data Analyst · dự án cá nhân</p><h3>Rủi ro tín dụng tiêu dùng và ngưỡng duyệt vay</h3><p class="card-result">Duyệt 75% hồ sơ cho tỷ lệ nợ xấu nhóm được duyệt là 4,60%, so với 8,11% khi duyệt tất cả, trên tập kiểm tra 92.221 hồ sơ.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Liên hệ</h2>
-      <p>Tôi đang tìm vị trí Business Analyst hoặc Data Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Liên hệ</h2>
+        <p>Tôi đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi muốn học từ công việc thật và góp phần vào việc của nhóm. Rất mong được trao đổi thêm về các dự án trên.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

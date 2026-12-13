@@ -11,7 +11,7 @@ scope: Giai đoạn đặc tả, trước khi xây hệ thống mua hàng
 result: Xác định khoảng 10 điểm lệch giữa tài liệu và hệ thống trước khi xây, gồm nghi vấn dư nợ bị cộng lặp có thể làm cảnh báo vượt hạn mức bật sai.
 tools: Lark Base | Lark Docs, Sheets | Lark Whiteboard | Wireframe HTML
 downloads:
-ai: AI (Claude Code, Codex) hỗ trợ đọc tài liệu, soạn bản tổng hợp, dựng wireframe và vẽ lại hình; tôi rà soát nguồn, chốt các điểm lệch và đề xuất.
+ai: Bản tổng hợp, wireframe và hình vẽ lại làm với sự hỗ trợ của công cụ AI, cả khi đọc tài liệu. Tôi rà soát nguồn, chốt các điểm lệch và đề xuất.
 card_role: Business Analyst · UpBase
 thumb: assets/img/mua-hang-cong-no/chuoi-duyet.png
 thumb_alt: Sơ đồ duyệt nhiều cấp từ lập kế hoạch đến thanh toán
@@ -21,8 +21,8 @@ figures: 59=Tính năng được đặc tả | khoảng 10=Điểm lệch và vi
 
 ## Bài toán
 
-Tài liệu quy trình mua hàng và dữ liệu thật chưa được đối chiếu trước khi xây hệ thống.
-Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.
+Trước khi xây hệ thống, cần đối chiếu tài liệu quy trình mua hàng với dữ liệu thật.
+Tôi làm Business Analyst: đối chiếu nguồn, viết đặc tả, chuỗi duyệt, phân quyền và wireframe.
 
 Với hàng mua đứt, công ty chịu tồn kho và công nợ. Mỗi đợt nhập làm tăng dư nợ, trong giới hạn hạn mức do thương hiệu (brand) cấp. Nhiệm vụ là kiểm tra tài liệu của ba giai đoạn lập kế hoạch, đặt hàng và thanh toán đã đủ để xây hay chưa.
 
@@ -66,7 +66,7 @@ Số minh hoạ, đơn vị tùy ý.
 
 ## Giới hạn và hướng học tiếp
 
-- **Giới hạn.** Đề xuất sửa cấu trúc đơn mua đã trình, chưa triển khai; nghi vấn dư nợ cần được xác nhận trên dữ liệu. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.
-- **Bài học.** Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.
+- **Giới hạn.** Đề xuất sửa cấu trúc đơn mua đã trình nhưng chưa triển khai. Cần kiểm tra dữ liệu để xác nhận nghi vấn dư nợ. Hình trên trang là bản vẽ lại; tài liệu gốc là nội bộ.
+- **Điều tôi học được.** Bình luận trong tài liệu có thể chứa quy tắc nghiệp vụ còn thiếu trong sơ đồ.
 - **Sẽ làm khác.** Xác nhận nghi vấn trên dữ liệu và chốt cấu trúc đơn mua trước khi viết chi tiết màn hình.
 - **Cần học thêm.** Kế toán công nợ và đối chiếu giá vốn.

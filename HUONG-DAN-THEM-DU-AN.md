@@ -19,12 +19,12 @@ Mỗi khóa có một dòng dạng `khóa: giá trị` giữa hai dòng `---`. D
 | `group` | Tùy chọn | `ngan-hang` hoặc `fintech` vào nhóm Ngân hàng và fintech. `upbase` vào nhóm Công việc tại UpBase và là mặc định. |
 | `role`, `period`, `scope` | Bắt buộc | Vai trò, thời gian và phạm vi. |
 | `org`, `tools` | Tùy chọn | Đơn vị được phép công khai và các công cụ đã dùng. Mỗi công cụ ngăn bằng `\|`. |
-| `ai` | Bắt buộc | Phần AI hỗ trợ và phần bạn tự quyết. Hiện cuối mục Giới hạn. |
+| `ai` | Bắt buộc | Phần AI hỗ trợ và phần bạn tự quyết. Hiện ở cuối mục Cách làm với nhãn “Công cụ AI.” hoặc “AI tools.”. |
 | `result` | Bắt buộc | Một câu kết quả có số cho thẻ. Có thể in đậm số chính. |
 | `card_role` | Bắt buộc | Vai trò trên thẻ, ví dụ `Data Analyst · dự án cá nhân`. |
 | `thumb`, `thumb_alt` | Bắt buộc | Đường dẫn một ảnh bằng chứng sẵn có và mô tả cụ thể của ảnh. |
 | `skills` | Tùy chọn | Tối đa bốn kỹ năng ngăn bằng `\|`, ví dụ `SQL \| Power BI \| Python`. |
-| `figures` | Bắt buộc | Hai hoặc ba mục dạng `số=nhãn`. Dùng số có trong kết quả dự án. |
+| `figures` | Bắt buộc | Hai hoặc ba mục dạng `số=nhãn`. Dùng số có trong kết quả dự án. Đặt `~` trước số để hiển thị theo kiểu số so sánh, ví dụ `~8,11%=Nợ xấu khi duyệt tất cả`. |
 | `downloads` | Tùy chọn | Các mục dạng `Nhãn=đường/dẫn/file` trong Bằng chứng. Tệp `.html` mở ở tab mới. Các tệp khác được tải xuống. |
 | `hidden` | Tùy chọn | `true` bỏ qua dự án khi dựng. Chỉ dùng cho dự án ngoài danh sách trang khoá. |
 | `cover`, `cover_alt`, `tag`, `tag_style` | Tùy chọn | Khóa cũ, build bỏ qua. |
@@ -43,7 +43,7 @@ Mỗi khóa có một dòng dạng `khóa: giá trị` giữa hai dòng `---`. D
 Viết năm tiêu đề đầu bằng `##`, đúng tên và thứ tự. Build tự tạo mục cuối, ưu tiên dự án cùng nhóm rồi xếp theo `order`. Dùng `###` cho tiêu đề con. Khi chuyển bài cũ, gộp thông tin còn cần từ Tóm tắt vào Bài toán và giữ các sự kiện, số liệu gốc.
 
 - Nêu nguồn dữ liệu và vai trò ở Bài toán. Đánh số các bước ở Cách làm. Build chèn các số lớn từ `figures` vào đầu Kết quả.
-- Giữ 2–6 ý trong Giới hạn và hướng học tiếp. Nêu giới hạn cụ thể, bài học và việc cần tìm hiểu thêm.
+- Giữ 2–6 ý trong Giới hạn và hướng học tiếp. Bắt đầu đúng một ý bằng `**Điều tôi học được.**` ở bản VI hoặc `**What I learned.**` ở bản EN.
 - Thân bài tối đa 650 chữ ở bản VI và 750 từ ở bản EN. Chú thích ảnh tính vào giới hạn. Build bỏ qua bảng và khối mã nằm trong Bằng chứng khi đếm.
 - Dùng dòng trống để ngăn các đoạn. Viết liên kết bằng `[nhãn](đường/dẫn)` và mã hóa khoảng trắng trong địa chỉ thành `%20`.
 
@@ -72,7 +72,9 @@ Hai ảnh trước/sau đều tính vào số ảnh hiện sẵn. Bản EN dùng
 stats: 77,3%=Giao dịch khớp tự động trên mẫu=doi-soat-qr | 59=Tính năng được đặc tả=mua-hang-cong-no | 266=Đầu việc được chuẩn hóa=campaign-hub
 ```
 
-`stats` có đúng ba mục `số=nhãn=slug`. Build dùng slug tìm tên và liên kết của dự án theo ngôn ngữ hiện tại. `ai_title`, `ai_lead`, `ai_items` và `ai_result` điền phần Làm việc với AI. `ai_items` có bốn mục dạng `Nhãn=Mô tả`.
+`stats` có đúng ba mục `số=nhãn=slug`. Build dùng slug tìm tên và liên kết của dự án theo ngôn ngữ hiện tại. Phần Cách tôi làm việc dùng `ai_title` và 3–4 mục `Nhãn=Mô tả` trong `ai_items`. Có thể bỏ trống hoặc bỏ qua `ai_lead` và `ai_result`.
+
+`highlights` có đúng ba mục `câu có số=slug`, hiện thành ba dòng nổi bật dưới dòng học vấn ở phần mở đầu, kèm liên kết tới dự án. Chọn kết quả khác với ba số trong `stats` và chỉ dùng số đã có trên trang dự án.
 
 ## Kiểm đường dẫn khoá
 
@@ -90,8 +92,12 @@ Có thể dựng thử từ bốn bản chép trong `.tam` bằng `python build.
 | Slug trùng hoặc sai, `order` sai, `group` sai, thiếu bản EN | So lại tên file, metadata và bản dịch. |
 | Tiêu đề cũ, thiếu mục, sai thứ tự hoặc có mục lặp | Dùng năm tiêu đề trong bảng. Để build tự sinh mục Dự án liên quan. |
 | Mục Giới hạn cần 2–6 ý | Viết 2–6 mục danh sách. |
+| Mục Giới hạn cần đúng một ý bắt đầu bằng nhãn bài học | Dùng một lần nhãn in đậm `**Điều tôi học được.**` hoặc `**What I learned.**` ở đầu mục danh sách. |
+| Có từ về công cụ AI ngoài mục quy định | Ghi phần công cụ hỗ trợ trong khóa `ai` của dự án. Các cụm chỉ tính năng được chấp nhận theo `AI_PRODUCT_PHRASES` trong `build.py`. Trên trang chủ, build kiểm `lead`, `contact_text` và `stats`. |
+| Có từ giọng chuyên gia | Dùng động từ cụ thể để mô tả việc đã làm, ví dụ “đối chiếu” hoặc “đề xuất”. |
 | `figures` sai định dạng hoặc sai số mục | Dùng 2–3 mục `số=nhãn`. |
 | `stats` sai định dạng, sai số mục hoặc không tìm thấy slug | Dùng đúng 3 mục `số=nhãn=slug` với slug dự án đã có. |
+| `ai_items` sai định dạng hoặc sai số mục | Dùng 3–4 mục `Nhãn=Mô tả`. |
 | `skills` quá 4 mục, `result` thiếu số | Rút danh sách kỹ năng và ghi một câu kết quả có số. |
 | Mục Bằng chứng thiếu hoặc thừa ảnh hiện sẵn | Giữ 3–4 ảnh, chuyển phần còn lại vào `:::xem-them`. |
 | Chú thích ảnh sai | Bỏ ngôi “Tôi”, rút còn tối đa 140 ký tự và dùng tiền tố đúng cho ảnh trước/sau. |
@@ -158,5 +164,6 @@ GROUP BY nguon;
 
 ## Giới hạn và hướng học tiếp
 - Kết quả dựa trên hai bảng minh họa, chưa kiểm thử trên dữ liệu vận hành.
+- **Điều tôi học được.** Dùng cùng mốc ghi nhận giúp so hai nguồn chính xác hơn.
 - Tìm hiểu cách xử lý giao dịch đến muộn trước khi thử trên dữ liệu vận hành.
 ````

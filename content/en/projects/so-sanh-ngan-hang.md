@@ -11,7 +11,7 @@ scope: Personal analysis exercise using publicly available audited financial sta
 result: Decomposed ROE for 5 banks over 2021-2025 in Excel, recalculated it in SQL, and built a web dashboard with filters.
 tools: Excel (formulas, charts) | SQL (SQLite) | Web dashboard (Chart.js) | Python | Consolidated financial statements
 downloads: Memo (Word)=files/so-sanh-ngan-hang/memo.docx | Open web dashboard=files/so-sanh-ngan-hang/dashboard/index.html
-ai: Claude and Codex helped read reports, write code, and draft content. I set the calculation conventions, cross-checked each figure, and interpreted the results.
+ai: I used AI tools to help read reports, write code and draft content. I set the calculation conventions, cross-checked each figure and interpreted the results.
 card_role: Financial analysis · personal project
 thumb: assets/img/so-sanh-ngan-hang/dashboard-web.png
 thumb_alt: Web dashboard comparing bank metrics with filters and charts by year
@@ -53,7 +53,7 @@ The aim was to practice reading bank financial statements. The analysis uses pub
 - **Metrics to monitor.** In 2025, MB's loans increased by 39.6% and customer deposits by 29.0%. Nonperforming loan coverage fell from 268% in 2021 to 94% in 2025. The 2025 CAR also warrants monitoring. The metrics use MB's consolidated figures, excluding MBV.
 - **Deliverables.** An Excel workbook with 5 sheets, annotated SQL, a web dashboard, a 2-page memo, a source register, and a reconciliation table.
 
-Sources include 2021-2025 audited consolidated financial statements for 5 banks and annual reports for CAR. The ratios were calculated for this exercise.
+Sources include 2021-2025 audited consolidated financial statements for 5 banks and annual reports for CAR. I calculated the ratios for this exercise.
 
 ## Evidence
 
@@ -95,6 +95,6 @@ FROM v_binh_quan;
 ## Limits and next steps
 
 - **Limits.** A risk assessment would require additional information on each bank's loan mix and strategy.
-- **Lesson.** Comparisons require consistent formulas and reporting scope. Retaining originally reported and restated figures supports traceability.
+- **What I learned.** Comparisons require consistent formulas and reporting scope. Keeping both the originally reported and restated figures makes them easier to trace.
 - **What I would change.** Add asset quality by loan classification and loan portfolio mix before interpreting provision expenses.
 - **Further learning.** Basel capital standards, CAR interpretation, financial statement notes, and Power BI dashboard development.

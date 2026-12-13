@@ -1,23 +1,33 @@
-<section class="wrap hero">
-  <p class="eyebrow">{{ eyebrow }}</p>
-  <h1>{{ name }}</h1>
-  <p class="lead">{{ lead }}</p>
-  <div class="actions"><a class="btn btn-primary" href="{{ cv }}" download>{{ cv_label }}</a></div>
-  <p class="facts">{{ facts }}</p>
-  {{ stats }}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ eyebrow }}</p>
+    <h1>{{ name }}</h1>
+    <p class="lead">{{ lead }}</p>
+    <div class="actions"><a class="btn btn-primary" href="{{ cv }}" download>{{ cv_label }}</a></div>
+    <p class="facts">{{ facts }}</p>
+    {{ highlights }}
+  </div>
 </section>
 
-<section class="wrap block" id="du-an">
-  <div class="section-heading">
-    <h2>{{ projects_title }}</h2>
-    <p>{{ projects_note }}</p>
+<section class="block home-stats" aria-label="{{ stats_label }}">
+  <div class="wrap">{{ stats }}</div>
+</section>
+
+<section class="block" id="du-an">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2>{{ projects_title }}</h2>
+      <p>{{ projects_note }}</p>
+    </div>
+    {{ groups }}
   </div>
-  {{ groups }}
 </section>
 
 {{ ai_section }}
 
-<section class="wrap block skills" id="ky-nang">
-  <h2>{{ skills_label }}</h2>
-  <div class="skill-grid">{{ skills }}</div>
+<section class="block skills" id="ky-nang">
+  <div class="wrap">
+    <h2>{{ skills_label }}</h2>
+    <div class="skill-grid">{{ skills }}</div>
+  </div>
 </section>

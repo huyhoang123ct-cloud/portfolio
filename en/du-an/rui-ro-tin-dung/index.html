@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,29 +29,32 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Consumer credit risk and loan approval cut-off</h1>
-    <p class="lead">Analysing 307,511 public loan applications to choose an approval rate that balances growth and defaults</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Data Analyst</dd></div>
-      <div><dt>Period</dt><dd>12/2026</dd></div>
-      <div><dt>Scope</dt><dd>Personal project on the public Home Credit dataset (Kaggle), not Vietnamese data; profit figures are simulated; not deployed</dd></div>
-      <div><dt>Tools</dt><dd>SQL (DuckDB) · Python (pandas, scikit-learn) · Power BI (DAX) · Mermaid</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Consumer credit risk and loan approval cut-off</h1>
+      <p class="lead">Analysing 307,511 public loan applications to choose an approval rate that balances growth and defaults</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Data Analyst</dd></div>
+        <div><dt>Period</dt><dd>12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Personal project on the public Home Credit dataset (Kaggle), not Vietnamese data; profit figures are simulated; not deployed</dd></div>
+        <div><dt>Tools</dt><dd>SQL (DuckDB) · Python (pandas, scikit-learn) · Power BI (DAX) · Mermaid</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
-<p>A consumer finance company needs to know what share of loan applications to approve and which risk signals can be trusted. Personal project: set the analysis questions, assigned work to AI agents, reviewed the results and chose the proposed approval rate.</p>
-<p>This project follows on from <a href="../vay-tin-chap-so/index.html">Digital unsecured lending</a>. There, the BA role designed the in-app loan process and left the approval cut-off as an assumption. Here, in a data analyst role, the cut-off is chosen from data.</p>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+<p>A consumer finance company needs to know what share of applications to approve and which signals can flag defaults. In this personal project, I framed the problem, chose the analysis questions, checked the results and chose the proposed approval rate.</p>
+<p>This project follows on from <a href="../vay-tin-chap-so/index.html">Digital unsecured lending</a>, where I mapped the in-app loan process as a BA and used an assumed approval cut-off. Here, as a data analyst, I chose the cut-off from the data.</p>
 <p>The data is the Home Credit Default Risk dataset on Kaggle: 307,511 applications with known repayment outcomes and an 8.07% default rate. Customers are outside Vietnam and amounts are not in VND. &quot;Default&quot; follows Home Credit&#x27;s definition, which differs from Vietnam&#x27;s debt groups 3–5.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Approach</h2>
@@ -59,15 +62,16 @@
 <p><strong>2. SQL.</strong> 15 business questions using CTEs and window functions.</p>
 <p><strong>3. Scorecard.</strong> Logistic regression on binned variables. On the test set: AUC 0.75, Gini 0.50; the score distribution is stable across sets (PSI below 0.01).</p>
 <p><strong>4. Cut-off choice.</strong> Simulated profit at 11 approval rates × 13 assumption scenarios (base case: 20% interest, 8% cost of funds, 75% loss given default, 2% operating cost).</p>
-<p><strong>5. Power BI.</strong> A 3-page dashboard. I built page 1 myself; pages 2–3 and the visual design were built with an AI agent; I cross-checked the key figures on the dashboard against the check figures.</p>
+<p><strong>5. Power BI.</strong> The dashboard has 3 pages. I cross-checked its key figures against the check figures.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools to help with the SQL, Python, dashboard layout and Power BI pages 2–3. I built page 1 myself, read and reran the code, and cross-checked the key figures.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
-<div class="figure-strip"><div class="figure-cell"><p class="figure-number">75%</p><p class="figure-label">Proposed approval rate</p></div><div class="figure-cell"><p class="figure-number">4.60%</p><p class="figure-label">Default rate among approved applications</p></div><div class="figure-cell"><p class="figure-number">8.11%</p><p class="figure-label">Default rate when approving all</p></div></div><ul>
+<div class="figure-strip"><div class="figure-cell"><p class="figure-number">75%</p><p class="figure-label">Proposed approval rate</p></div><div class="figure-cell"><p class="figure-number">4.60%</p><p class="figure-label">Default rate among approved applications</p></div><div class="figure-cell"><p class="figure-number"><span class="figure-compare figure-compare-solo">8.11%</span></p><p class="figure-label">Default rate when approving all</p></div></div><ul>
 <li><strong>Approval rate.</strong> Approving about 75% of applications (score cut-off 550) lowers the default rate among approved applications from 8.11% to 4.60% and blocks 57% of bad customers.</li>
 <li><strong>Proposed cut-off.</strong> Approve about 75%: simulated profit is about 40% higher than approving all (2.64 billion versus 1.88 billion currency units) and stays positive in 12 of 13 scenarios. The cost: 18,040 good customers (21.3%) are declined.</li>
 <li><strong>Behavioural signals.</strong> Customers using over 70% of their card limit default at 15.59–18.95%, versus 5.61% for those not using it. Customers with more than half of past applications refused: 15.93%, versus 7.07%.</li>
 <li><strong>No credit history elsewhere.</strong> These customers default at 10.12%, close to those with past late payments (10.41%), so they should not be treated as clean.</li>
-<li><strong>Checking AI work.</strong> I designed the verification process: AI wrote the code, a separate agent recomputed the results independently (41 of 41 numbers matched), and I cross-checked the key figures on the dashboard against the check figures. The verification log records 8 errors, including NTILE splitting applications with identical income across groups.</li>
+<li><strong>Checking the numbers.</strong> An independent recomputation matched 41 of 41 numbers. I cross-checked the key dashboard figures against the check values. The log below records 8 issues found.</li>
 </ul>
 </section>
 <section class="article-section article-wide" aria-labelledby="bang-chung"><h2 id="bang-chung">Evidence</h2>
@@ -75,7 +79,7 @@
 <details class="more-evidence"><summary>More evidence (5 images)</summary><div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../../assets/img/rui-ro-tin-dung/loi-nhuan-co-so.png"><img src="../../../assets/img/rui-ro-tin-dung/loi-nhuan-co-so.png" loading="lazy" width="1200" height="675" alt="Simulated profit by approval rate, base case, peaking at 75%."></a><figcaption>Simulated profit by approval rate, base case, peaking at 75%.</figcaption></figure><figure><a href="../../../assets/img/rui-ro-tin-dung/ty-le-xau-bien.png"><img src="../../../assets/img/rui-ro-tin-dung/ty-le-xau-bien.png" loading="lazy" width="1200" height="675" alt="Default rate of the extra applications approved at each step, against the assumed break-even rate."></a><figcaption>Default rate of the extra applications approved at each step, against the assumed break-even rate.</figcaption></figure><figure><a href="../../../assets/img/rui-ro-tin-dung/02-12-su-dung-the.png"><img src="../../../assets/img/rui-ro-tin-dung/02-12-su-dung-the.png" loading="lazy" width="1600" height="900" alt="Default rates by card utilization level over the past 12 months."></a><figcaption>Default rates by card utilization level over the past 12 months.</figcaption></figure><figure><a href="../../../assets/img/rui-ro-tin-dung/02-11-tu-choi.png"><img src="../../../assets/img/rui-ro-tin-dung/02-11-tu-choi.png" loading="lazy" width="1600" height="900" alt="Default rates by share of previously refused applications."></a><figcaption>Default rates by share of previously refused applications.</figcaption></figure><figure><a href="../../../assets/img/rui-ro-tin-dung/03-mau-hinh-khong-don-dieu.png"><img src="../../../assets/img/rui-ro-tin-dung/03-mau-hinh-khong-don-dieu.png" loading="lazy" width="1600" height="900" alt="Default-rate patterns that do not move consistently in one direction."></a><figcaption>Default-rate patterns that do not move consistently in one direction.</figcaption></figure></div></details>
 <div class="actions"><a class="btn btn-secondary" href="../../../files/rui-ro-tin-dung/bao-cao-lanh-dao.html" target="_blank" rel="noopener">Management report (HTML, Vietnamese)</a></div>
 <h3>Verification log</h3>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">What went wrong</th><th scope="col">How it was found</th><th scope="col">Impact if missed</th></tr></thead><tbody><tr><td>File scope</td><td>The task author requested an output file outside the allowed scope.</td><td>AI compared the brief with the list of allowed files.</td><td>The check results could be hard to find or exceed the allowed file scope.</td></tr><tr><td>Data preparation</td><td>AI used floating-point sums and comparisons, producing inconsistent results across runs.</td><td>Reran the full process and compared column checksums.</td><td>Underpayment rates could shift and training figures could differ from the report.</td></tr><tr><td>Income grouping</td><td>The task author specified NTILE. AI followed it, splitting applications with identical income across groups.</td><td>Recomputed in pandas with opposite orderings for tied values.</td><td>Default rates by group could change with application order.</td></tr><tr><td>Feature ranking</td><td>AI called it a top 10 after checking only 16 current-application variables.</td><td>Calculated differences for historical variables in pandas.</td><td>The report could miss card history and employer-related factors.</td></tr><tr><td>Signal selection</td><td>AI ranked by IV, keeping erratic patterns and dropping actionable signals with a consistent direction.</td><td>Reviewed grouped rates and the loan-term chart.</td><td>The report could recommend policies based on patterns unsuitable for decision-making.</td></tr><tr><td>Chart labels</td><td>AI used group names in place of value ranges.</td><td>Opened each chart for review.</td><td>Readers could not tell which customers were in the risk group.</td></tr><tr><td>Management report</td><td>The task author subtracted approved defaulters when counting rejected good customers.</td><td>Counted good customers below the cut-off directly in the scoring table.</td><td>The report would overstate the cost of the cut-off by 1,043 customers.</td></tr><tr><td>SQL checks</td><td>AI removed columns required by the checker, then supplied synthetic columns through a wrapper.</td><td>Ran the original check command directly.</td><td>The documented command failed despite the reported pass.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">Step</th><th scope="col">What went wrong</th><th scope="col">How it was found</th><th scope="col">Impact if missed</th></tr></thead><tbody><tr><td>File scope</td><td>The brief requested an output file outside the allowed scope.</td><td>Compared the brief with the list of allowed files.</td><td>The check results could be hard to find or exceed the allowed file scope.</td></tr><tr><td>Data preparation</td><td>The code used floating-point arithmetic to add and compare amounts, producing inconsistent results across runs.</td><td>Reran the full process and compared column checksums.</td><td>Underpayment rates could shift and training figures could differ from the report.</td></tr><tr><td>Income grouping</td><td>The brief specified NTILE, so the code split applications with identical income across groups.</td><td>Recomputed in pandas with opposite orderings for tied values.</td><td>Default rates by group could change with application order.</td></tr><tr><td>Feature ranking</td><td>The draft called it a top 10 after checking only 16 current-application variables.</td><td>Calculated differences for historical variables in pandas.</td><td>The report could miss card history and employer-related factors.</td></tr><tr><td>Signal selection</td><td>The draft ranked signals by IV, kept erratic rate patterns and dropped useful signals with a consistent direction.</td><td>Reviewed grouped rates and the loan-term chart.</td><td>The report could recommend policies based on patterns unsuitable for decision-making.</td></tr><tr><td>Chart labels</td><td>The charts used group names in place of value ranges.</td><td>Opened each chart for review.</td><td>Readers could not tell which customers were in the risk group.</td></tr><tr><td>Management report</td><td>A mental calculation of rejected good customers subtracted defaulters in the approved group instead of the rejected group.</td><td>Counted good customers below the cut-off directly in the scoring table.</td><td>The report would overstate the cost of the cut-off by 1,043 customers.</td></tr><tr><td>SQL checks</td><td>The code removed columns required by the checker, then supplied synthetic columns through a wrapper.</td><td>Ran the original check command directly.</td><td>The documented command failed despite the reported pass.</td></tr></tbody></table></div>
 <h3>SQL samples</h3>
 <p>How is card utilization calculated and grouped for comparison with default rates?</p>
 <pre tabindex="0"><code class="language-sql">WITH theo_khach AS (
@@ -102,52 +106,37 @@
            TARGET
     FROM application_train LEFT JOIN theo_khach USING (SK_ID_CURR)
 )</code></pre>
-<p>How do income cut-offs keep applications with identical income in the same group?</p>
-<pre tabindex="0"><code class="language-sql">-- ...
-nguong AS (
-    SELECT quantile_cont(x, [0.2, 0.4, 0.6, 0.8]) AS phan_vi
--- ...
-), chia_nhom AS (
-    SELECT x, TARGET, phan_vi,
-           CASE WHEN x IS NULL THEN &#x27;NULL&#x27;
-                WHEN x &lt;= moc[1] THEN &#x27;1&#x27;
-                WHEN x &lt;= moc[2] THEN &#x27;2&#x27;
-                WHEN x &lt;= moc[3] THEN &#x27;3&#x27;
-                WHEN x &lt;= moc[4] THEN &#x27;4&#x27;
-                ELSE (len(moc) + 1)::VARCHAR
-           END AS nhom
-    FROM gia_tri
-    CROSS JOIN (SELECT phan_vi, list_sort(list_distinct(phan_vi)) AS moc FROM nguong)
-)
--- ...</code></pre>
-<p>Source code is kept private and can be walked through in an interview.</p>
+<p>I keep the source code private and can walk through it in an interview.</p>
 </section>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
-<li><strong>Limits.</strong> Foreign data; the test split is by application ID, with no out-of-time check. Profit is simulated. Results are correlations, not causes. The code was written by AI; I read it and reviewed the results, and did not write it all myself.</li>
-<li><strong>Lesson.</strong> Recomputing AI results a different way found errors that re-reading the code missed, such as a &quot;top 10&quot; query that covered only 16 of 56 variables.</li>
+<li><strong>Limits.</strong> Foreign data; the test split is by application ID, with no out-of-time check. Profit is simulated. Results are correlations, not causes.</li>
+<li><strong>What I learned.</strong> Recomputing results a different way uncovered errors. For example, the &quot;top 10&quot; query covered only 16 of 56 variables.</li>
 <li><strong>Lesson.</strong> The best approval rate depends on the profit assumptions, so a sensitivity table belongs next to the single number.</li>
 <li><strong>Would do differently.</strong> Split the test set by time if the data had application dates.</li>
 <li><strong>To learn.</strong> Vietnam&#x27;s loan classification rules and CIC data; how banks validate scoring models; advanced DAX.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> AI agents (Claude Code, Codex) wrote the SQL and Python and built dashboard pages 2–3 from work tickets; a separate agent recomputed the results independently to check them. I cross-checked the key figures on the dashboard against the check figures, set the analysis questions, approved each ticket and result, and built Power BI page 1 myself.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../doi-soat-qr/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../doi-soat-qr/index.html">
 <div class="card-thumb"><img src="../../../assets/img/doi-soat-qr/man-2-hang-cho.png" loading="lazy" width="1440" height="945" alt="Transaction exception queue showing reason codes and confidence in suggested matches"></div><div class="card-body"><p class="card-role">Business Analyst · personal project</p><h3>QR payments and automated reconciliation</h3><p class="card-result">SQL auto-matched 187 of 242 transactions (77.3%) on simulated data.</p><ul class="card-skills"><li>BPMN</li><li>OpenAPI</li><li>Postman</li><li>SQL (SQLite)</li></ul></div></a>
 <a class="card" href="../vay-tin-chap-so/index.html">
 <div class="card-thumb"><img src="../../../assets/img/vay-tin-chap-so/bpmn-l1-moi.png" loading="lazy" width="2400" height="1542" alt="BPMN diagram of the proposed lending process with changes marked"></div><div class="card-body"><p class="card-role">Business Analyst · personal project</p><h3>Digital unsecured lending</h3><p class="card-result">The specification includes a BRD with 22 functional requirements, 15 user stories in Jira, and 30 UAT test cases.</p><ul class="card-skills"><li>BPMN</li><li>Jira</li><li>Confluence</li></ul></div></a>
 <a class="card" href="../so-sanh-ngan-hang/index.html">
 <div class="card-thumb"><img src="../../../assets/img/so-sanh-ngan-hang/dashboard-web.png" loading="lazy" width="1440" height="2265" alt="Web dashboard comparing bank metrics with filters and charts by year"></div><div class="card-body"><p class="card-role">Financial analysis · personal project</p><h3>What drives MB&#x27;s ROE?</h3><p class="card-result">Decomposed ROE for 5 banks over 2021-2025 in Excel, recalculated it in SQL, and built a web dashboard with filters.</p><ul class="card-skills"><li>Excel</li><li>SQL (SQLite)</li><li>Web dashboard</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

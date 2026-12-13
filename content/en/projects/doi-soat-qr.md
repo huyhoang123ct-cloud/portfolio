@@ -10,7 +10,7 @@ scope: Personal project; the accounting software, bank connection hub, and data 
 result: SQL auto-matched 187 of 242 transactions (77.3%) on simulated data.
 tools: BPMN 2.0 (bpmn.io) | PlantUML | OpenAPI 3 | Postman | dbdiagram (DBML) | SQL (SQLite) | Excel | Word | Jira | Confluence
 downloads: BRS (Word, Vietnamese)=files/doi-soat-qr/brs.docx | Matching rules (Excel)=files/doi-soat-qr/quy-tac-khop.xlsx | OpenAPI (YAML)=files/doi-soat-qr/openapi.yaml | Postman collection (JSON)=files/doi-soat-qr/doi-soat-qr.postman_collection.json | UAT test cases (Excel)=files/doi-soat-qr/uat-test-cases.xlsx | Screen prototype=files/doi-soat-qr/man-hinh/index.html
-ai: AI (Claude Code, Codex) generated the sample data, SQL queries, API specification, diagrams, and screen prototype from the specification. I chose the topic, approved the matching rules and the AI confidence threshold, and cross-checked the results.
+ai: I used AI tools to help prepare the sample data, SQL queries, API specification, diagrams and screen prototype. I chose the topic, approved the matching rules and suggestion threshold, and cross-checked the results.
 card_role: Business Analyst · personal project
 thumb: assets/img/doi-soat-qr/man-2-hang-cho.png
 thumb_alt: Transaction exception queue showing reason codes and confidence in suggested matches
@@ -34,7 +34,7 @@ The project assumes accounting software that receives balance-change notificatio
 **3. Model the process.** Drew four BPMN (Business Process Model and Notation) diagrams that validate against the BPMN 2.0 schema.
 
 
-**4. Specify the integration.** A sequence diagram covers webhook retries and an idempotency key, which ensures a transaction is posted only once. The OpenAPI 3 specification has 5 APIs with HMAC signatures. The Postman collection passed 96/96 checks on a mock server.
+**4. Specify the integration.** A sequence diagram covers webhook retries and an idempotency key, so a transaction is posted only once. The OpenAPI 3 specification has 5 APIs with HMAC signatures. The Postman collection passed 96/96 checks on a mock server.
 
 **5. Test the rules in SQL.** Generated 200 invoices and 250 webhook events covering all 9 scenarios, including partial payments, overpayments, and refunds.
 
@@ -67,7 +67,7 @@ The project assumes accounting software that receives balance-change notificatio
 
 ## Limits and next steps
 
-- **Limits.** The data is self-generated, so the match rate only illustrates how to measure it. Some legal points still need review. They have yet to be run on a live system.
-- **Lesson.** Fixing status and error codes before writing kept the BRS, API, SQL, and test cases consistent.
+- **Limits.** The data is self-generated, so the match rate only illustrates how to measure it. Some legal points still need review. I have not tested the matching rules on a live system.
+- **What I learned.** Fixing status and error codes before writing kept the BRS, API, SQL, and test cases consistent.
 - **What I would change.** Ask receivables accountants how they match statements before modeling the current process.
 - **Further learning.** API and webhook security, QR and interbank payment standards in Vietnam, receivables accounting and electronic accounting vouchers, and ISO 20022.

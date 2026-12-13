@@ -12,15 +12,15 @@
   <script src="../../assets/js/lightbox.js" defer></script>
   <script src="../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Dự án</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Làm việc với AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Dự án</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">Cách làm việc</a></li>
           <li><a href="../../index.html#ky-nang">Kỹ năng</a></li>
           <li><a href="#lien-he">Liên hệ</a></li>
         </ul>
@@ -29,37 +29,41 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Vận hành và dữ liệu</h1>
-    <p class="lead">Chuẩn hoá quy trình, đối soát số liệu và khảo sát</p>
-    <dl class="project-facts">
-      <div><dt>Vai trò</dt><dd>Chuẩn hoá quy trình, đối soát số liệu · UpBase, khoá luận</dd></div>
-      <div><dt>Thời gian</dt><dd>09–12/2026</dd></div>
-      <div><dt>Phạm vi</dt><dd>Vận hành livestream tại UpBase; khảo sát cho khoá luận tốt nghiệp</dd></div>
-      <div><dt>Công cụ</dt><dd>Lark Docs, Base · PostgreSQL (SQL chỉ đọc) · SPSS</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Vận hành và dữ liệu</h1>
+      <p class="lead">Chuẩn hoá quy trình, đối soát số liệu và khảo sát</p>
+      <dl class="project-facts">
+        <div><dt>Vai trò</dt><dd>Chuẩn hoá quy trình, đối soát số liệu · UpBase, khoá luận</dd></div>
+        <div><dt>Thời gian</dt><dd>09–12/2026</dd></div>
+        <div><dt>Phạm vi</dt><dd>Vận hành livestream tại UpBase; khảo sát cho khoá luận tốt nghiệp</dd></div>
+        <div><dt>Công cụ</dt><dd>Lark Docs, Base · PostgreSQL (SQL chỉ đọc) · SPSS</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Mục lục">
-    <h2>Mục lục</h2>
-    <ul><li><a href="#bai-toan">Bài toán</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Mục lục">
+      <h2>Mục lục</h2>
+      <ul><li><a href="#bai-toan">Bài toán</a></li>
 <li><a href="#cach-lam">Cách làm</a></li>
 <li><a href="#ket-qua">Kết quả</a></li>
 <li><a href="#bang-chung">Bằng chứng</a></li>
 <li><a href="#gioi-han">Giới hạn và hướng học tiếp</a></li>
 <li><a href="#du-an-lien-quan">Dự án liên quan</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
-<p>Đối soát số giờ livestream chưa có mốc chung; số liệu giữa các hệ thống bị lệch. Viết lại quy trình, đối chiếu dữ liệu bằng SQL chỉ đọc, làm khảo sát khoá luận.</p>
-<p>Công ty có phòng livestream ở Hà Nội và TP.HCM với hơn 100 cộng tác viên. Thương hiệu đặt số giờ livestream mỗi tháng; sau mỗi phiên, số giờ được đối soát với thương hiệu để thu tiền và với cộng tác viên để trả công.</p>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
+<p>Đối soát số giờ livestream chưa có mốc chung; số liệu giữa các hệ thống bị lệch. Tôi viết lại quy trình, đối chiếu dữ liệu bằng SQL chỉ đọc và làm khảo sát cho khoá luận.</p>
+<p>Công ty có phòng livestream ở Hà Nội và TP.HCM với hơn 100 cộng tác viên. Thương hiệu đặt số giờ livestream mỗi tháng. Sau mỗi phiên, công ty đối soát số giờ với thương hiệu để thu tiền và với cộng tác viên để trả công.</p>
 <p>Tài liệu xếp lịch còn mô tả quy tắc cũ, và mỗi bên chốt số theo cách riêng.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Cách làm</h2>
 <p><strong>1. Viết lại quy trình theo hệ thống đang chạy.</strong> Chốt hiện trạng tại một ngày, rồi viết 5 quy trình con trong một mục lục chung. Thêm mốc nghiệm thu và đối soát cuối tháng giữa 6 bên; kế toán thống nhất trước khi ban hành.</p>
 <p><strong>2. Đối chiếu 3 nguồn bằng SQL chỉ đọc.</strong> So lịch, bảng báo cáo và số phiên từ sàn. Xác định nhóm lệch do báo cáo chỉ ghi ngược một lần hoặc phiên phát sinh chưa được ghi. Báo cáo tiến độ theo khu vực để quản lý biết cần nhắc nhóm nào.</p>
-<p><strong>3. Phân loại phản hồi.</strong> Chia phản hồi thành lỗi hệ thống, thiếu quy tắc và thao tác sai. Ngoại lệ như ca qua đêm được viết thành đề xuất kèm bằng chứng.</p>
-<p><strong>4. Tự động hoá bản tin (có AI hỗ trợ).</strong> Đối chiếu từng mục với bản làm tay; chỉ đưa vào các mục đã rõ định nghĩa.</p>
-<p><strong>5. Khảo sát khoá luận.</strong> Câu hỏi nghiên cứu: yếu tố nào ảnh hưởng tới ý định sử dụng hệ thống mới của nhân sự vận hành? 151 phiếu thu về, lọc theo tiêu chí đặt trước còn 123 phiếu hợp lệ. Phân tích bằng SPSS (EFA, hồi quy bội) theo mô hình UTAUT với 4 nhân tố: kỳ vọng hiệu quả, kỳ vọng nỗ lực, ảnh hưởng xã hội, điều kiện thuận lợi.</p>
+<p><strong>3. Phân loại phản hồi.</strong> Chia phản hồi thành lỗi hệ thống, thiếu quy tắc và thao tác sai. Tôi viết các ngoại lệ như ca qua đêm thành đề xuất kèm bằng chứng.</p>
+<p><strong>4. Tự động hoá bản tin.</strong> Đối chiếu từng mục với bản làm tay; chỉ đưa vào các mục đã rõ định nghĩa.</p>
+<p><strong>5. Khảo sát khoá luận.</strong> Câu hỏi nghiên cứu: yếu tố nào ảnh hưởng tới ý định sử dụng hệ thống mới của nhân sự vận hành? Thu về 151 phiếu, lọc theo tiêu chí đặt trước còn 123 phiếu hợp lệ. Phân tích bằng SPSS (EFA, hồi quy bội) theo mô hình UTAUT. Mô hình có 4 nhân tố: kỳ vọng hiệu quả, kỳ vọng nỗ lực, ảnh hưởng xã hội, điều kiện thuận lợi.</p>
+<p class="ai-note"><strong>Công cụ AI.</strong> Truy vấn chỉ đọc, nháp câu trả lời, mã bản tin và hình vẽ lại làm với sự hỗ trợ của công cụ AI. Tôi phân loại vấn đề, kiểm kết quả và đề xuất quy tắc.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Kết quả</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">6</p><p class="figure-label">Bên đối soát cuối tháng</p></div><div class="figure-cell"><p class="figure-number">3</p><p class="figure-label">Nguồn được đối chiếu bằng SQL</p></div><div class="figure-cell"><p class="figure-number">123</p><p class="figure-label">Phiếu khảo sát hợp lệ</p></div></div><ul>
@@ -76,28 +80,31 @@
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Giới hạn và hướng học tiếp</h2>
 <ul>
 <li><strong>Giới hạn.</strong> Dữ liệu từ cùng một bảng hỏi có thể gây sai lệch.</li>
-<li><strong>Bài học.</strong> Tài liệu cần khớp hệ thống tại một ngày chốt; bảng nguồn gốc và hướng đồng bộ giúp giải thích số lệch.</li>
+<li><strong>Điều tôi học được.</strong> Tài liệu phải khớp với hệ thống tại một ngày chốt. Ghi rõ bảng nguồn và hướng đồng bộ giúp giải thích số lệch.</li>
 <li><strong>Sẽ làm khác.</strong> Kết hợp bảng hỏi với dữ liệu sử dụng thật của hệ thống để giảm sai lệch do một nguồn.</li>
 <li><strong>Cần học thêm.</strong> SQL nâng cao và mô hình hoá dữ liệu.</li>
-</ul><aside class="ai-note"><strong>Vai trò của AI.</strong> AI hỗ trợ chạy truy vấn chỉ đọc, soạn nháp câu trả lời, viết mã bản tin và vẽ lại hình; tôi phân loại vấn đề, kiểm kết quả và đề xuất quy tắc.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Dự án liên quan</h2>
-    <div class="card-grid"><a class="card" href="../mua-hang-cong-no/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Dự án liên quan</h2>
+      <div class="card-grid"><a class="card" href="../mua-hang-cong-no/index.html">
 <div class="card-thumb"><img src="../../assets/img/mua-hang-cong-no/chuoi-duyet.png" loading="lazy" width="2400" height="1500" alt="Sơ đồ duyệt nhiều cấp từ lập kế hoạch đến thanh toán"></div><div class="card-body"><p class="card-role">Business Analyst · UpBase</p><h3>Mua hàng – công nợ</h3><p class="card-result">Xác định khoảng 10 điểm lệch giữa tài liệu và hệ thống trước khi xây, gồm nghi vấn dư nợ bị cộng lặp có thể làm cảnh báo vượt hạn mức bật sai.</p><ul class="card-skills"><li>Lark Base</li><li>Lark Docs, Sheets</li><li>Lark Whiteboard</li><li>Wireframe HTML</li></ul></div></a>
 <a class="card" href="../campaign-hub/index.html">
-<div class="card-thumb"><img src="../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Bản vẽ ứng dụng chung theo dõi tiến độ, có quyền xem theo vai trò"></div><div class="card-body"><p class="card-role">Product Owner kiêm BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">Ứng dụng sẵn sàng thí điểm với 4 thương hiệu và đã bàn giao.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Claude Code, Codex</li></ul></div></a>
+<div class="card-thumb"><img src="../../assets/img/campaign-hub/sau-mot-app.png" loading="lazy" width="2400" height="1500" alt="Bản vẽ ứng dụng chung theo dõi tiến độ, có quyền xem theo vai trò"></div><div class="card-body"><p class="card-role">Product Owner kiêm BA · UpBase</p><h3>Campaign Hub</h3><p class="card-result">Ứng dụng sẵn sàng thí điểm với 4 thương hiệu và đã bàn giao.</p><ul class="card-skills"><li>Lark Docs</li><li>GitHub</li><li>Supabase (PostgreSQL)</li><li>Kiểm soát thay đổi</li></ul></div></a>
 <a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Đường tỷ lệ nợ xấu theo mức duyệt, đánh dấu ngưỡng được đề xuất"></div><div class="card-body"><p class="card-role">Data Analyst · dự án cá nhân</p><h3>Rủi ro tín dụng tiêu dùng và ngưỡng duyệt vay</h3><p class="card-result">Duyệt 75% hồ sơ cho tỷ lệ nợ xấu nhóm được duyệt là 4,60%, so với 8,11% khi duyệt tất cả, trên tập kiểm tra 92.221 hồ sơ.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Liên hệ</h2>
-      <p>Tôi đang tìm vị trí Business Analyst hoặc Data Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Liên hệ</h2>
+        <p>Tôi đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi muốn học từ công việc thật và góp phần vào việc của nhóm. Rất mong được trao đổi thêm về các dự án trên.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

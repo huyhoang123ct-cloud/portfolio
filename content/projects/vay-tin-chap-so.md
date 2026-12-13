@@ -11,7 +11,7 @@ org:
 result: Bộ đặc tả gồm BRD với 22 yêu cầu chức năng, 15 user story trên Jira và 30 test case UAT.
 tools: BPMN 2.0 (bpmn.io) | draw.io | Jira | Confluence | Word | Excel
 downloads: BRD (Word)=files/vay-tin-chap-so/brd.docx | Deck (PowerPoint)=files/vay-tin-chap-so/deck.pptx
-ai: AI (Claude, Codex) hỗ trợ soạn nháp tài liệu, dựng wireframe và deck theo đặc tả. Tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.
+ai: Nháp tài liệu, wireframe và deck làm với sự hỗ trợ của công cụ AI. Tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.
 card_role: Business Analyst · dự án cá nhân
 thumb: assets/img/vay-tin-chap-so/bpmn-l1-moi.png
 thumb_alt: Sơ đồ BPMN luồng vay đề xuất với các thay đổi được đánh dấu
@@ -22,11 +22,11 @@ figures: 22=Yêu cầu chức năng trong BRD | 15=User story trên Jira | 30=Te
 ## Bài toán
 
 Bài tập rèn luyện kỹ năng BA trên quy trình vay tín chấp hoàn toàn trên app, từ lúc mở mục Vay đến lúc nhận tiền.
-Dự án cá nhân: phân tích quy trình, viết BRD, backlog Jira, wireframe và bộ test.
+Đây là dự án cá nhân. Tôi phân tích quy trình, viết BRD, backlog Jira, wireframe và bộ test.
 
 Dự án luyện bốn kỹ năng thường gặp trong tin tuyển BA ngân hàng: phân tích yêu cầu, mô hình hoá quy trình, kiểm thử và Agile.
 
-Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank, theo góc nhìn khách hàng, không có dữ liệu nội bộ. Phần xử lý phía sau (chấm điểm, thẩm định, tra CIC, giải ngân) là thiết kế giả định cho một "Ngân hàng X". CIC là Trung tâm Thông tin tín dụng quốc gia.
+Tôi dựng luồng phía khách từ hướng dẫn công khai về app MB và VPBank, theo góc nhìn khách hàng, không có dữ liệu nội bộ. Với một "Ngân hàng X" giả định, tôi vẽ các bước xử lý phía sau: chấm điểm, thẩm định, tra CIC và giải ngân. CIC là Trung tâm Thông tin tín dụng quốc gia.
 
 ## Cách làm
 
@@ -34,7 +34,7 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 
 **2. Quy trình đề xuất.** 9 thay đổi, vẽ bằng BPMN 2.0 (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi rõ điều ngân hàng phải đánh đổi. Ví dụ: hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết cho vay.
 
-**3. Yêu cầu và backlog.** BRD (tài liệu yêu cầu nghiệp vụ) gồm 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ và 15 chỉ số đo. Yêu cầu được chia thành 15 user story (yêu cầu viết từ góc nhìn người dùng, kèm tiêu chí nghiệm thu), nhập vào Jira và lập Sprint 1.
+**3. Yêu cầu và backlog.** BRD (tài liệu yêu cầu nghiệp vụ) gồm 22 yêu cầu chức năng, 20 phi chức năng, 17 quy tắc nghiệp vụ và 15 chỉ số đo. Tôi chia yêu cầu thành 15 user story (yêu cầu viết từ góc nhìn người dùng, kèm tiêu chí nghiệm thu). Tôi nhập các story vào Jira và lập Sprint 1.
 
 **4. Wireframe và kiểm thử.** Wireframe 8 màn bấm thử được, mỗi màn có trạng thái chờ và lỗi. 30 test case UAT (kiểm thử chấp nhận người dùng) phủ cả 15 story, gồm 13 luồng lỗi như sai OTP hay CIC không phản hồi.
 
@@ -64,8 +64,8 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 
 ## Giới hạn và hướng học tiếp
 
-- **Giới hạn.** Quy trình hiện tại chỉ dựa trên nguồn công khai; ngưỡng và mục tiêu chỉ số là giả định (dự án [Rủi ro tín dụng](du-an/rui-ro-tin-dung/) chọn ngưỡng từ dữ liệu); bộ test chưa chạy.
-- **Bài học.** Mỗi đề xuất cần kèm điều ngân hàng phải đánh đổi; nhờ đó người duyệt cân nhắc được cả lợi ích và rủi ro.
+- **Giới hạn.** Quy trình hiện tại chỉ dựa trên nguồn công khai. Ngưỡng và mục tiêu chỉ số là giả định. Ở dự án [Rủi ro tín dụng](du-an/rui-ro-tin-dung/), tôi chọn ngưỡng từ dữ liệu. Tôi chưa chạy bộ test.
+- **Điều tôi học được.** Mỗi đề xuất cần kèm điều ngân hàng phải đánh đổi; nhờ đó người duyệt cân nhắc được cả lợi ích và rủi ro.
 - **Bài học.** Khi chỉ có nguồn công khai, các điểm chưa biết cần được ghi lại; chúng thành danh sách câu hỏi cho dự án thật.
 - **Sẽ làm khác.** Hỏi một số người đã vay qua app trước khi chốt các điểm có thể cải thiện.
 - **Cần học thêm.** Quy định hiện hành về cho vay tiêu dùng và eKYC; đo hành trình khách bằng dữ liệu thật (tỉ lệ rớt theo bước).

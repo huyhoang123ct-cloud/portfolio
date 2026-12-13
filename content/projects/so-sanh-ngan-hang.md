@@ -11,7 +11,7 @@ scope: Bài tập phân tích cá nhân trên báo cáo tài chính công khai �
 result: Tách ROE của 5 ngân hàng giai đoạn 2021-2025 bằng Excel, tính lại bằng SQL và dựng dashboard web có bộ lọc.
 tools: Excel (công thức, biểu đồ) | SQL (SQLite) | Dashboard web (Chart.js) | Python | Báo cáo tài chính hợp nhất
 downloads: Memo (Word)=files/so-sanh-ngan-hang/memo.docx | Mở dashboard web=files/so-sanh-ngan-hang/dashboard/index.html
-ai: Claude và Codex hỗ trợ đọc báo cáo, viết mã và soạn nháp. Tôi chốt quy ước, đối chiếu từng số và rút nhận xét.
+ai: Phần đọc báo cáo, viết mã và soạn nháp làm với sự hỗ trợ của công cụ AI. Tôi chốt quy ước, đối chiếu từng số và rút nhận xét.
 card_role: Phân tích tài chính · dự án cá nhân
 thumb: assets/img/so-sanh-ngan-hang/dashboard-web.png
 thumb_alt: Bảng điều khiển web so sánh chỉ số ngân hàng, có bộ lọc và biểu đồ theo năm
@@ -23,7 +23,7 @@ figures: 23,5%=ROE bình quân của MB | 10,2 lần=Đòn bẩy bình quân c�
 
 So sánh ROE (lợi nhuận trên vốn chủ sở hữu) của MB với Vietcombank, Techcombank, ACB và VPBank giai đoạn 2021-2025 để luyện đọc báo cáo tài chính.
 
-Đối chiếu số liệu, tách ROE bằng Excel, tính lại bằng SQL và dựng dashboard.
+Tôi đối chiếu số liệu, tách ROE bằng Excel, tính lại bằng SQL và dựng dashboard.
 
 Bài tập phân tích cá nhân dựa trên số liệu công khai, không phải đánh giá hay khuyến nghị đầu tư.
 
@@ -92,7 +92,7 @@ FROM v_binh_quan;
 
 ## Giới hạn và hướng học tiếp
 
-- **Giới hạn.** Các chỉ số chưa đủ để kết luận về rủi ro; cần thêm cơ cấu cho vay và chiến lược từng ngân hàng.
-- **Bài học.** So sánh cần cùng công thức, cùng phạm vi số liệu; giữ cả số công bố ban đầu và số trình bày lại để truy vết.
+- **Giới hạn.** Các chỉ số chưa đủ để kết luận về rủi ro; cần thêm cơ cấu cho vay và định hướng kinh doanh của từng ngân hàng.
+- **Điều tôi học được.** So sánh chỉ có nghĩa khi cùng công thức và cùng phạm vi số liệu. Giữ cả số công bố ban đầu và số trình bày lại giúp truy vết.
 - **Sẽ làm khác.** Bổ sung chất lượng tài sản theo nhóm nợ và cơ cấu cho vay trước khi nhận xét về chi phí dự phòng.
 - **Cần học thêm.** Chuẩn an toàn vốn Basel và cách đọc CAR; đọc thuyết minh báo cáo tài chính; dựng dashboard bằng Power BI.

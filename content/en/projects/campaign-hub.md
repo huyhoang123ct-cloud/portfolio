@@ -9,13 +9,13 @@ org: UpBase
 period: 09–12/2026
 scope: Process standardization through pilot readiness and handover
 result: The application was ready for a pilot with 4 brands and was handed over.
-tools: Lark Docs | GitHub | Supabase (PostgreSQL) | Vercel | Claude Code, Codex
+tools: Lark Docs | GitHub | Supabase (PostgreSQL) | Vercel
 downloads:
-ai: AI agents (Claude Code, Codex) wrote the code from task briefs I wrote. Another agent reviewed the work independently. I set the scope, finalized the specifications, and approved each change before it was applied.
+ai: I used AI tools (Claude Code, Codex) to help write the application code from briefs I prepared, with an independent review. I set the scope, finalized the specifications and approved each change before it was applied.
 card_role: Product Owner and BA · UpBase
 thumb: assets/img/campaign-hub/sau-mot-app.png
 thumb_alt: Diagram of the shared application for tracking progress with role-based access
-skills: Lark Docs | GitHub | Supabase (PostgreSQL) | Claude Code, Codex
+skills: Lark Docs | GitHub | Supabase (PostgreSQL) | Change control
 figures: 4=Brands in pilot scope | about 120=Code changes approved | nearly 50=Database changes approved
 ---
 
@@ -33,7 +33,7 @@ As Product Owner and BA, I standardized the process, wrote specifications, set t
 
 **3. Access testing for 6 roles.** Specified database-level access controls. Tested read, create, update, and delete permissions using an account assigned to each role.
 
-**4. Change control.** Every database change had a rollback plan and was tested in a transaction that was always rolled back. Test and production shared a database, so each command required approval before execution.
+**4. Change control.** Every database change had a rollback plan. Tests ran in transactions that always rolled back. Test and production shared a database, so each command required approval before execution.
 
 **5. Pilot scope.** Kept checklists, approvals, and tabular data entry in scope. Deferred automated dashboards and sales data until after the pilot. The screens used sample figures pending data approval.
 
@@ -64,6 +64,6 @@ As Product Owner and BA, I standardized the process, wrote specifications, set t
 ## Limits and next steps
 
 - **Evidence.** Evidence images are redrawings with sample figures. The original screenshots contain internal data.
-- **Lesson.** Independent review caught most access-control issues. Documenting the rules in task briefs helps AI agents apply them consistently.
+- **What I learned.** Independent review caught most access-control issues. A rule is applied consistently only once it is written into the task brief.
 - **What I would change.** Separate test and production databases from the start to reduce reliance on command-by-command approval.
 - **Further learning.** Test and production environment management and basic test automation.

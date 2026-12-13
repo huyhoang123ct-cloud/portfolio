@@ -27,11 +27,12 @@ STRINGS = {
         "sections": ("Bài toán", "Cách làm", "Kết quả", "Bằng chứng", "Giới hạn và hướng học tiếp"),
         "skip": "Bỏ qua tới nội dung", "nav": "Điều hướng chính", "language": "Ngôn ngữ",
         "projects": "Dự án", "skills_label": "Kỹ năng", "contact": "Liên hệ",
-        "nav_ai": "Làm việc với AI", "cv_label": "Tải CV", "source_label": "Nguồn",
+        "nav_ai": "Cách làm việc", "cv_label": "Tải CV", "source_label": "Nguồn",
         "related": "Dự án liên quan",
         "bank_group": "Ngân hàng và fintech", "upbase_group": "Công việc tại UpBase · 09–12/2026",
         "role_label": "Vai trò", "period_label": "Thời gian", "scope_label": "Phạm vi",
-        "tools_label": "Công cụ", "toc": "Mục lục", "ai_label": "Vai trò của AI.",
+        "tools_label": "Công cụ", "toc": "Mục lục", "ai_label": "Công cụ AI.",
+        "lesson_label": "Điều tôi học được.", "table_label": "Bảng dữ liệu",
         "stats_label": "Số liệu nổi bật", "fullscreen": "Mở toàn màn hình",
         "more_evidence": "Xem thêm bằng chứng ({count} hình)", "before": "Trước", "after": "Sau",
         "footer": "© 2026 {name}", "site_title": "{name} – Business Analyst",
@@ -43,11 +44,12 @@ STRINGS = {
         "sections": ("Problem", "Approach", "Results", "Evidence", "Limits and next steps"),
         "skip": "Skip to content", "nav": "Main navigation", "language": "Language",
         "projects": "Projects", "skills_label": "Skills", "contact": "Contact",
-        "nav_ai": "Working with AI", "cv_label": "Download CV", "source_label": "Source",
+        "nav_ai": "How I work", "cv_label": "Download CV", "source_label": "Source",
         "related": "Related projects",
         "bank_group": "Banking and fintech", "upbase_group": "Work at UpBase · Sep–Dec 2026",
         "role_label": "Role", "period_label": "Period", "scope_label": "Scope",
-        "tools_label": "Tools", "toc": "Contents", "ai_label": "Role of AI.",
+        "tools_label": "Tools", "toc": "Contents", "ai_label": "AI tools.",
+        "lesson_label": "What I learned.", "table_label": "Data table",
         "stats_label": "Key figures", "fullscreen": "Open full screen",
         "more_evidence": "More evidence ({count} images)", "before": "Before", "after": "After",
         "footer": "© 2026 {name}", "site_title": "{name} – Business Analyst",
@@ -71,14 +73,26 @@ OLD_SUMMARIES = {"Tóm tắt", "Tóm tắt 30 giây", "Summary"}
 PROJECT_GROUPS = {"ngan-hang": "bank_group", "fintech": "bank_group", "upbase": "upbase_group"}
 SELF_PRAISE = {
     "vi": re.compile(
-        r"\b(?:trọn vẹn|đầy đủ|xuất sắc|toàn diện|chuyên sâu|thành thạo|vượt trội|hiệu quả cao|đột phá)\b",
+        r"\b(?:trọn vẹn|đầy đủ|xuất sắc|thành thạo|vượt trội|hiệu quả cao|đột phá)\b",
         re.IGNORECASE,
     ),
     "en": re.compile(
-        r"\b(?:excellent|outstanding|comprehensive|expert|proficient|world[- ]class|cutting[- ]edge|"
+        r"\b(?:excellent|outstanding|expert|proficient|world[- ]class|cutting[- ]edge|"
         r"seamless|robust|passionate|highly skilled|exceptional|best[- ]in[- ]class)\b", re.IGNORECASE,
     ),
 }
+EXPERT_TONE = {
+    "vi": re.compile(r"\b(?:thiết kế quy trình|tối ưu|toàn diện|chuyên sâu|dẫn dắt|làm chủ)\b", re.IGNORECASE),
+    "en": re.compile(
+        r"\b(?:optimiz\w*|comprehensive|in-depth|spearhead\w*|leverag(?:ed|ing)|end-to-end|designed the process)\b",
+        re.IGNORECASE,
+    ),
+}
+AI_PRODUCT_PHRASES = {
+    "vi": ("gợi ý khớp bằng AI", "gợi ý AI", "ngưỡng tin cậy của AI"),
+    "en": ("AI match suggestion", "AI suggestion", "AI matching", "AI confidence"),
+}
+AI_TERMS = re.compile(r"\b(?:AI|(?i:agents?|Claude|Codex))\b")
 INTERNAL_CODE = re.compile(r"\b(MS|TĐ|FR|BR|US|TC|NFR|KPI)-?\d+\b")
 PHONE = re.compile(r"(?<![\w+])(?:\+84|0)(?:[ .\u00a0-]*\d){9,10}(?![ .\u00a0-]*\d)")
 LINK = r"\[([^\]\n]+)\]\(([^\s)]+(?:\([^()\n]*\)[^\s)]*)*)\)"
@@ -117,6 +131,14 @@ def read_content(path):
 
 def fill(template, **values):
     return SLOT.sub(lambda match: values[match[1]], template)
+
+
+# Khoảng tháng không được bẻ dòng: (05–07/2026), 09–12/2026, May–Jul 2026
+MONTH_RANGE = re.compile(r"\(?(?:\d{2}–\d{2}/\d{4}|[A-Z][a-z]{2}–[A-Z][a-z]{2} \d{4})\)?")
+
+
+def keep_ranges(html_text):
+    return MONTH_RANGE.sub(lambda m: f'<span class="nowrap">{m.group()}</span>', html_text)
 
 
 def split_field(value):
@@ -431,7 +453,8 @@ class Page:
 
         header = "<thead>" + render_row(headings, "th") + "</thead>" if headings else ""
         return (
-            '<div class="table-wrap" tabindex="0"><table>' + header + "<tbody>"
+            f'<div class="table-wrap" tabindex="0" role="region" aria-label="{self.ui["table_label"]}">'
+            "<table>" + header + "<tbody>"
             + "".join(render_row(row, "td") for row in body) + "</tbody></table></div>",
             index + len(rows),
         )
@@ -450,9 +473,27 @@ class Page:
         if terms:
             self.warn(f"có từ tự khen: {', '.join(terms)}")
 
+    def check_v7_text(self, text, *, check_ai=True):
+        plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", text)).replace("**", "")
+        terms = dict.fromkeys(match.group().lower() for match in EXPERT_TONE[self.lang].finditer(plain))
+        if terms:
+            self.warn(f"có từ giọng chuyên gia: {', '.join(terms)}")
+        if check_ai:
+            for phrase in AI_PRODUCT_PHRASES[self.lang]:
+                pattern = re.escape(phrase).replace(r"\ ", "[ -]")
+                if phrase.endswith("suggestion"):
+                    pattern += "s?"
+                plain = re.sub(rf"\b{pattern}\b", "", plain, flags=re.IGNORECASE)
+            terms = dict.fromkeys(
+                match.group() if match.group() == "AI" else match.group().lower()
+                for match in AI_TERMS.finditer(plain)
+            )
+            if terms:
+                self.warn(f"có từ về công cụ AI ngoài mục quy định: {', '.join(terms)}")
+
     def project_body(self, lines, data):
         required = self.ui["sections"]
-        problem, _, results, evidence, limits = required
+        problem, approach, results, evidence, limits = required
         old_sections = OLD_PROJECT_SECTIONS[self.lang]
         chunks = {}
         headings = []
@@ -497,16 +538,19 @@ class Page:
             block = chunks.get(title, [])
             downloads = project_downloads(self, data) if title == evidence else ""
             content = self.markdown(block, evidence=title == evidence, downloads=downloads)
-            if title == results:
+            if title == approach and data.get("ai"):
+                content += (f'\n<p class="ai-note"><strong>{self.ui["ai_label"]}</strong> '
+                            f'{self.inline(data["ai"])}</p>')
+            elif title == results:
                 content = project_figures(self, data) + content
             elif title == limits:
-                items = CODE_BLOCK.sub("", "\n".join(block)).splitlines()
-                count = sum(bool(LIST_ITEM.fullmatch(line.strip())) for line in items)
-                if not 2 <= count <= 6:
+                lines_without_code = CODE_BLOCK.sub("", "\n".join(block)).splitlines()
+                items = [item[2] for line in lines_without_code if (item := LIST_ITEM.fullmatch(line.strip()))]
+                if not 2 <= len(items) <= 6:
                     self.warn(f"mục {limits} cần 2–6 ý")
-                if data.get("ai"):
-                    content += (f'<aside class="ai-note"><strong>{self.ui["ai_label"]}</strong> '
-                                f'{self.inline(data["ai"])}</aside>')
+                lesson = self.ui["lesson_label"]
+                if sum(item.startswith(f"**{lesson}**") for item in items) != 1:
+                    self.warn(f'mục {limits} cần đúng một ý bắt đầu bằng "**{lesson}**"')
             wide = " article-wide" if title == evidence else ""
             output.append(f'<section class="article-section{wide}" aria-labelledby="{anchor}">'
                           f'<h2 id="{anchor}">{escape(title)}</h2>\n{content}\n</section>')
@@ -568,7 +612,8 @@ def project_groups(page, projects):
     for group, entries in groups.items():
         if entries:
             cards = "\n".join(project_card(page, project) for project in entries)
-            grid = "card-grid bank-grid" if group == "bank_group" else "card-grid"
+            # 4 thẻ: lưới 2×2 ở khổ rộng để không có thẻ đứng lẻ (MASTER v7)
+            grid = "card-grid card-grid-2x2" if len(entries) == 4 else "card-grid"
             rendered.append(f'<section class="project-group"><h3>{page.ui[group]}</h3>'
                             f'<div class="{grid}">{cards}</div></section>')
     return "\n".join(rendered)
@@ -605,7 +650,7 @@ def labels(page):
     return {key: escape(value) for key, value in page.ui.items() if isinstance(value, str)}
 
 
-def layout(page, template, site, body, title, description, scripts="", *, pending=False):
+def layout(page, template, site, body, title, description, scripts="", *, project=False, pending=False):
     home = page.path((Path() if pending else page.prefix) / "index.html")
     other_lang = "en" if page.lang == "vi" else "vi"
     alternate = page.path(page.alternate)
@@ -634,13 +679,15 @@ def layout(page, template, site, body, title, description, scripts="", *, pendin
         "page_title": escape(title),
         "description": escape(description),
         "scripts": scripts,
+        "page_class": "project-page" if project else "home-page",
+        "projects_current": ' aria-current="true"' if project else "",
         "ai_nav": ai_nav,
         "footer": escape(page.ui["footer"].format(name=site.get("name", ""))),
     }
     return fill(template, **values)
 
 
-def paired_field(page, data, key, count):
+def paired_field(page, data, key):
     pairs = []
     for item in split_field(data.get(key, "")):
         first, equals, second = item.partition("=")
@@ -648,18 +695,23 @@ def paired_field(page, data, key, count):
             page.warn(f"{key}: mục sai định dạng: {item}")
             continue
         pairs.append((first.strip(), second.strip()))
-    if key in data and len(pairs) != count:
-        page.warn(f"{key}: cần đúng {count} mục")
     return pairs
 
 
 def figure_strip(page, figures, label=None):
     cells = []
     for number, detail, source in figures:
-        split = re.search(r"\s(?=(?:so với|vs\.?)\s)", number)
-        number_html = escape(number) if not split else (
-            escape(number[:split.start()])
-            + f' <span class="figure-compare">{escape(number[split.end():])}</span>')
+        comparison = re.search(r"\s(so với|vs\.?)\s", number)
+        if number.startswith("~"):
+            number_html = f'<span class="figure-compare figure-compare-solo">{escape(number[1:].strip())}</span>'
+        elif comparison:
+            main = escape(number[:comparison.start()])
+            word = escape(comparison[1])
+            secondary = escape(number[comparison.end():])
+            number_html = (f'{main} <span class="figure-compare">'
+                           f'<span class="figure-compare-word">{word}</span> {secondary}</span>')
+        else:
+            number_html = escape(number)
         cells.append(f'<div class="figure-cell"><p class="figure-number">{number_html}</p>'
                      f'<p class="figure-label">{page.inline(detail)}</p>{source}</div>')
     aria = f' role="group" aria-label="{escape(label)}"' if label else ""
@@ -678,6 +730,26 @@ def project_figures(page, data):
     if data.get("figures") and not 2 <= len(figures) <= 3:
         page.warn("figures: cần 2–3 mục")
     return figure_strip(page, figures[:3])
+
+
+def home_highlights(page, site, projects):
+    """Dòng điểm nổi bật ở phần mở đầu: `highlights: câu có số=slug | ...` (3 mục)."""
+    items = []
+    entries = split_field(site.get("highlights", ""))
+    if entries and len(entries) != 3:
+        page.warn("highlights: cần đúng 3 mục dạng câu=slug")
+    for entry in entries:
+        text, _, slug = entry.rpartition("=")
+        text, slug = text.strip(), slug.strip()
+        if not text or not re.search(r"\d", text) or slug not in projects:
+            page.warn(f"highlights: cần dạng câu có số=slug đã có: {entry}")
+            continue
+        data, _, _, output = projects[slug]
+        items.append(f'<li>{page.inline(text)} <a href="{page.path(output)}">'
+                     f'{escape(data.get("title", ""))}</a></li>')
+    if not items:
+        return ""
+    return f'<ul class="hero-highlights" role="list">{"".join(items)}</ul>'
 
 
 def home_stats(page, site, projects):
@@ -710,16 +782,29 @@ def render_home(page, templates, site, skills, projects, *, pending=False):
     page.check_self_praise("\n".join(site.get(key, "") for key in (
         "lead", "contact_text", "ai_title", "ai_lead", "ai_items", "ai_result",
     )))
+    page.check_v7_text("\n".join(site.get(key, "") for key in ("lead", "contact_text", "stats", "highlights")))
+    page.check_v7_text("\n".join(site.get(key, "") for key in (
+        "ai_title", "ai_lead", "ai_items", "ai_result",
+    )), check_ai=False)
+    ai_pairs = paired_field(page, site, "ai_items")
+    if ("ai_items" in site or site.get("ai_title")) and len(ai_pairs) not in (3, 4):
+        page.warn("ai_items: cần 3–4 mục")
     ai_items = "".join(
         f'<li><h3>{page.inline(label)}</h3><p>{page.inline(detail)}</p></li>'
-        for label, detail in paired_field(page, site, "ai_items", 4)
+        for label, detail in ai_pairs
     )
+    ai_paragraphs = {
+        key: f'<p class="{key.replace("_", "-")}">{page.inline(site[key])}</p>' if site.get(key) else ""
+        for key in ("ai_lead", "ai_result")
+    }
     values = labels(page) | {key: escape(site.get(key, "")) for key in (
         "name", "eyebrow", "lead", "projects_title", "projects_note", "ai_title",
     )}
+    values["lead"] = keep_ranges(values["lead"])
     values |= {
         "cv": page.path(CV),
         "stats": home_stats(page, site, projects) if not pending else "",
+        "highlights": home_highlights(page, site, projects) if not pending else "",
         "facts": "".join(f"<span>{page.inline(fact)}</span>" for fact in split_field(site.get("facts", ""))),
         "groups": project_groups(page, projects.values()),
         "skills": "\n".join(
@@ -727,12 +812,12 @@ def render_home(page, templates, site, skills, projects, *, pending=False):
             for title, block in sections(skills)
         ),
         "ai_section": fill(templates["ai"], ai_title=values["ai_title"], ai_items=ai_items,
-                           ai_lead=page.inline(site.get("ai_lead", "")),
-                           ai_result=page.inline(site.get("ai_result", ""))) if values["ai_title"] else "",
+                           **ai_paragraphs) if values["ai_title"] else "",
     }
     body = fill(templates["home"], **values)
     if pending:
-        body = f'<section class="hero wrap"><h1>{values["name"]}</h1><p>{page.ui["pending"]}</p></section>'
+        body = (f'<section class="hero"><div class="wrap"><h1>{values["name"]}</h1>'
+                f'<p>{page.ui["pending"]}</p></div></section>')
     redirect = ""
     loan = page.prefix / "du-an/vay-tin-chap-so/index.html"
     if loan in (project[3] for project in projects.values()):
@@ -744,7 +829,9 @@ def render_home(page, templates, site, skills, projects, *, pending=False):
     }}
   </script>"""
     title = page.ui["site_title"].format(name=site.get("name", ""))
-    return layout(page, templates["base"], site, body, title, site.get("lead", ""), redirect, pending=pending)
+    nav_script = page.path(Path("assets/js/nav-current.js"))
+    scripts = f'{redirect}\n  <script src="{nav_script}" defer></script>' if not pending else redirect
+    return layout(page, templates["base"], site, body, title, site.get("lead", ""), scripts, pending=pending)
 
 
 def load_projects(content, prefix, warnings, *, slugs=None):
@@ -805,6 +892,8 @@ def render_project(page, project, templates, site, projects):
     page.check_text("\n".join([data.get(key, "") for key in visible_keys] + download_labels + lines))
     praise_keys = visible_keys if page.lang == "en" else ("headline", "result", "card_role", "thumb_alt", "skills", "figures")
     page.check_self_praise("\n".join([data.get(key, "") for key in praise_keys] + download_labels + lines))
+    page.check_v7_text("\n".join([data.get(key, "") for key in visible_keys if key != "ai"] + download_labels + lines))
+    page.check_v7_text(data.get("ai", ""), check_ai=False)
     toc_links = "\n".join(f'<li><a href="#{anchor}">{escape(title)}</a></li>'
                           for anchor, title in zip((*SECTION_IDS, RELATED_ID), (*page.ui["sections"], page.ui["related"])))
     group = PROJECT_GROUPS.get(data.get("group"), "upbase_group")
@@ -829,7 +918,7 @@ def render_project(page, project, templates, site, projects):
         f'  <script src="{lightbox}" defer></script>\n'
         f'  <script src="{toc}" defer></script>'
     )
-    return layout(page, templates["base"], site, body, title, data.get("headline", ""), scripts)
+    return layout(page, templates["base"], site, body, title, data.get("headline", ""), scripts, project=True)
 
 
 class HTMLDocument(HTMLParser):

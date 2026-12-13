@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,36 +29,40 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Digital unsecured lending</h1>
-    <p class="lead">Analysis and proposed unsecured lending flow for a banking app</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Business Analyst</dd></div>
-      <div><dt>Period</dt><dd>12/2026</dd></div>
-      <div><dt>Scope</dt><dd>Personal project based on public sources for the customer journey and assumptions for internal processing</dd></div>
-      <div><dt>Tools</dt><dd>BPMN 2.0 (bpmn.io) · draw.io · Jira · Confluence · Word · Excel</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Digital unsecured lending</h1>
+      <p class="lead">Analysis and proposed unsecured lending flow for a banking app</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Business Analyst</dd></div>
+        <div><dt>Period</dt><dd>12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Personal project based on public sources for the customer journey and assumptions for internal processing</dd></div>
+        <div><dt>Tools</dt><dd>BPMN 2.0 (bpmn.io) · draw.io · Jira · Confluence · Word · Excel</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
 <p>A business analysis exercise covering an unsecured loan entirely in-app, from opening the Loans section to receiving the funds. In this personal project, I analyzed the process, wrote the BRD (business requirements document), built the Jira backlog and wireframe, and designed the test suite.</p>
 <p>The project covers four skills commonly listed in bank BA job postings: requirements analysis, process modeling, testing, and Agile delivery.</p>
-<p>The customer journey was reconstructed from public guidance for the MB and VPBank apps, from a customer&#x27;s perspective and without internal data. The internal process was designed for a hypothetical Bank X and covers credit scoring, underwriting, checks with CIC (National Credit Information Center), and disbursement.</p>
+<p>I mapped the customer journey from public guidance for the MB and VPBank apps. I used a customer&#x27;s perspective and worked without internal data. I mapped the internal steps for a hypothetical Bank X: credit scoring, underwriting, checks with CIC (National Credit Information Center), and disbursement.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Approach</h2>
 <p><strong>1. Current process.</strong> Reconstructed 13 steps from five public guides and flagged gaps in the sources. Identified 9 opportunities for improvement from a customer&#x27;s perspective. Each includes a reason a bank might keep its current approach, since many steps manage risk.</p>
 <p><strong>2. Proposed process.</strong> Modeled 9 changes in BPMN 2.0 (Business Process Model and Notation) using the same pools and lanes as the current process for step-by-step comparison. Documented each trade-off. Showing a preliminary credit limit early, for example, could lead customers to interpret it as a lending commitment.</p>
 <p><strong>3. Requirements and backlog.</strong> The BRD contains 22 functional requirements, 20 nonfunctional requirements, 17 business rules, and 15 metrics. Organized the requirements into 15 user stories (requirements written from the user&#x27;s perspective with acceptance criteria), added them to Jira, and planned Sprint 1.</p>
 <p><strong>4. Wireframe and testing.</strong> Built a clickable wireframe with 8 screens, each with loading and error states. Designed 30 UAT (user acceptance testing) test cases covering all 15 stories, including 13 failure paths such as an incorrect OTP (one-time password) or no response from CIC.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools to help draft the documents, build the wireframe and prepare the deck. I set the scope, decided on the trade-offs and approved each deliverable.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">22</p><p class="figure-label">Functional requirements in the BRD</p></div><div class="figure-cell"><p class="figure-number">15</p><p class="figure-label">User stories in Jira</p></div><div class="figure-cell"><p class="figure-number">30</p><p class="figure-label">UAT test cases</p></div></div><ul>
@@ -74,30 +78,33 @@
 </section>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
-<li><strong>Limits.</strong> The current process draws only on public sources. Thresholds and metric targets are assumptions. The test suite has yet to be run. The <a href="../rui-ro-tin-dung/index.html">consumer credit risk</a> project uses public data to choose that cut-off from a data analyst&#x27;s side.</li>
-<li><strong>Lesson.</strong> Documenting trade-offs for each proposal helps reviewers weigh benefits and risks.</li>
+<li><strong>Limits.</strong> The current process draws only on public sources. Thresholds and metric targets are assumptions. I have yet to run the test suite. The <a href="../rui-ro-tin-dung/index.html">consumer credit risk</a> project uses public data to choose that cut-off from a data analyst&#x27;s side.</li>
+<li><strong>What I learned.</strong> Documenting the trade-offs for each proposal helps reviewers weigh benefits and risks.</li>
 <li><strong>Lesson.</strong> Gaps in public sources should be recorded as questions for a live project.</li>
 <li><strong>What I would change.</strong> Speak with people who have borrowed through the app before finalizing proposed improvements, so the analysis reflects both firsthand accounts and public guides.</li>
 <li><strong>Further learning.</strong> Current consumer lending and eKYC (electronic know-your-customer) regulations and the use of live data to measure customer drop-off at each step.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> AI (Claude, Codex) helped draft documents and build the wireframe and slide deck from the specifications. I set the scope, decided on the trade-offs, and approved each deliverable.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Line chart of the default rate by approval rate, with the proposed cut-off marked"></div><div class="card-body"><p class="card-role">Data Analyst · personal project</p><h3>Consumer credit risk and loan approval cut-off</h3><p class="card-result">At a 75% approval rate, the default rate among approved applications is 4.60% versus 8.11% when approving all, on a test set of 92,221 applications.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a>
 <a class="card" href="../doi-soat-qr/index.html">
 <div class="card-thumb"><img src="../../../assets/img/doi-soat-qr/man-2-hang-cho.png" loading="lazy" width="1440" height="945" alt="Transaction exception queue showing reason codes and confidence in suggested matches"></div><div class="card-body"><p class="card-role">Business Analyst · personal project</p><h3>QR payments and automated reconciliation</h3><p class="card-result">SQL auto-matched 187 of 242 transactions (77.3%) on simulated data.</p><ul class="card-skills"><li>BPMN</li><li>OpenAPI</li><li>Postman</li><li>SQL (SQLite)</li></ul></div></a>
 <a class="card" href="../so-sanh-ngan-hang/index.html">
 <div class="card-thumb"><img src="../../../assets/img/so-sanh-ngan-hang/dashboard-web.png" loading="lazy" width="1440" height="2265" alt="Web dashboard comparing bank metrics with filters and charts by year"></div><div class="card-body"><p class="card-role">Financial analysis · personal project</p><h3>What drives MB&#x27;s ROE?</h3><p class="card-result">Decomposed ROE for 5 banks over 2021-2025 in Excel, recalculated it in SQL, and built a web dashboard with filters.</p><ul class="card-skills"><li>Excel</li><li>SQL (SQLite)</li><li>Web dashboard</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

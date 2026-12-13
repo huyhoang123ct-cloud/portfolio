@@ -11,7 +11,7 @@ org:
 result: The specification includes a BRD with 22 functional requirements, 15 user stories in Jira, and 30 UAT test cases.
 tools: BPMN 2.0 (bpmn.io) | draw.io | Jira | Confluence | Word | Excel
 downloads: BRD (Word)=files/vay-tin-chap-so/brd.docx | Slide deck (PowerPoint)=files/vay-tin-chap-so/deck.pptx
-ai: AI (Claude, Codex) helped draft documents and build the wireframe and slide deck from the specifications. I set the scope, decided on the trade-offs, and approved each deliverable.
+ai: I used AI tools to help draft the documents, build the wireframe and prepare the deck. I set the scope, decided on the trade-offs and approved each deliverable.
 card_role: Business Analyst · personal project
 thumb: assets/img/vay-tin-chap-so/bpmn-l1-moi.png
 thumb_alt: BPMN diagram of the proposed lending process with changes marked
@@ -26,7 +26,7 @@ In this personal project, I analyzed the process, wrote the BRD (business requir
 
 The project covers four skills commonly listed in bank BA job postings: requirements analysis, process modeling, testing, and Agile delivery.
 
-The customer journey was reconstructed from public guidance for the MB and VPBank apps, from a customer's perspective and without internal data. The internal process was designed for a hypothetical Bank X and covers credit scoring, underwriting, checks with CIC (National Credit Information Center), and disbursement.
+I mapped the customer journey from public guidance for the MB and VPBank apps. I used a customer's perspective and worked without internal data. I mapped the internal steps for a hypothetical Bank X: credit scoring, underwriting, checks with CIC (National Credit Information Center), and disbursement.
 
 ## Approach
 
@@ -64,8 +64,8 @@ The customer journey was reconstructed from public guidance for the MB and VPBan
 
 ## Limits and next steps
 
-- **Limits.** The current process draws only on public sources. Thresholds and metric targets are assumptions. The test suite has yet to be run. The [consumer credit risk](du-an/rui-ro-tin-dung/) project uses public data to choose that cut-off from a data analyst's side.
-- **Lesson.** Documenting trade-offs for each proposal helps reviewers weigh benefits and risks.
+- **Limits.** The current process draws only on public sources. Thresholds and metric targets are assumptions. I have yet to run the test suite. The [consumer credit risk](du-an/rui-ro-tin-dung/) project uses public data to choose that cut-off from a data analyst's side.
+- **What I learned.** Documenting the trade-offs for each proposal helps reviewers weigh benefits and risks.
 - **Lesson.** Gaps in public sources should be recorded as questions for a live project.
 - **What I would change.** Speak with people who have borrowed through the app before finalizing proposed improvements, so the analysis reflects both firsthand accounts and public guides.
 - **Further learning.** Current consumer lending and eKYC (electronic know-your-customer) regulations and the use of live data to measure customer drop-off at each step.

@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,27 +29,30 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Campaign Hub</h1>
-    <p class="lead">Web application for campaign approvals and tracking</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Product Owner and Business Analyst · UpBase</dd></div>
-      <div><dt>Period</dt><dd>09–12/2026</dd></div>
-      <div><dt>Scope</dt><dd>Process standardization through pilot readiness and handover</dd></div>
-      <div><dt>Tools</dt><dd>Lark Docs · GitHub · Supabase (PostgreSQL) · Vercel · Claude Code, Codex</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Campaign Hub</h1>
+      <p class="lead">Web application for campaign approvals and tracking</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Product Owner and Business Analyst · UpBase</dd></div>
+        <div><dt>Period</dt><dd>09–12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Process standardization through pilot readiness and handover</dd></div>
+        <div><dt>Tools</dt><dd>Lark Docs · GitHub · Supabase (PostgreSQL) · Vercel</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
 <p>Each campaign requires 4–5 teams to coordinate from registration through reporting. The workflow relied on a legacy Lark Base registration system and separate spreadsheets. Team leads had to read lengthy reports to identify delays. Anyone with a link could see all the data.</p>
 <p>As Product Owner and BA, I standardized the process, wrote specifications, set the scope, and approved each change.</p>
 </section>
@@ -57,8 +60,9 @@
 <p><strong>1. Process standardization.</strong> Wrote requirements, specifications, and acceptance criteria using team documentation and templates. Team leads approved each stage. The workflow spans 7 stages and 13 campaign types, with a library of 266 tasks that generates checklists at kickoff.</p>
 <p><strong>2. Approval and return rules.</strong> Team leads and designated owners could send a campaign back one step at a time and had to record a reason. An active campaign could only be paused or canceled.</p>
 <p><strong>3. Access testing for 6 roles.</strong> Specified database-level access controls. Tested read, create, update, and delete permissions using an account assigned to each role.</p>
-<p><strong>4. Change control.</strong> Every database change had a rollback plan and was tested in a transaction that was always rolled back. Test and production shared a database, so each command required approval before execution.</p>
+<p><strong>4. Change control.</strong> Every database change had a rollback plan. Tests ran in transactions that always rolled back. Test and production shared a database, so each command required approval before execution.</p>
 <p><strong>5. Pilot scope.</strong> Kept checklists, approvals, and tabular data entry in scope. Deferred automated dashboards and sales data until after the pilot. The screens used sample figures pending data approval.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools (Claude Code, Codex) to help write the application code from briefs I prepared, with an independent review. I set the scope, finalized the specifications and approved each change before it was applied.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">4</p><p class="figure-label">Brands in pilot scope</p></div><div class="figure-cell"><p class="figure-number">about 120</p><p class="figure-label">Code changes approved</p></div><div class="figure-cell"><p class="figure-number">nearly 50</p><p class="figure-label">Database changes approved</p></div></div><ul>
@@ -77,28 +81,31 @@
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
 <li><strong>Evidence.</strong> Evidence images are redrawings with sample figures. The original screenshots contain internal data.</li>
-<li><strong>Lesson.</strong> Independent review caught most access-control issues. Documenting the rules in task briefs helps AI agents apply them consistently.</li>
+<li><strong>What I learned.</strong> Independent review caught most access-control issues. A rule is applied consistently only once it is written into the task brief.</li>
 <li><strong>What I would change.</strong> Separate test and production databases from the start to reduce reliance on command-by-command approval.</li>
 <li><strong>Further learning.</strong> Test and production environment management and basic test automation.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> AI agents (Claude Code, Codex) wrote the code from task briefs I wrote. Another agent reviewed the work independently. I set the scope, finalized the specifications, and approved each change before it was applied.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../mua-hang-cong-no/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../mua-hang-cong-no/index.html">
 <div class="card-thumb"><img src="../../../assets/img/mua-hang-cong-no/chuoi-duyet.png" loading="lazy" width="2400" height="1500" alt="Multilevel approval diagram from planning to payment"></div><div class="card-body"><p class="card-role">Business Analyst · UpBase</p><h3>Purchasing and accounts payable</h3><p class="card-result">Identified about 10 discrepancies between documentation and the existing system before development, including possible double-counting of payables that could trigger false credit limit alerts.</p><ul class="card-skills"><li>Lark Base</li><li>Lark Docs, Sheets</li><li>Lark Whiteboard</li><li>HTML wireframe</li></ul></div></a>
 <a class="card" href="../van-hanh-du-lieu/index.html">
 <div class="card-thumb"><img src="../../../assets/img/van-hanh-du-lieu/doi-soat-6-ben.png" loading="lazy" width="2400" height="1500" alt="Diagram of the parties reconciling livestream hours and the two billing and payment paths"></div><div class="card-body"><p class="card-role">Digital transformation · Data operations (UpBase, internship and probation)</p><h3>Operations and data</h3><p class="card-result">Livestream procedure v3.0, issued in 10/2026, established month-end reconciliation among 6 parties.</p><ul class="card-skills"><li>Lark Docs, Lark Base</li><li>PostgreSQL (read-only SQL)</li><li>SPSS</li></ul></div></a>
 <a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Line chart of the default rate by approval rate, with the proposed cut-off marked"></div><div class="card-body"><p class="card-role">Data Analyst · personal project</p><h3>Consumer credit risk and loan approval cut-off</h3><p class="card-result">At a 75% approval rate, the default rate among approved applications is 4.60% versus 8.11% when approving all, on a test set of 92,221 applications.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

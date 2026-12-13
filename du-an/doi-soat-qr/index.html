@@ -12,15 +12,15 @@
   <script src="../../assets/js/lightbox.js" defer></script>
   <script src="../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Dự án</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Làm việc với AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Dự án</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">Cách làm việc</a></li>
           <li><a href="../../index.html#ky-nang">Kỹ năng</a></li>
           <li><a href="#lien-he">Liên hệ</a></li>
         </ul>
@@ -29,29 +29,32 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>Thu tiền bằng QR động và tự động đối soát</h1>
-    <p class="lead">Phân tích nghiệp vụ thu tiền qua kết nối ngân hàng cho doanh nghiệp vừa và nhỏ</p>
-    <dl class="project-facts">
-      <div><dt>Vai trò</dt><dd>Business Analyst</dd></div>
-      <div><dt>Thời gian</dt><dd>12/2026</dd></div>
-      <div><dt>Phạm vi</dt><dd>Dự án cá nhân; phần mềm kế toán, Hub kết nối ngân hàng và dữ liệu đều là giả định; chưa triển khai thực tế</dd></div>
-      <div><dt>Công cụ</dt><dd>BPMN 2.0 (bpmn.io) · PlantUML · OpenAPI 3 · Postman · dbdiagram (DBML) · SQL (SQLite) · Excel · Word · Jira · Confluence</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>Thu tiền bằng QR động và tự động đối soát</h1>
+      <p class="lead">Phân tích nghiệp vụ thu tiền qua kết nối ngân hàng cho doanh nghiệp vừa và nhỏ</p>
+      <dl class="project-facts">
+        <div><dt>Vai trò</dt><dd>Business Analyst</dd></div>
+        <div><dt>Thời gian</dt><dd>12/2026</dd></div>
+        <div><dt>Phạm vi</dt><dd>Dự án cá nhân; phần mềm kế toán, Hub kết nối ngân hàng và dữ liệu đều là giả định; chưa triển khai thực tế</dd></div>
+        <div><dt>Công cụ</dt><dd>BPMN 2.0 (bpmn.io) · PlantUML · OpenAPI 3 · Postman · dbdiagram (DBML) · SQL (SQLite) · Excel · Word · Jira · Confluence</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Mục lục">
-    <h2>Mục lục</h2>
-    <ul><li><a href="#bai-toan">Bài toán</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Mục lục">
+      <h2>Mục lục</h2>
+      <ul><li><a href="#bai-toan">Bài toán</a></li>
 <li><a href="#cach-lam">Cách làm</a></li>
 <li><a href="#ket-qua">Kết quả</a></li>
 <li><a href="#bang-chung">Bằng chứng</a></li>
 <li><a href="#gioi-han">Giới hạn và hướng học tiếp</a></li>
 <li><a href="#du-an-lien-quan">Dự án liên quan</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
-<p>Doanh nghiệp vừa và nhỏ nhận chuyển khoản trả hoá đơn, rồi kế toán tải sao kê và dò từng dòng với sổ công nợ. Dự án cá nhân: viết BRS (tài liệu yêu cầu nghiệp vụ), quy tắc khớp, đặc tả API, backlog và kịch bản UAT (kiểm thử chấp nhận người dùng).</p>
-<p>Đề tài giả định phần mềm kế toán nhận thông báo biến động số dư (webhook) từ &quot;Hub kết nối ngân hàng&quot;, tự khớp với hoá đơn, lập chứng từ thu và đưa giao dịch không khớp vào hàng chờ. Dữ liệu là giả lập; phân tích thị trường chỉ dùng tài liệu công khai.</p>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Bài toán</h2>
+<p>Doanh nghiệp vừa và nhỏ nhận chuyển khoản trả hoá đơn, rồi kế toán tải sao kê và dò từng dòng với sổ công nợ. Đây là dự án cá nhân. Tôi viết BRS (tài liệu yêu cầu nghiệp vụ), quy tắc khớp, đặc tả API, backlog và kịch bản UAT (kiểm thử chấp nhận người dùng).</p>
+<p>Đề tài giả định phần mềm kế toán nhận thông báo biến động số dư (webhook) từ &quot;Hub kết nối ngân hàng&quot;. Phần mềm tự khớp giao dịch với hoá đơn, lập chứng từ thu và đưa giao dịch không khớp vào hàng chờ. Dữ liệu là giả lập; phân tích thị trường chỉ dùng tài liệu công khai.</p>
 </section>
 <section class="article-section" aria-labelledby="cach-lam"><h2 id="cach-lam">Cách làm</h2>
 <p><strong>1. Xem thị trường.</strong> So sánh 4 nhóm giải pháp, đề xuất 5 cải tiến kèm đánh đổi.</p>
@@ -60,6 +63,7 @@
 <p><strong>4. Đặc tả tích hợp.</strong> Sơ đồ tuần tự có webhook gửi lại và khoá idempotency (để một giao dịch chỉ ghi sổ một lần). OpenAPI 3 gồm 5 API, chữ ký HMAC; Postman đạt 96/96 kiểm tra trên máy chủ giả lập.</p>
 <p><strong>5. Kiểm quy tắc bằng SQL.</strong> Sinh 200 hoá đơn và 250 sự kiện webhook phủ đủ 9 trường hợp, từ trả thiếu, trả thừa đến hoàn tiền.</p>
 <p><strong>6. Thử gợi ý khớp bằng AI.</strong> Chấm điểm 30 giao dịch sai cú pháp; chọn ngưỡng 0,9 vì không có gợi ý sai, ca còn lại chuyển người duyệt.</p>
+<p class="ai-note"><strong>Công cụ AI.</strong> Dữ liệu mẫu, truy vấn SQL, đặc tả API, sơ đồ và bản mẫu màn hình làm với sự hỗ trợ của công cụ AI. Tôi chọn đề tài, duyệt quy tắc khớp và ngưỡng gợi ý, rồi kiểm chéo kết quả.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Kết quả</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">77,3%</p><p class="figure-label">Giao dịch giả lập khớp tự động</p></div><div class="figure-cell"><p class="figure-number">55</p><p class="figure-label">Giao dịch vào hàng chờ ngoại lệ</p></div><div class="figure-cell"><p class="figure-number">38</p><p class="figure-label">Test case UAT</p></div></div><ul>
@@ -77,28 +81,31 @@
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Giới hạn và hướng học tiếp</h2>
 <ul>
 <li><strong>Giới hạn.</strong> Dữ liệu tự sinh nên tỷ lệ khớp chỉ minh hoạ cách đo; một số điểm pháp lý cần kiểm lại. Chưa chạy trên hệ thống thật.</li>
-<li><strong>Bài học.</strong> Chốt bộ mã trạng thái và mã lỗi trước khi viết giúp BRS, API, SQL và test case không lệch nhau.</li>
+<li><strong>Điều tôi học được.</strong> Chốt bộ mã trạng thái và mã lỗi trước khi viết giúp BRS, API, SQL và test case không lệch nhau.</li>
 <li><strong>Sẽ làm khác.</strong> Hỏi người làm kế toán công nợ cách họ dò sao kê trước khi vẽ quy trình hiện tại.</li>
 <li><strong>Cần học thêm.</strong> Bảo mật API và webhook; chuẩn QR và thanh toán liên ngân hàng tại Việt Nam; kế toán công nợ và chứng từ điện tử; ISO 20022.</li>
-</ul><aside class="ai-note"><strong>Vai trò của AI.</strong> AI (Claude Code, Codex) dựng dữ liệu mẫu, truy vấn SQL, đặc tả API, sơ đồ và bản mẫu màn hình theo đặc tả; tôi chọn đề tài, duyệt quy tắc khớp và ngưỡng tin cậy của AI, kiểm tra chéo kết quả.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Dự án liên quan</h2>
-    <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Dự án liên quan</h2>
+      <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Đường tỷ lệ nợ xấu theo mức duyệt, đánh dấu ngưỡng được đề xuất"></div><div class="card-body"><p class="card-role">Data Analyst · dự án cá nhân</p><h3>Rủi ro tín dụng tiêu dùng và ngưỡng duyệt vay</h3><p class="card-result">Duyệt 75% hồ sơ cho tỷ lệ nợ xấu nhóm được duyệt là 4,60%, so với 8,11% khi duyệt tất cả, trên tập kiểm tra 92.221 hồ sơ.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a>
 <a class="card" href="../vay-tin-chap-so/index.html">
 <div class="card-thumb"><img src="../../assets/img/vay-tin-chap-so/bpmn-l1-moi.png" loading="lazy" width="2400" height="1542" alt="Sơ đồ BPMN luồng vay đề xuất với các thay đổi được đánh dấu"></div><div class="card-body"><p class="card-role">Business Analyst · dự án cá nhân</p><h3>Vay tín chấp số</h3><p class="card-result">Bộ đặc tả gồm BRD với 22 yêu cầu chức năng, 15 user story trên Jira và 30 test case UAT.</p><ul class="card-skills"><li>BPMN</li><li>Jira</li><li>Confluence</li></ul></div></a>
 <a class="card" href="../so-sanh-ngan-hang/index.html">
 <div class="card-thumb"><img src="../../assets/img/so-sanh-ngan-hang/dashboard-web.png" loading="lazy" width="1440" height="2265" alt="Bảng điều khiển web so sánh chỉ số ngân hàng, có bộ lọc và biểu đồ theo năm"></div><div class="card-body"><p class="card-role">Phân tích tài chính · dự án cá nhân</p><h3>ROE của MB đến từ đâu</h3><p class="card-result">Tách ROE của 5 ngân hàng giai đoạn 2021-2025 bằng Excel, tính lại bằng SQL và dựng dashboard web có bộ lọc.</p><ul class="card-skills"><li>Excel</li><li>SQL (SQLite)</li><li>Dashboard web</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Liên hệ</h2>
-      <p>Tôi đang tìm vị trí Business Analyst hoặc Data Analyst trong ngân hàng – tài chính từ năm 2027 và mong có dịp trao đổi thêm về các dự án trên.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Liên hệ</h2>
+        <p>Tôi đang tìm vị trí thực tập hoặc fresher BA, DA trong ngân hàng – tài chính từ năm 2027. Tôi muốn học từ công việc thật và góp phần vào việc của nhóm. Rất mong được trao đổi thêm về các dự án trên.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../files/CV_GiapHuyHoang_DA.pdf" download>Tải CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>

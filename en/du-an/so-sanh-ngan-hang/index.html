@@ -12,15 +12,15 @@
   <script src="../../../assets/js/lightbox.js" defer></script>
   <script src="../../../assets/js/project-toc.js" defer></script>
 </head>
-<body>
+<body class="project-page">
   <a class="skip-link" href="#noi-dung">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="logo" href="../../index.html">Giáp Huy Hoàng</a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="../../index.html#du-an">Projects</a></li>
-          <li><a href="../../index.html#lam-viec-voi-ai">Working with AI</a></li>
+          <li><a href="../../index.html#du-an" aria-current="true">Projects</a></li>
+          <li><a href="../../index.html#lam-viec-voi-ai">How I work</a></li>
           <li><a href="../../index.html#ky-nang">Skills</a></li>
           <li><a href="#lien-he">Contact</a></li>
         </ul>
@@ -29,27 +29,30 @@
     </div>
   </header>
   <main id="noi-dung" tabindex="-1">
-    <article class="wrap project-layout prose">
+    <article>
   <header class="project-heading">
-    <h1>What drives MB&#x27;s ROE?</h1>
-    <p class="lead">Comparing MB with 4 banks using 2021-2025 financial statements</p>
-    <dl class="project-facts">
-      <div><dt>Role</dt><dd>Business Analyst · Personal project</dd></div>
-      <div><dt>Period</dt><dd>12/2026</dd></div>
-      <div><dt>Scope</dt><dd>Personal analysis exercise using publicly available audited financial statements</dd></div>
-      <div><dt>Tools</dt><dd>Excel (formulas, charts) · SQL (SQLite) · Web dashboard (Chart.js) · Python · Consolidated financial statements</dd></div>
-    </dl>
+    <div class="wrap">
+      <h1>What drives MB&#x27;s ROE?</h1>
+      <p class="lead">Comparing MB with 4 banks using 2021-2025 financial statements</p>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Business Analyst · Personal project</dd></div>
+        <div><dt>Period</dt><dd>12/2026</dd></div>
+        <div><dt>Scope</dt><dd>Personal analysis exercise using publicly available audited financial statements</dd></div>
+        <div><dt>Tools</dt><dd>Excel (formulas, charts) · SQL (SQLite) · Web dashboard (Chart.js) · Python · Consolidated financial statements</dd></div>
+      </dl>
+    </div>
   </header>
-  <nav class="project-toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ul><li><a href="#bai-toan">Problem</a></li>
+  <div class="wrap project-layout prose">
+    <nav class="project-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#bai-toan">Problem</a></li>
 <li><a href="#cach-lam">Approach</a></li>
 <li><a href="#ket-qua">Results</a></li>
 <li><a href="#bang-chung">Evidence</a></li>
 <li><a href="#gioi-han">Limits and next steps</a></li>
 <li><a href="#du-an-lien-quan">Related projects</a></li></ul>
-  </nav>
-  <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
+    </nav>
+    <section class="article-section" aria-labelledby="bai-toan"><h2 id="bai-toan">Problem</h2>
 <p>This personal analysis exercise explored the drivers of MB&#x27;s ROE (return on equity) relative to Vietcombank, Techcombank, ACB, and VPBank in 2021-2025.</p>
 <p>I reconciled the data, decomposed ROE in Excel, recalculated it in SQL, and built a dashboard for this personal project.</p>
 <p>Personal analysis exercise based on public data; not an assessment or investment recommendation.</p>
@@ -60,18 +63,19 @@
 <p><strong>2. Calculation conventions.</strong> ROE uses profit and equity attributable to the parent bank&#x27;s shareholders. Averages use opening and closing balances. CAR (capital adequacy ratio) is blank for years where no figure was found.</p>
 <p><strong>3. ROE decomposition in Excel.</strong> Broke ROE down into net interest income divided by average total assets (a proxy for NIM, or net interest margin), noninterest income, expenses, provisions, taxes, and leverage. A check column compares the decomposed ROE with the direct calculation.</p>
 <p><strong>4. Recalculation in SQL.</strong> Used the same source figures to recalculate the metrics, including the NIM proxy, ROE, and the components of ROA (return on assets). All 10 checked figures matched Excel.</p>
+<p class="ai-note"><strong>AI tools.</strong> I used AI tools to help read reports, write code and draft content. I set the calculation conventions, cross-checked each figure and interpreted the results.</p>
 </section>
 <section class="article-section" aria-labelledby="ket-qua"><h2 id="ket-qua">Results</h2>
 <div class="figure-strip"><div class="figure-cell"><p class="figure-number">23.5%</p><p class="figure-label">MB’s average ROE</p></div><div class="figure-cell"><p class="figure-number">10.2×</p><p class="figure-label">MB’s average leverage</p></div></div><ul>
 <li><strong>MB’s ROE.</strong> MB had the highest average ROE in the group in 2021-2025, at 23.5%. Income margin on assets and leverage were the main contributors.</li>
 </ul>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">2021-2025 average</th><th scope="col">MB</th><th scope="col">Techcombank</th><th scope="col">ACB</th></tr></thead><tbody><tr><td>ROA</td><td>2.37%</td><td>2.80%</td><td>2.12%</td></tr><tr><td>Leverage</td><td>10.2×</td><td>6.4×</td><td>10.8×</td></tr><tr><td>ROE</td><td>23.5%</td><td>17.6%</td><td>22.9%</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">2021-2025 average</th><th scope="col">MB</th><th scope="col">Techcombank</th><th scope="col">ACB</th></tr></thead><tbody><tr><td>ROA</td><td>2.37%</td><td>2.80%</td><td>2.12%</td></tr><tr><td>Leverage</td><td>10.2×</td><td>6.4×</td><td>10.8×</td></tr><tr><td>ROE</td><td>23.5%</td><td>17.6%</td><td>22.9%</td></tr></tbody></table></div>
 <ul>
 <li><strong>2021-2025 averages.</strong> Techcombank had a higher ROA than MB. Leverage of 10.2× contributed to MB&#x27;s higher ROE. MB&#x27;s provision expense was 1.06% of average assets, the second-highest in the group.</li>
 <li><strong>Metrics to monitor.</strong> In 2025, MB&#x27;s loans increased by 39.6% and customer deposits by 29.0%. Nonperforming loan coverage fell from 268% in 2021 to 94% in 2025. The 2025 CAR also warrants monitoring. The metrics use MB&#x27;s consolidated figures, excluding MBV.</li>
 <li><strong>Deliverables.</strong> An Excel workbook with 5 sheets, annotated SQL, a web dashboard, a 2-page memo, a source register, and a reconciliation table.</li>
 </ul>
-<p>Sources include 2021-2025 audited consolidated financial statements for 5 banks and annual reports for CAR. The ratios were calculated for this exercise.</p>
+<p>Sources include 2021-2025 audited consolidated financial statements for 5 banks and annual reports for CAR. I calculated the ratios for this exercise.</p>
 </section>
 <section class="article-section article-wide" aria-labelledby="bang-chung"><h2 id="bang-chung">Evidence</h2>
 <div class="image-grid evidence-grid" data-lightbox-group><figure><a href="../../../assets/img/so-sanh-ngan-hang/excel-tach-roe.png"><img src="../../../assets/img/so-sanh-ngan-hang/excel-tach-roe.png" loading="lazy" width="2312" height="1013" alt="Formula-based ROE breakdown with a validation column, shown for 3 banks."></a><figcaption>Formula-based ROE breakdown with a validation column, shown for 3 banks.</figcaption></figure><figure><a href="../../../assets/img/so-sanh-ngan-hang/sql-doi-chieu.png"><img src="../../../assets/img/so-sanh-ngan-hang/sql-doi-chieu.png" loading="lazy" width="1120" height="635" alt="SQL recalculation of the metrics, with 10 results checked against Excel."></a><figcaption>SQL recalculation of the metrics, with 10 results checked against Excel.</figcaption></figure><figure><a href="../../../assets/img/so-sanh-ngan-hang/nguon-doi-chieu.png"><img src="../../../assets/img/so-sanh-ngan-hang/nguon-doi-chieu.png" loading="lazy" width="1120" height="865" alt="Source register showing the source page for each figure and retaining original values for reconciliation."></a><figcaption>Source register showing the source page for each figure and retaining original values for reconciliation.</figcaption></figure><figure class="portrait"><a href="../../../assets/img/so-sanh-ngan-hang/dashboard-excel.png"><img src="../../../assets/img/so-sanh-ngan-hang/dashboard-excel.png" loading="lazy" width="2160" height="2756" alt="Excel dashboard with 8 charts comparing banks over 2021-2025."></a><figcaption>Excel dashboard with 8 charts comparing banks over 2021-2025.</figcaption></figure></div>
@@ -100,28 +104,31 @@ FROM v_binh_quan;</code></pre>
 <section class="article-section" aria-labelledby="gioi-han"><h2 id="gioi-han">Limits and next steps</h2>
 <ul>
 <li><strong>Limits.</strong> A risk assessment would require additional information on each bank&#x27;s loan mix and strategy.</li>
-<li><strong>Lesson.</strong> Comparisons require consistent formulas and reporting scope. Retaining originally reported and restated figures supports traceability.</li>
+<li><strong>What I learned.</strong> Comparisons require consistent formulas and reporting scope. Keeping both the originally reported and restated figures makes them easier to trace.</li>
 <li><strong>What I would change.</strong> Add asset quality by loan classification and loan portfolio mix before interpreting provision expenses.</li>
 <li><strong>Further learning.</strong> Basel capital standards, CAR interpretation, financial statement notes, and Power BI dashboard development.</li>
-</ul><aside class="ai-note"><strong>Role of AI.</strong> Claude and Codex helped read reports, write code, and draft content. I set the calculation conventions, cross-checked each figure, and interpreted the results.</aside>
+</ul>
 </section>
-  <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
-    <h2 id="du-an-lien-quan">Related projects</h2>
-    <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
+    <section class="article-section article-wide related" aria-labelledby="du-an-lien-quan">
+      <h2 id="du-an-lien-quan">Related projects</h2>
+      <div class="card-grid"><a class="card" href="../rui-ro-tin-dung/index.html">
 <div class="card-thumb"><img src="../../../assets/img/rui-ro-tin-dung/the-danh-doi-duyet-no-xau.png" loading="lazy" width="1200" height="750" alt="Line chart of the default rate by approval rate, with the proposed cut-off marked"></div><div class="card-body"><p class="card-role">Data Analyst · personal project</p><h3>Consumer credit risk and loan approval cut-off</h3><p class="card-result">At a 75% approval rate, the default rate among approved applications is 4.60% versus 8.11% when approving all, on a test set of 92,221 applications.</p><ul class="card-skills"><li>SQL</li><li>Power BI</li><li>Python</li></ul></div></a>
 <a class="card" href="../doi-soat-qr/index.html">
 <div class="card-thumb"><img src="../../../assets/img/doi-soat-qr/man-2-hang-cho.png" loading="lazy" width="1440" height="945" alt="Transaction exception queue showing reason codes and confidence in suggested matches"></div><div class="card-body"><p class="card-role">Business Analyst · personal project</p><h3>QR payments and automated reconciliation</h3><p class="card-result">SQL auto-matched 187 of 242 transactions (77.3%) on simulated data.</p><ul class="card-skills"><li>BPMN</li><li>OpenAPI</li><li>Postman</li><li>SQL (SQLite)</li></ul></div></a>
 <a class="card" href="../vay-tin-chap-so/index.html">
 <div class="card-thumb"><img src="../../../assets/img/vay-tin-chap-so/bpmn-l1-moi.png" loading="lazy" width="2400" height="1542" alt="BPMN diagram of the proposed lending process with changes marked"></div><div class="card-body"><p class="card-role">Business Analyst · personal project</p><h3>Digital unsecured lending</h3><p class="card-result">The specification includes a BRD with 22 functional requirements, 15 user stories in Jira, and 30 UAT test cases.</p><ul class="card-skills"><li>BPMN</li><li>Jira</li><li>Confluence</li></ul></div></a></div>
-  </section>
+    </section>
+  </div>
 </article>
 
-    <section class="wrap contact" id="lien-he">
-      <h2>Contact</h2>
-      <p>I am seeking a Business Analyst or Data Analyst role in banking and finance from 2027 and would welcome the opportunity to discuss these projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
-        <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+    <section class="contact" id="lien-he">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I am looking for a BA or DA internship or entry-level role in banking and finance from 2027. I want to learn through hands-on work and contribute to the team. I would welcome the chance to discuss these projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../files/CV_GiapHuyHoang_DA.pdf" download>Download CV</a>
+          <a class="btn btn-secondary" href="mailto:huyhoang123ct@gmail.com">huyhoang123ct@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>
