@@ -1,201 +1,162 @@
-Viết theo `design-system/portfolio/VAN-PHONG.md`.
-
 # Thêm dự án vào portfolio
 
-1. Chép file mẫu ở cuối hướng dẫn vào `content/projects/<slug>.md`, rồi thay nội dung. Dùng cùng một `<slug>` cho tên file, khóa `slug` và tên thư mục chứa tài nguyên.
-2. Đặt ảnh bìa SVG tại `assets/img/covers/<slug>.svg`, ảnh minh họa trong `assets/img/<slug>/` và tài liệu trong `files/<slug>/`. Ghi đường dẫn từ gốc portfolio. Dùng tên file không dấu, không khoảng trắng. Ảnh bìa nên có `viewBox="0 0 1200 750"` và `preserveAspectRatio="xMidYMid meet"` để hiện trọn khung trên điện thoại.
-3. Tại thư mục gốc portfolio, chạy `python build.py` và xử lý cảnh báo. Mở `du-an/<slug>/index.html` bằng trình duyệt để kiểm bố cục, ảnh, liên kết và nút tải xuống. Kiểm thêm thẻ dự án trên `index.html`.
-4. Khi đã kiểm xong, dùng `git status` để rà các thay đổi. Thêm file Markdown, ảnh, tài liệu tải xuống và các trang HTML được tạo hoặc cập nhật vào commit, rồi `git push` nhánh đang làm. GitHub Pages chỉ đăng nhánh `main`: trang thật đổi sau khi gộp vào `main` và push, thường mất 1–2 phút.
+Viết theo `design-system/portfolio/VAN-PHONG.md` và đối chiếu khuôn v6 trong `design-system/portfolio/MASTER.md`.
 
-## Thông tin đầu file (front matter)
+1. Chép mẫu bên dưới vào `content/projects/<slug>.md`. Dùng cùng một slug cho tên file, khóa `slug` và thư mục tài nguyên.
+2. Lưu ảnh bằng chứng ở `assets/img/<slug>/` và tài liệu được phép công khai ở `files/<slug>/`. Viết đường dẫn từ gốc portfolio, dùng tên file không dấu và không có khoảng trắng. Chọn một ảnh bằng chứng làm ảnh thu nhỏ, ưu tiên ảnh dễ nhận ra khi cắt theo tỷ lệ 16:10 từ phía trên.
+3. Thêm bản tiếng Anh tại `content/en/projects/<slug>.md`. Giữ slug, nhóm, thứ tự, số liệu và tệp đích. Dịch tiêu đề, chú thích ảnh, nhãn tải xuống và văn bản hiển thị.
+4. Chạy `python build.py` từ gốc repo. Đọc kết quả kiểm đường dẫn khoá, cảnh báo và danh sách liên kết ngoài. Kiểm trang dự án, thẻ trang chủ và liên kết chuyển ngôn ngữ ở cả hai bản.
+5. Mở trang bằng trình duyệt ở 1440, 768 và 390 px. Thử phím Tab, mở ảnh bằng bàn phím, dùng mũi tên để chuyển ảnh và Esc để đóng. Kiểm bảng hoặc đoạn mã rộng cuộn trong khung.
 
-Đặt khối này ngay đầu file, giữa hai dòng `---`. Viết mỗi khóa một dòng theo dạng `khóa: giá trị`, giữ nguyên tên khóa, mỗi khóa chỉ xuất hiện một lần. Có thể bỏ các dòng tùy chọn.
+## Thông tin đầu file
 
-| Khóa | Yêu cầu | Ví dụ | Ý nghĩa |
+Mỗi khóa có một dòng dạng `khóa: giá trị` giữa hai dòng `---`. Dùng `|` để ngăn các mục trong một giá trị.
+
+| Khóa | Yêu cầu | Giá trị |
+| --- | --- | --- |
+| `title`, `headline` | Bắt buộc | Tên dự án và một câu mô tả. |
+| `slug`, `order` | Bắt buộc | Slug riêng gồm chữ thường không dấu, số và gạch nối. Giá trị `order` là số nguyên nhỏ đứng trước. |
+| `group` | Tùy chọn | `ngan-hang` hoặc `fintech` vào nhóm Ngân hàng và fintech. `upbase` vào nhóm Công việc tại UpBase và là mặc định. |
+| `role`, `period`, `scope` | Bắt buộc | Vai trò, thời gian và phạm vi. |
+| `org`, `tools` | Tùy chọn | Đơn vị được phép công khai và các công cụ đã dùng. Mỗi công cụ ngăn bằng `\|`. |
+| `ai` | Bắt buộc | Phần AI hỗ trợ và phần bạn tự quyết. Hiện cuối mục Giới hạn. |
+| `result` | Bắt buộc | Một câu kết quả có số cho thẻ. Có thể in đậm số chính. |
+| `card_role` | Bắt buộc | Vai trò trên thẻ, ví dụ `Data Analyst · dự án cá nhân`. |
+| `thumb`, `thumb_alt` | Bắt buộc | Đường dẫn một ảnh bằng chứng sẵn có và mô tả cụ thể của ảnh. |
+| `skills` | Tùy chọn | Tối đa bốn kỹ năng ngăn bằng `\|`, ví dụ `SQL \| Power BI \| Python`. |
+| `figures` | Bắt buộc | Hai hoặc ba mục dạng `số=nhãn`. Dùng số có trong kết quả dự án. |
+| `downloads` | Tùy chọn | Các mục dạng `Nhãn=đường/dẫn/file` trong Bằng chứng. Tệp `.html` mở ở tab mới. Các tệp khác được tải xuống. |
+| `hidden` | Tùy chọn | `true` bỏ qua dự án khi dựng. Chỉ dùng cho dự án ngoài danh sách trang khoá. |
+| `cover`, `cover_alt`, `tag`, `tag_style` | Tùy chọn | Khóa cũ, build bỏ qua. |
+
+## Sáu mục trên trang dự án
+
+| Thứ tự | Việt | Anh | ID |
 | --- | --- | --- | --- |
-| `title` | Bắt buộc | `Đối soát mẫu` | Tên dự án. |
-| `headline` | Bắt buộc | `Chuẩn hóa cách kiểm tra dữ liệu` | Mô tả ngắn dưới tên dự án và trên thẻ dự án. |
-| `slug` | Bắt buộc | `doi-soat-mau` | Tên dùng trong địa chỉ trang. Dùng chữ thường `a–z`, số `0–9` và gạch nối giữa các cụm. Mỗi dự án có một slug riêng. |
-| `order` | Bắt buộc | `5` | Số nguyên để sắp xếp thẻ dự án. Số nhỏ đứng trước. Chọn số riêng để thứ tự dễ kiểm soát. |
-| `group` | Tùy chọn | `upbase` | Dùng `ngan-hang` hoặc `fintech` để hiện thẻ lớn cùng nhóm Ngân hàng và fintech. Dùng `upbase` cho công việc tại UpBase. Thẻ xếp theo `order` trong nhóm. Bỏ khóa này thì thẻ vào nhóm cuối. |
-| `hidden` | Tùy chọn | `true` | Ẩn dự án khỏi trang chủ và danh sách liên quan, đồng thời bỏ qua bước tạo trang VI và EN trong lần dựng. |
-| `role` | Bắt buộc | `Business Analyst` | Vai trò của bạn. |
-| `period` | Bắt buộc | `11/2026` | Thời gian thực hiện. |
-| `scope` | Bắt buộc | `Dự án cá nhân, dữ liệu minh họa` | Phạm vi công việc và nguồn dữ liệu. |
-| `ai` | Bắt buộc | `AI hỗ trợ soạn nháp, tôi chọn quy tắc đối soát và duyệt kết quả.` | Một câu về phần AI hỗ trợ và phần bạn tự quyết. Ghi chú hiện cuối bài. |
-| `result` | Bắt buộc | `Bảng kiểm ghi nguyên nhân của **3 chênh lệch** trong dữ liệu mẫu.` | Kết quả ngắn trên thẻ ở trang chủ. Có thể dùng chữ đậm và liên kết Markdown. |
-| `cover` | Bắt buộc | `assets/img/covers/doi-soat-mau.svg` | Đường dẫn ảnh bìa trên thẻ dự án. |
-| `cover_alt` | Bắt buộc | `Sơ đồ quy trình đối soát` | Mô tả nội dung ảnh bìa cho người dùng trình đọc màn hình. |
-| `tag` | Tùy chọn | `Vận hành · Dữ liệu` | Nhãn ngắn trên thẻ và đầu trang dự án. |
-| `tag_style` | Tùy chọn | `bank` | Dùng `bank` để đổi màu nhãn sang tông vàng. Bỏ dòng này để dùng kiểu mặc định. |
-| `org` | Tùy chọn | `UpBase` | Đơn vị được phép công khai. Hiện cạnh vai trò. |
-| `tools` | Tùy chọn | `SQL \| Bảng tính` | Các công cụ, cách nhau bằng dấu `\|`. |
-| `downloads` | Tùy chọn | `Tải bảng mẫu=files/doi-soat-mau/bang-mau.xlsx \| Xem bảng điều khiển=files/doi-soat-mau/dashboard/index.html` | Mỗi nút có dạng `Nhãn=đường/dẫn/file`. Ngăn cách các nút bằng dấu `\|`. Tệp `.html` mở trong tab mới, các tệp khác dùng để tải xuống. |
+| 1 | Bài toán | Problem | `bai-toan` |
+| 2 | Cách làm | Approach | `cach-lam` |
+| 3 | Kết quả | Results | `ket-qua` |
+| 4 | Bằng chứng | Evidence | `bang-chung` |
+| 5 | Giới hạn và hướng học tiếp | Limits and next steps | `gioi-han` |
+| 6 | Dự án liên quan | Related projects | `du-an-lien-quan` |
 
-## Thân bài
+Viết năm tiêu đề đầu bằng `##`, đúng tên và thứ tự. Build tự tạo mục cuối, ưu tiên dự án cùng nhóm rồi xếp theo `order`. Dùng `###` cho tiêu đề con. Khi chuyển bài cũ, gộp thông tin còn cần từ Tóm tắt vào Bài toán và giữ các sự kiện, số liệu gốc.
 
-Giữ đúng sáu tiêu đề `##` theo thứ tự sau.
+- Nêu nguồn dữ liệu và vai trò ở Bài toán. Đánh số các bước ở Cách làm. Build chèn các số lớn từ `figures` vào đầu Kết quả.
+- Giữ 2–6 ý trong Giới hạn và hướng học tiếp. Nêu giới hạn cụ thể, bài học và việc cần tìm hiểu thêm.
+- Thân bài tối đa 650 chữ ở bản VI và 750 từ ở bản EN. Chú thích ảnh tính vào giới hạn. Build bỏ qua bảng và khối mã nằm trong Bằng chứng khi đếm.
+- Dùng dòng trống để ngăn các đoạn. Viết liên kết bằng `[nhãn](đường/dẫn)` và mã hóa khoảng trắng trong địa chỉ thành `%20`.
 
-1. **Tóm tắt.** Viết đúng ba dòng `- **Bối cảnh.** …`, `- **Vai trò.** …`, `- **Kết quả.** …` để hiện thành ba ô.
-2. **Bối cảnh.** Nêu lý do thực hiện và giới hạn nguồn dữ liệu.
-3. **Cách tiếp cận.** Đánh số các bước đã làm.
-4. **Bằng chứng.** Đặt sau Cách tiếp cận và trước Kết quả. Hiện sẵn 3–4 ảnh. Có thể dùng hai khối trước/sau để hiện đủ bốn ảnh. Đưa ảnh còn lại vào khối Xem thêm bằng chứng.
-5. **Kết quả.** Nêu sản phẩm, số liệu đo được và giới hạn.
-6. **Bài học và hướng học tiếp.** Viết 2–6 dòng bắt đầu bằng `- `, nêu bài học và việc cần tìm hiểu thêm.
+### Bằng chứng
 
-- Đoạn văn cách nhau bằng dòng trống. Các dòng liền nhau trong cùng đoạn được nối bằng dấu cách.
-- Dùng `## Tiêu đề` cho mục chính và `### Tiêu đề` cho mục con. Dùng `**chữ đậm**` hoặc `[tên liên kết](đường/dẫn)` trong câu. Với đường dẫn có khoảng trắng, dùng `%20`.
-- Dùng `- Mục` hoặc `1. Mục` cho danh sách một cấp. Có thể bắt đầu đoạn bằng `**1. Tên bước.**` để làm nổi bật tên bước.
-- Dùng `![Chú thích ảnh](assets/img/<slug>/anh.png)` cho ảnh. Chú thích bắt đầu bằng danh từ hoặc động từ, kết thúc bằng dấu chấm và dài tối đa 140 ký tự.
-- Viết mỗi hàng bảng như `| Ô 1 | Ô 2 |`, có dấu `|` ở hai đầu. Để có hàng tiêu đề, thêm `| --- | --- |` ngay dưới hàng đầu. Nếu cần chú thích, đặt một đoạn ngắn ngay sau bảng, cách bảng và đoạn kế tiếp bằng dòng trống.
-
-Dùng khối trước/sau ở bất kỳ mục nào. Đặt ảnh cũ trước ảnh mới, mỗi ảnh trên một dòng.
-
-Bước dựng trang lấy tỉ lệ của ảnh cao hơn so với bề rộng để làm khung chung cho cả cặp. Nếu một ảnh có tỉ lệ từ 2,2:1 trở lên, hai ảnh xếp dọc và dùng toàn bộ bề rộng vùng ảnh. Các cặp còn lại nằm cạnh nhau từ 768 px. Bấm vào ảnh trong cặp để xem ở kích thước gốc, rồi dùng nút **Kích thước gốc** để chuyển về chế độ vừa khung hoặc phóng lại.
+Đặt 3–4 ảnh hiện sẵn, mỗi ảnh một dòng. Các ảnh liền nhau lên lưới và mở được trong lightbox. Chú thích bắt đầu bằng tên sản phẩm hoặc động từ, kết thúc bằng dấu chấm và dài tối đa 140 ký tự. Dùng khối `:::xem-them` cho các ảnh còn lại và đặt `:::` ở cuối khối.
 
 ```markdown
 :::truoc-sau
-![Trước: Bảng kiểm tra theo từng nguồn.](assets/img/doi-soat-mau/truoc.png)
+![Trước: Bảng kiểm theo từng nguồn.](assets/img/doi-soat-mau/truoc.png)
 ![Sau: Bảng đối soát chung.](assets/img/doi-soat-mau/sau.png)
 :::
-```
 
-Trong mục Bằng chứng, gom ảnh hiện khi người đọc mở phần xem thêm vào khối sau.
-
-```markdown
 :::xem-them
-![Bảng đối chiếu từng nguồn.](assets/img/doi-soat-mau/bang-kiem.png)
+![Bảng quy tắc đối chiếu theo ngày.](assets/img/doi-soat-mau/quy-tac.png)
 :::
 ```
 
-Để nhúng bảng điều khiển, viết dòng sau và đặt tệp cùng tài nguyên đi kèm trong repo. Người đọc có thể mở khung trong tab mới bằng nút **Mở toàn màn hình**.
+Hai ảnh trước/sau đều tính vào số ảnh hiện sẵn. Bản EN dùng tiền tố `Before:` và `After:`. Có thể đặt đoạn văn, tiêu đề con, liên kết, bảng và đoạn SQL ngắn giữa các nhóm ảnh. Dùng `:::nhung Tên khung=files/<slug>/dashboard/index.html` để nhúng một trang HTML nội bộ, kèm nút **Mở toàn màn hình**. Khi đưa đoạn SQL, thêm một câu phía trên nói đoạn mã trả lời câu hỏi gì. Giữ đoạn mã khoảng 15 dòng trở xuống và chỉ đưa bằng chứng được phép công khai.
 
-```markdown
-:::nhung Bảng điều khiển đối soát=files/doi-soat-mau/dashboard/index.html
+### Trang chủ VI và EN
+
+Điền `content/site.md` và `content/en/site.md`. Viết `eyebrow`, `lead`, `facts` và `contact_text` phù hợp với các vị trí ứng tuyển. Nút tải CV của cả hai bản dùng `files/CV_GiapHuyHoang_DA.pdf`. Mỗi tiêu đề `##` trong thân file tạo một cột kỹ năng, nên dùng ba mục.
+
+```text
+stats: 77,3%=Giao dịch khớp tự động trên mẫu=doi-soat-qr | 59=Tính năng được đặc tả=mua-hang-cong-no | 266=Đầu việc được chuẩn hóa=campaign-hub
 ```
 
-Bao đoạn SQL giữa hai hàng rào ba dấu huyền. Có thể bỏ tên ngôn ngữ nếu chỉ cần hiển thị mã dạng văn bản. Đoạn dài cuộn ngang trong khung.
+`stats` có đúng ba mục `số=nhãn=slug`. Build dùng slug tìm tên và liên kết của dự án theo ngôn ngữ hiện tại. `ai_title`, `ai_lead`, `ai_items` và `ai_result` điền phần Làm việc với AI. `ai_items` có bốn mục dạng `Nhãn=Mô tả`.
 
-````markdown
-```sql
-SELECT cot_trang_thai
-FROM bang_mau;
-```
-````
+## Kiểm đường dẫn khoá
 
-## Số liệu và cách làm việc với AI trên trang chủ
+Sau khi ghi HTML, build đọc `duong-dan-khoa.json` để kiểm các trang, ngôn ngữ, tiêu đề dự án, anchor trang chủ, chuyển hướng `#vay-so` và SHA-256 của tệp khoá. Nếu một mục khoá sai, build in `LỖI` và trả mã thoát 1. Build cũng rà `href` và `src` của các trang vừa tạo, cảnh báo đích hoặc anchor nội bộ bị thiếu và liệt kê liên kết ngoài.
 
-Điền các khóa sau trong phần thông tin đầu file của `content/site.md` và `content/en/site.md`. Dùng dấu `|` giữa các mục.
+Khi có thay đổi đã được duyệt, cập nhật dòng tương ứng trong `design-system/portfolio/duong-dan-khoa.md`, rồi cập nhật `pages`, `anchors` hoặc `files` trong JSON cho khớp. Dùng `Get-FileHash -Algorithm SHA256 -LiteralPath 'files/<tệp>'` để lấy mã của tệp được duyệt và ghi mã bằng chữ thường. Dựng lại và kiểm đường dẫn cũ từ các CV liên quan.
 
-| Khóa | Nội dung |
-| --- | --- |
-| `stats` | Đúng ba mục theo dạng `số=nhãn`. Đối chiếu mỗi số với tài liệu dự án. |
-| `ai_title` | Tiêu đề mục làm việc với AI. |
-| `ai_lead` | Đoạn mở đầu ngắn về phạm vi AI hỗ trợ và phần bạn quyết định. |
-| `ai_items` | Đúng bốn mục theo dạng `Nhãn=Mô tả`. Trang tự đánh số theo thứ tự nhập. |
-| `ai_result` | Dòng kết quả dưới bốn thẻ. |
-
-## Bản tiếng Anh
-
-- Chép trang chủ vào `content/en/site.md` và từng dự án vào `content/en/projects/<slug>.md`. Giữ nguyên slug, nhóm, thứ tự, đường dẫn ảnh và file tải xuống. Dịch chữ hiển thị, gồm tên nút tải xuống và chú thích ảnh.
-- Giữ thứ tự sáu mục `Summary`, `Context`, `Approach`, `Evidence`, `Results`, `Lessons and next steps`. Ba nhãn tóm tắt lần lượt là `**Context.**`, `**Role.**`, `**Result.**`. Chú thích cặp ảnh bắt đầu bằng `Before:` và `After:`.
-- Thân bài tiếng Anh tối đa 750 từ. Áp dụng cùng giới hạn ảnh và chú thích như bản Việt. Trong `content/en/site.md`, khoá `cv` trỏ tới CV tiếng Anh (`files/CV_GiapHuyHoang_BA_EN.pdf`); nút hiện nhãn `CV (PDF)`.
-- Chạy `python build.py` để tạo `en/index.html` và `en/du-an/<slug>/index.html`. Khi thiếu bản dịch dự án, build báo `thiếu bản tiếng Anh: <slug>` và nút EN của dự án dẫn tới trang chủ tiếng Anh.
-
-## Vị trí dự án ngân hàng và fintech thứ ba
-
-Tạo bản nháp với `group: fintech` hoặc `group: ngan-hang` và `hidden: true`, hoặc bổ sung file khi nội dung đã sẵn sàng. Để bật dự án, bỏ `hidden` hoặc đổi thành `hidden: false`, thêm bản tiếng Anh cùng slug rồi chạy build. Khối thẻ lớn tự thêm hàng theo số dự án đang hiện. Nếu dự án đã từng được xuất bản, rà lại trang HTML sinh từ lần dựng cũ trước khi đăng.
+Có thể dựng thử từ bốn bản chép trong `.tam` bằng `python build.py --content .tam/<nội-dung> --out .tam/<kết-quả>`. Đặt hai file `site.md` ở đúng cây VI/EN và các dự án cần thử trong `projects/` tương ứng. Build thử dùng các trang đã dựng ở gốc và tài nguyên gốc cho những đích còn lại. Chạy `python build.py` ở gốc để kiểm toàn bộ danh sách khoá.
 
 ## Cảnh báo khi tạo trang
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| `thiếu khoá front matter bắt buộc` | Thêm khóa được nêu và điền giá trị. |
-| `slug bị trùng` | Đặt slug riêng cho dự án. File bị trùng sẽ bị bỏ qua. |
-| `slug không hợp lệ, dùng …` | Sửa slug theo quy tắc ở trên. Chương trình đang lấy tên từ tên file. |
-| `order phải là số nguyên` | Nhập một số nguyên, ví dụ `5`. |
-| `thiếu mục` | Thêm các tiêu đề `##` được nêu, đúng chính tả. |
-| `tiêu đề cũ, đổi thành …` | Dùng tiêu đề mới mà cảnh báo nêu. |
-| `các mục bắt buộc chưa đúng thứ tự hoặc bị lặp` | Giữ mỗi tiêu đề bắt buộc một lần, theo thứ tự trong mẫu. |
-| Cảnh báo về số dòng hoặc thứ tự nhãn tóm tắt | Dùng đúng ba dòng nhãn in đậm theo mẫu. |
-| `nhãn tóm tắt nên kết thúc bằng dấu chấm` | Đổi dấu hai chấm thành dấu chấm trong nhãn in đậm. |
-| Cảnh báo về số ý trong mục Bài học và hướng học tiếp | Viết từ 2 đến 6 dòng danh sách bắt đầu bằng `- `. |
-| `chú thích ảnh không bắt đầu bằng "Tôi"` | Mở đầu bằng tên sản phẩm hoặc việc đã làm. |
-| `có từ tự khen` | Thay các từ được nêu bằng mô tả việc đã làm hoặc kết quả đo được. Kiểm cả mô tả mở đầu và phần liên hệ ở trang chủ. |
-| `phần thân vượt 650 chữ` | Rút gọn thân bài, kể cả tiêu đề và chú thích. |
-| `phần thân có hơn 5 ảnh hiện sẵn` | Đưa ảnh bổ sung vào khối `:::xem-them` trong mục Bằng chứng. |
-| Cảnh báo về ảnh trong mục Bằng chứng | Giữ 3–4 ảnh hiện sẵn, mỗi ảnh một dòng. Rút chú thích còn tối đa 140 ký tự. |
-| Cảnh báo về khối trước/sau, khung nhúng hoặc dòng đóng | So lại cú pháp với các ví dụ trong hướng dẫn. |
-| `group phải là ngan-hang, fintech hoặc upbase` | Chọn giá trị hợp lệ hoặc bỏ khóa. |
-| `có mã nội bộ trong nội dung` | Bỏ mã như `US-01` và mô tả bằng từ phổ thông. |
-| `có chuỗi giống số điện thoại` | Bỏ số điện thoại hoặc viết lại đoạn có chuỗi số bị nhận nhầm. |
-| `mục tải xuống sai định dạng` | Viết `Nhãn=đường/dẫn/file` với đủ hai vế. |
-| `đường dẫn không hợp lệ` | Sửa cú pháp đường dẫn. Với liên kết ngoài, ưu tiên `https://`. |
-| `đường dẫn nằm ngoài portfolio` | Đưa tài nguyên được phép công khai vào đúng thư mục trong portfolio và sửa đường dẫn. |
-| `không tìm thấy file` | Kiểm tra tên, đường dẫn và đuôi file, rồi bổ sung file hoặc sửa liên kết. |
-| `không đọc được kích thước PNG` | Xuất lại ảnh dưới dạng PNG hợp lệ. |
-
-Nếu gặp `LỖI` về dòng phân cách hoặc cú pháp front matter, sửa hai dòng `---`, tên khóa, dấu `:` và khóa bị lặp, rồi chạy lại. Đích kiểm tra là `0 cảnh báo`.
-
-## Nội dung được công khai
-
-- Dùng số liệu minh họa và ghi rõ là số giả. Bỏ số liệu kinh doanh thật, tên brand, tên đồng nghiệp, số điện thoại và mã nội bộ như `US-01`.
-- Kiểm cả ảnh và file tải xuống để loại bỏ dữ liệu nội bộ. Ảnh PNG/JPG có chiều ngang tối đa 2400 px. Thân bài tối đa 650 chữ, tính cả chú thích, và 5 ảnh hiện sẵn, tính cả cặp trước/sau.
+| Thiếu khóa front matter bắt buộc | Điền khóa được nêu. |
+| Slug trùng hoặc sai, `order` sai, `group` sai, thiếu bản EN | So lại tên file, metadata và bản dịch. |
+| Tiêu đề cũ, thiếu mục, sai thứ tự hoặc có mục lặp | Dùng năm tiêu đề trong bảng. Để build tự sinh mục Dự án liên quan. |
+| Mục Giới hạn cần 2–6 ý | Viết 2–6 mục danh sách. |
+| `figures` sai định dạng hoặc sai số mục | Dùng 2–3 mục `số=nhãn`. |
+| `stats` sai định dạng, sai số mục hoặc không tìm thấy slug | Dùng đúng 3 mục `số=nhãn=slug` với slug dự án đã có. |
+| `skills` quá 4 mục, `result` thiếu số | Rút danh sách kỹ năng và ghi một câu kết quả có số. |
+| Mục Bằng chứng thiếu hoặc thừa ảnh hiện sẵn | Giữ 3–4 ảnh, chuyển phần còn lại vào `:::xem-them`. |
+| Chú thích ảnh sai | Bỏ ngôi “Tôi”, rút còn tối đa 140 ký tự và dùng tiền tố đúng cho ảnh trước/sau. |
+| Khối trước/sau, xem thêm, nhúng hoặc mã sai cú pháp | So lại định dạng và dòng đóng khối. |
+| Từ tự khen, mã nội bộ hoặc chuỗi giống số điện thoại | Viết lại bằng mô tả cụ thể và bỏ thông tin nội bộ. Kiểm cả tài liệu và ảnh trước khi công khai. |
+| Thân bài vượt giới hạn | Rút gọn bài và chú thích theo giới hạn của ngôn ngữ. |
+| Đường dẫn, anchor, PNG hoặc mục tải xuống sai | Sửa đích, tên file, dữ liệu ảnh hoặc cặp `Nhãn=đường/dẫn/file`. |
+| Liên kết GitHub của nội dung cũ cần thay | Thay đường dẫn repo `credit-risk-scorecard-home-credit` bằng bằng chứng được phép chia sẻ. |
 
 ## File mẫu để chép
 
-Thay đường dẫn ảnh bìa, ảnh bằng chứng và bảng mẫu bằng file của bạn. Có thể bỏ dòng `downloads` khi chưa có tài liệu tải xuống.
+Thay đường dẫn mẫu bằng ảnh và tài liệu của dự án. Thay số mẫu bằng số có nguồn hoặc ghi rõ số thuộc dữ liệu minh họa.
 
-```markdown
+````markdown
 ---
 title: Đối soát mẫu
-headline: Chuẩn hóa cách kiểm tra dữ liệu
+headline: Dùng cùng một mốc ghi nhận để kiểm tra chênh lệch
 slug: doi-soat-mau
-order: 5
+order: 8
+group: fintech
 role: Business Analyst
 period: 11/2026
-scope: Dự án cá nhân, dữ liệu minh họa
-ai: AI hỗ trợ soạn nháp, tôi chọn quy tắc đối soát và duyệt kết quả.
-result: Bảng kiểm ghi nguyên nhân của **3 chênh lệch** trong dữ liệu mẫu.
-cover: assets/img/covers/doi-soat-mau.svg
-cover_alt: Sơ đồ quy trình đối soát mẫu
-tag: Vận hành · Dữ liệu
+scope: Dự án cá nhân dùng dữ liệu minh họa
 tools: SQL | Bảng tính
+card_role: Business Analyst · dự án cá nhân
+thumb: assets/img/doi-soat-mau/so-do.png
+thumb_alt: Sơ đồ đối chiếu hai nguồn theo mốc ghi nhận
+skills: SQL | Excel | Đối soát
+result: Bảng kiểm ghi nguyên nhân của **3 chênh lệch** trên hai nguồn mẫu.
+figures: 3=Chênh lệch có nguyên nhân | 2=Nguồn dữ liệu mẫu
 downloads: Tải bảng mẫu=files/doi-soat-mau/bang-mau.xlsx
+ai: AI hỗ trợ soạn nháp, tôi chọn quy tắc đối soát và duyệt kết quả.
 ---
 
-## Tóm tắt
-- **Bối cảnh.** Hai nguồn dùng mốc ghi nhận khác nhau.
-- **Vai trò.** Chọn quy tắc so sánh và lập bảng kiểm đối soát.
-- **Kết quả.** Bảng kiểm ghi nguyên nhân của 3 chênh lệch trong dữ liệu mẫu.
+## Bài toán
+Hai bảng minh họa ghi nhận giao dịch theo các mốc khác nhau.
 
-## Bối cảnh
-Hai bảng minh họa tổng hợp theo các mốc thời gian khác nhau. Dữ liệu dùng trong bài là số giả.
+## Cách làm
+1. Chốt mốc ghi nhận chung.
+2. Đối chiếu từng giao dịch và ghi nguyên nhân lệch.
 
-## Cách tiếp cận
-**1. Chốt mốc ghi nhận.** Dùng cùng một mốc để so sánh hai bảng.
-
-**2. Đối chiếu từng dòng.** Ghi quy tắc và nguyên nhân chênh lệch vào bảng kiểm.
+## Kết quả
+Ghi nguyên nhân của 3 chênh lệch trên 2 nguồn dữ liệu minh họa.
 
 ## Bằng chứng
-![Sơ đồ đối soát theo cùng mốc ghi nhận.](assets/img/doi-soat-mau/so-do.svg)
+![Sơ đồ đối chiếu theo mốc ghi nhận.](assets/img/doi-soat-mau/so-do.png)
 ![Bảng kiểm ghi nguyên nhân từng chênh lệch.](assets/img/doi-soat-mau/bang-kiem.png)
 ![Tiêu chí nghiệm thu cho hai bảng mẫu.](assets/img/doi-soat-mau/nghiem-thu.png)
 
-## Kết quả
-Bảng kiểm ghi nguyên nhân của 3 chênh lệch trên dữ liệu giả. Chưa kiểm thử trên dữ liệu vận hành.
+### Kiểm số dòng theo nguồn
 
-## Bài học và hướng học tiếp
-- Thống nhất mốc ghi nhận trước khi so sánh tổng.
+| Nguồn | Chênh lệch |
+| --- | ---: |
+| Hai bảng mẫu | 3 |
+
+Đoạn SQL đếm số dòng chênh lệch theo nguồn trong bảng minh họa.
+
+```sql
+SELECT nguon, COUNT(*) AS so_chenh_lech
+FROM bang_mau
+WHERE bi_chenh_lech = 1
+GROUP BY nguon;
+```
+
+## Giới hạn và hướng học tiếp
+- Kết quả dựa trên hai bảng minh họa, chưa kiểm thử trên dữ liệu vận hành.
 - Tìm hiểu cách xử lý giao dịch đến muộn trước khi thử trên dữ liệu vận hành.
-```
-
-## Xem thêm bằng chứng
-
-Mỗi trang hiện sẵn tối đa 5 hình (gồm cả cặp trước/sau). Hình còn lại đặt cuối mục `## Bằng chứng`, trong khối thu gọn:
-
-```
-:::xem-them
-![Bảng quy tắc đối chiếu theo ngày ghi nhận.](assets/img/<slug>/hinh.png)
-:::
-```
+````

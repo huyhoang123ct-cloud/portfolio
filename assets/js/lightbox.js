@@ -16,12 +16,12 @@ if (labelsNode && groups.size && typeof HTMLDialogElement !== "undefined" && HTM
 
   const closeButton = document.createElement("button");
   closeButton.type = "button";
-  closeButton.className = "btn btn-ghost";
+  closeButton.className = "btn btn-secondary";
   closeButton.textContent = labels.close;
 
   const zoomButton = document.createElement("button");
   zoomButton.type = "button";
-  zoomButton.className = "btn btn-ghost";
+  zoomButton.className = "btn btn-secondary";
   zoomButton.textContent = labels.zoom;
   zoomButton.setAttribute("aria-pressed", "false");
 
@@ -31,7 +31,7 @@ if (labelsNode && groups.size && typeof HTMLDialogElement !== "undefined" && HTM
   function navigationButton(label, offset) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "btn btn-ghost";
+    button.className = "btn btn-secondary";
     button.textContent = label;
     button.addEventListener("click", () => showImage(current + offset));
     return button;
@@ -47,6 +47,7 @@ if (labelsNode && groups.size && typeof HTMLDialogElement !== "undefined" && HTM
   viewport.tabIndex = 0;
 
   const preview = document.createElement("img");
+  preview.alt = "";
   viewport.append(preview);
   const caption = document.createElement("p");
   caption.className = "lightbox-caption";
@@ -80,7 +81,7 @@ if (labelsNode && groups.size && typeof HTMLDialogElement !== "undefined" && HTM
         opener = link;
         activeGroup = group;
         previous.hidden = next.hidden = group.length < 2;
-        setZoom(Boolean(link.closest(".comparison-grid")));
+        setZoom(false);
         showImage(index);
         dialog.showModal();
         closeButton.focus();
@@ -93,9 +94,24 @@ if (labelsNode && groups.size && typeof HTMLDialogElement !== "undefined" && HTM
     viewport.scrollTo(0, 0);
   });
   closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dialog.close();
+  });
   dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+      const first = previous.hidden ? zoomButton : previous;
+      const last = viewport;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (activeGroup.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.target === viewport && viewport.classList.contains("is-zoomed")) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     showImage(current + (event.key === "ArrowLeft" ? -1 : 1));

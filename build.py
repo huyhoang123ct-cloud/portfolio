@@ -1,5 +1,9 @@
+import argparse
+from hashlib import file_digest
 from html import escape
+from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -9,19 +13,22 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+CV = Path("files/CV_GiapHuyHoang_DA.pdf")
 PROJECT_KEYS = (
-    "title", "headline", "slug", "order", "role", "period", "scope", "ai", "result", "cover", "cover_alt",
+    "title", "headline", "slug", "order", "role", "period", "scope", "ai", "result",
+    "card_role", "thumb", "thumb_alt", "figures",
 )
-SECTION_IDS = ("tom-tat", "boi-canh", "cach-tiep-can", "bang-chung", "ket-qua", "bai-hoc")
+SECTION_IDS = ("bai-toan", "cach-lam", "ket-qua", "bang-chung", "gioi-han")
+RELATED_ID = "du-an-lien-quan"
+PRIVATE_REPO = "/huyhoang123ct-cloud/credit-risk-scorecard-home-credit"
 STRINGS = {
     "vi": {
-        "sections": ("Tóm tắt", "Bối cảnh", "Cách tiếp cận", "Bằng chứng", "Kết quả",
-                     "Bài học và hướng học tiếp"),
-        "summary": ("Bối cảnh", "Vai trò", "Kết quả"),
+        "sections": ("Bài toán", "Cách làm", "Kết quả", "Bằng chứng", "Giới hạn và hướng học tiếp"),
         "skip": "Bỏ qua tới nội dung", "nav": "Điều hướng chính", "language": "Ngôn ngữ",
         "projects": "Dự án", "skills_label": "Kỹ năng", "contact": "Liên hệ",
-        "nav_ai": "Làm việc với AI", "cv_label": "Tải CV (PDF)", "email_label": "Gửi email",
-        "home_label": "Trang chủ", "related": "Dự án khác", "more": "Xem dự án",
+        "nav_ai": "Làm việc với AI", "cv_label": "Tải CV", "source_label": "Nguồn",
+        "related": "Dự án liên quan",
         "bank_group": "Ngân hàng và fintech", "upbase_group": "Công việc tại UpBase · 09–12/2026",
         "role_label": "Vai trò", "period_label": "Thời gian", "scope_label": "Phạm vi",
         "tools_label": "Công cụ", "toc": "Mục lục", "ai_label": "Vai trò của AI.",
@@ -33,12 +40,11 @@ STRINGS = {
                      "previous": "Ảnh trước", "next": "Ảnh sau"},
     },
     "en": {
-        "sections": ("Summary", "Context", "Approach", "Evidence", "Results", "Lessons and next steps"),
-        "summary": ("Context", "Role", "Result"),
+        "sections": ("Problem", "Approach", "Results", "Evidence", "Limits and next steps"),
         "skip": "Skip to content", "nav": "Main navigation", "language": "Language",
         "projects": "Projects", "skills_label": "Skills", "contact": "Contact",
-        "nav_ai": "Working with AI", "cv_label": "CV (PDF)", "email_label": "Send email",
-        "home_label": "Home", "related": "Other projects", "more": "View project",
+        "nav_ai": "Working with AI", "cv_label": "Download CV", "source_label": "Source",
+        "related": "Related projects",
         "bank_group": "Banking and fintech", "upbase_group": "Work at UpBase · Sep–Dec 2026",
         "role_label": "Role", "period_label": "Period", "scope_label": "Scope",
         "tools_label": "Tools", "toc": "Contents", "ai_label": "Role of AI.",
@@ -52,13 +58,16 @@ STRINGS = {
     },
 }
 OLD_PROJECT_SECTIONS = {
-    "Tóm tắt 30 giây": "Tóm tắt",
-    "Bài toán": "Bối cảnh",
-    "Cách tôi làm": "Cách tiếp cận",
-    "Kết quả và sản phẩm": "Kết quả",
-    "Điều tôi học được": "Bài học và hướng học tiếp",
+    "vi": {
+        "Tóm tắt": "Bài toán", "Tóm tắt 30 giây": "Bài toán", "Bối cảnh": "Bài toán",
+        "Cách tiếp cận": "Cách làm", "Cách tôi làm": "Cách làm",
+        "Kết quả và sản phẩm": "Kết quả",
+        "Bài học và hướng học tiếp": "Giới hạn và hướng học tiếp",
+        "Điều tôi học được": "Giới hạn và hướng học tiếp",
+    },
+    "en": {"Summary": "Problem", "Context": "Problem", "Lessons and next steps": "Limits and next steps"},
 }
-SUMMARY_ITEM = re.compile(r"\*\*(.+?)([.:])\*\*\s+(.+)")
+OLD_SUMMARIES = {"Tóm tắt", "Tóm tắt 30 giây", "Summary"}
 PROJECT_GROUPS = {"ngan-hang": "bank_group", "fintech": "bank_group", "upbase": "upbase_group"}
 SELF_PRAISE = {
     "vi": re.compile(
@@ -77,6 +86,7 @@ IMAGE = re.compile("!" + LINK)
 INLINE = re.compile(r"\*\*(.+?)\*\*|(?<!!)" + LINK)
 LIST_ITEM = re.compile(r"^(-|\d+\.)\s+(.+)$")
 TABLE_SEPARATOR = re.compile(r":?-{3,}:?")
+NUMERIC_CELL = re.compile(r"[+−-]?\d+(?:[., \u00a0]\d+)*\s*%?")
 CODE_FENCE = re.compile(r"```([a-zA-Z0-9_-]*)")
 CODE_BLOCK = re.compile(r"(?ms)^[^\S\n]*```[a-zA-Z0-9_-]*[^\S\n]*\n.*?(?:^[^\S\n]*```[^\S\n]*$|\Z)")
 SLOT = re.compile(r"\{\{ (\w+) \}\}")
@@ -87,16 +97,20 @@ class FrontMatterError(ValueError):
     pass
 
 
+def display_path(path):
+    return path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+
+
 def read_content(path):
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     if not lines or lines[0] != "---" or "---" not in lines[1:]:
-        raise FrontMatterError(f"{path.relative_to(ROOT)}: thiếu dòng phân cách ---")
+        raise FrontMatterError(f"{display_path(path)}: thiếu dòng phân cách ---")
     end = lines.index("---", 1)
     data = {}
     for number, line in enumerate(lines[1:end], start=2):
         key, colon, value = line.partition(":")
         if not colon or not re.fullmatch(r"[a-z][a-z_0-9]*", key) or key in data:
-            raise FrontMatterError(f"{path.relative_to(ROOT)}:{number}: sai cú pháp front matter")
+            raise FrontMatterError(f"{display_path(path)}:{number}: sai cú pháp front matter")
         data[key] = value.strip()
     return data, lines[end + 1:]
 
@@ -128,20 +142,21 @@ def sections(lines):
 
 
 class Page:
-    def __init__(self, source, output, outputs, warnings, lang):
-        self.source = source.relative_to(ROOT)
+    def __init__(self, source, output, outputs, output_root, warnings, lang):
+        self.source = display_path(source)
         self.output = output
-        self.root = "../" * (len(output.parts) - 1)
         self.outputs = outputs
+        self.output_root = output_root
         self.warnings = warnings
         self.lang = lang
         self.ui = STRINGS[lang]
         self.prefix = Path("en") if lang == "en" else Path()
         self.alternate = self.prefix / "index.html"
-        self.toc_entries = []
 
     def path(self, output):
-        return self.root + output.as_posix()
+        target = (self.output_root if output in self.outputs else ROOT) / output
+        relative = os.path.relpath(target, self.output_root / self.output.parent)
+        return quote(Path(relative).as_posix(), safe="/")
 
     def warn(self, message):
         warning = f"{self.source}: {message}"
@@ -187,7 +202,7 @@ class Page:
         if relative not in self.outputs and not target.is_file():
             self.warn(f"không tìm thấy file: {value}")
             target = None
-        local_url = self.root + quote(relative.as_posix(), safe="/")
+        local_url = self.path(relative)
         return escape(urlunsplit(("", "", local_url, url.query, url.fragment))), target
 
     def inline(self, value):
@@ -244,8 +259,7 @@ class Page:
             self.warn("chú thích ảnh dài quá 140 ký tự")
         badge = ""
         if label:
-            label_class = "comparison-label is-after" if label == self.ui["after"] else "comparison-label"
-            badge = f'<span class="{label_class}">{label}</span> '
+            badge = f'<strong class="comparison-label">{label}:</strong> '
         description = f"{label}: {caption}" if label else caption
         caption_html = escape(caption) if label or plain_caption else self.inline(caption)
         return (
@@ -262,13 +276,12 @@ class Page:
         sizes = [size for _, size in sources if size]
         width, height = min(sizes, key=lambda size: size[0] / size[1], default=(8, 5))
         aspect_ratio = f' style="aspect-ratio: {width} / {height}"'
-        stacked = " comparison-stacked" if any(w / h >= 2.2 for w, h in sizes) else ""
         figures = []
         for image, source, label in zip(images, sources, (self.ui["before"], self.ui["after"])):
             if not image[1].startswith(label + ":"):
                 self.warn(f'chú thích ảnh trong cặp phải bắt đầu bằng "{label}:"')
             figures.append(self.figure(image, label, source=source, aspect_ratio=aspect_ratio))
-        return f'<div class="image-grid comparison-grid{stacked}" data-lightbox-group>{"".join(figures)}</div>'
+        return f'<div class="image-grid comparison-grid" data-lightbox-group>{"".join(figures)}</div>'
 
     def embed(self, line):
         title, equals, path = line.removeprefix(":::nhung").strip().partition("=")
@@ -284,9 +297,11 @@ class Page:
             f'{self.ui["fullscreen"]}</a></div>'
         )
 
-    def markdown(self, lines):
+    def markdown(self, lines, *, evidence=False, downloads=""):
         rendered = []
         paragraph = []
+        images = []
+        visible = 0
         index = 0
 
         def flush_paragraph():
@@ -297,27 +312,43 @@ class Page:
         while index < len(lines):
             line = lines[index].strip()
             fence = CODE_FENCE.fullmatch(line)
+            image = IMAGE.fullmatch(line) if evidence else None
+            if image:
+                flush_paragraph()
+                images.append(image)
+                index += 1
+                continue
+            if evidence and line and images:
+                visible += len(images)
+                rendered.append(self.evidence_grid(images))
+                images.clear()
             if not line:
                 flush_paragraph()
-            elif fence or line == ":::truoc-sau":
+            elif fence or line == ":::truoc-sau" or (evidence and line == ":::xem-them"):
                 flush_paragraph()
                 closing = "```" if fence else ":::"
                 end = index + 1
                 while end < len(lines) and lines[end].strip() != closing:
                     end += 1
                 if end == len(lines):
-                    self.warn(f"thiếu dòng đóng {closing}")
+                    self.warn(f"thiếu dòng đóng {closing} cho khối {line}")
                 block = lines[index + 1:end]
                 if fence:
                     language = f' class="language-{fence[1]}"' if fence[1] else ""
                     code = escape("\n".join(block))
                     rendered.append(f'<pre tabindex="0"><code{language}>{code}</code></pre>')
-                elif end < len(lines):
+                elif line == ":::truoc-sau":
+                    visible += sum(bool(IMAGE.fullmatch(item.strip())) for item in block)
                     rendered.append(self.compare(block))
                 else:
-                    rendered.append(self.markdown(block))
+                    rendered.append(self.more_evidence(block))
                 index = end + 1
                 continue
+            elif evidence and line == ":::tai-xuong":
+                flush_paragraph()
+                if downloads:
+                    rendered.append(downloads)
+                    downloads = ""
             elif line == ":::nhung" or line.startswith(":::nhung "):
                 flush_paragraph()
                 rendered.append(self.embed(line))
@@ -344,6 +375,7 @@ class Page:
                         paragraph.append(before)
                     flush_paragraph()
                     rendered.append(self.figure(match))
+                    visible += 1
                     cursor = match.end()
                 if line[cursor:].strip():
                     paragraph.append(line[cursor:].strip())
@@ -351,6 +383,13 @@ class Page:
                 paragraph.append(line)
             index += 1
         flush_paragraph()
+        if images:
+            visible += len(images)
+            rendered.append(self.evidence_grid(images))
+        if evidence and not 3 <= visible <= 4:
+            self.warn("mục Bằng chứng cần 3–4 ảnh hiện sẵn")
+        if downloads:
+            rendered.append(downloads)
         return "\n".join(rendered)
 
     def render_list(self, lines, index):
@@ -372,17 +411,25 @@ class Page:
                 break
             rows.append([cell.strip() for cell in row[1:-1].split("|")])
 
-        def render_row(cells, tag):
-            attrs = ' scope="col"' if tag == "th" else ""
-            return "<tr>" + "".join(
-                f"<{tag}{attrs}>{self.inline(cell)}</{tag}>" for cell in cells
-            ) + "</tr>"
-
-        header = ""
-        body = rows
+        headings, body, numeric = [], rows, set()
         if len(rows) > 1 and all(TABLE_SEPARATOR.fullmatch(cell) for cell in rows[1]):
-            header = "<thead>" + render_row(rows[0], "th") + "</thead>"
-            body = rows[2:]
+            headings, body = rows[0], rows[2:]
+            numeric.update(index for index, cell in enumerate(rows[1])
+                           if cell.endswith(":") and not cell.startswith(":"))
+        for column in range(max(map(len, body), default=0)):
+            values = [row[column] for row in body if len(row) > column and row[column] not in ("", "–", "—", "-")]
+            if values and all(NUMERIC_CELL.fullmatch(value) for value in values):
+                numeric.add(column)
+
+        def render_row(cells, tag):
+            scope = ' scope="col"' if tag == "th" else ""
+            rendered = []
+            for column, cell in enumerate(cells):
+                align = ' class="numeric"' if column in numeric else ""
+                rendered.append(f"<{tag}{scope}{align}>{self.inline(cell)}</{tag}>")
+            return "<tr>" + "".join(rendered) + "</tr>"
+
+        header = "<thead>" + render_row(headings, "th") + "</thead>" if headings else ""
         return (
             '<div class="table-wrap" tabindex="0"><table>' + header + "<tbody>"
             + "".join(render_row(row, "td") for row in body) + "</tbody></table></div>",
@@ -403,221 +450,154 @@ class Page:
         if terms:
             self.warn(f"có từ tự khen: {', '.join(terms)}")
 
-    def summary(self, lines, *, check_labels):
-        expected = self.ui["summary"]
-        summary_name = self.ui["sections"][0]
-        items = [LIST_ITEM.fullmatch(line.strip()) for line in lines if line.strip()]
-        if len(items) != 3 or not all(item and item[1] == "-" for item in items):
-            if check_labels:
-                self.warn(f"mục {summary_name} cần đúng 3 dòng danh sách với nhãn {', '.join(expected)}")
-            return self.markdown(lines)
-
-        values = [item[2] for item in items]
-        if check_labels:
-            values = [re.sub(r"^(\*\*[^*]+)\*\*:", r"\1:**", value) for value in values]
-            labels = [SUMMARY_ITEM.fullmatch(value) for value in values]
-            if tuple(label[1] if label else "" for label in labels) != expected:
-                self.warn(f"nhãn tóm tắt phải theo thứ tự {', '.join(expected)}, in đậm và có dấu câu")
-            if any(label and label[2] == ":" for label in labels):
-                self.warn("nhãn tóm tắt nên kết thúc bằng dấu chấm")
-
-        boxes = "\n".join(f'<p class="summary-item">{self.inline(value)}</p>' for value in values)
-        return f'<div class="grid grid-three summary-grid">{boxes}</div>'
-
-    def project_body(self, lines):
-        chunks = list(sections(lines))
+    def project_body(self, lines, data):
         required = self.ui["sections"]
-        summary_name, _, _, evidence_name, _, lessons_name = required
-        section_ids = dict(zip(required, SECTION_IDS))
-        headings = tuple(title for title, _ in chunks if title)
-        for title in headings:
-            if self.lang == "vi" and title in OLD_PROJECT_SECTIONS:
-                self.warn(f"{title}: tiêu đề cũ, đổi thành {OLD_PROJECT_SECTIONS[title]}")
+        problem, _, results, evidence, limits = required
+        old_sections = OLD_PROJECT_SECTIONS[self.lang]
+        chunks = {}
+        headings = []
+        for title, block in sections(lines):
+            replacement = old_sections.get(title, title)
+            if title in old_sections:
+                self.warn(f"{title}: tiêu đề cũ, đổi thành {replacement}")
+            if title in OLD_SUMMARIES:
+                continue
+            if replacement in required:
+                headings.append(replacement)
+                chunks.setdefault(replacement, []).extend(block)
+            elif title == self.ui["related"]:
+                self.warn(f"mục {title} do build tự sinh")
+            else:
+                if title:
+                    self.warn(f"tiêu đề ngoài khuôn: {title}")
+                chunks.setdefault(problem, []).extend([f"### {title}", *block] if title else block)
         missing = [heading for heading in required if heading not in headings]
         if missing:
             self.warn(f"thiếu mục: {', '.join(missing)}")
-        if tuple(title for title in headings if title in required) != tuple(
-            title for title in required if title in headings
-        ):
+        if tuple(headings) != tuple(title for title in required if title in headings):
             self.warn("các mục bắt buộc chưa đúng thứ tự hoặc bị lặp")
-        body = "\n".join(lines)
-        plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", body))
+
+        plain_chunks = []
+        for title, block in chunks.items():
+            content = "\n".join(block)
+            if title == evidence:
+                content = CODE_BLOCK.sub("", content)
+                content = "\n".join(line for line in content.splitlines()
+                                    if not (line.strip().startswith("|") and line.strip().endswith("|")))
+            plain_chunks.append(f"{title}\n{content}")
+        plain = re.sub(LINK, r"\1", IMAGE.sub(r"\1", "\n".join(plain_chunks)))
         plain = re.sub(r"(?m)^:::nhung\s+([^=\n]+)=.*$", r"\1", plain)
-        plain = re.sub(r"(?m)^(?::::truoc-sau|:::xem-them|:::|```[a-zA-Z0-9_-]*)$", "", plain)
+        plain = re.sub(r"(?m)^(?::::truoc-sau|:::xem-them|:::tai-xuong|:::|```[a-zA-Z0-9_-]*)$", "", plain)
         limit = 750 if self.lang == "en" else 650
         if len(re.findall(r"\b\w+(?:[./–-]\w+)*\b", plain)) > limit:
             self.warn(f"phần thân vượt {limit} {'từ' if self.lang == 'en' else 'chữ'}")
-        visible = re.sub(r"(?ms)^:::xem-them$.*?^:::$", "", CODE_BLOCK.sub("", body))
-        if len(IMAGE.findall(visible)) > 5:
-            self.warn("phần thân có hơn 5 ảnh hiện sẵn; đưa phần còn lại vào khối :::xem-them")
 
         output = []
-        for index, (title, block) in enumerate(chunks, start=1):
-            if not title:
-                output.append(self.markdown(block))
-                continue
-            anchor = section_ids.get(title, f"muc-{index}")
-            if any(entry[0] == anchor for entry in self.toc_entries):
-                anchor = f"muc-{index}"
-            self.toc_entries.append((anchor, title))
-            if title == summary_name or (self.lang == "vi" and title == "Tóm tắt 30 giây"):
-                content = self.summary(block, check_labels=title == summary_name)
-            elif title == evidence_name:
-                content = self.evidence(block)
-            else:
-                if title == lessons_name:
-                    lessons = CODE_BLOCK.sub("", "\n".join(block)).splitlines()
-                    count = sum(line.strip().startswith("- ") for line in lessons)
-                    if count < 2:
-                        self.warn(f"mục {lessons_name} cần ít nhất 2 ý")
-                    elif count > 6:
-                        self.warn(f"mục {lessons_name} có hơn 6 ý")
-                content = self.markdown(block)
-            wide = " article-wide" if title in (summary_name, evidence_name) else ""
+        for anchor, title in zip(SECTION_IDS, required):
+            block = chunks.get(title, [])
+            downloads = project_downloads(self, data) if title == evidence else ""
+            content = self.markdown(block, evidence=title == evidence, downloads=downloads)
+            if title == results:
+                content = project_figures(self, data) + content
+            elif title == limits:
+                items = CODE_BLOCK.sub("", "\n".join(block)).splitlines()
+                count = sum(bool(LIST_ITEM.fullmatch(line.strip())) for line in items)
+                if not 2 <= count <= 6:
+                    self.warn(f"mục {limits} cần 2–6 ý")
+                if data.get("ai"):
+                    content += (f'<aside class="ai-note"><strong>{self.ui["ai_label"]}</strong> '
+                                f'{self.inline(data["ai"])}</aside>')
+            wide = " article-wide" if title == evidence else ""
             output.append(f'<section class="article-section{wide}" aria-labelledby="{anchor}">'
-                          f'<h2 id="{anchor}">{self.inline(title)}</h2>\n{content}\n</section>')
+                          f'<h2 id="{anchor}">{escape(title)}</h2>\n{content}\n</section>')
         return "\n".join(output)
-
-    def toc(self):
-        return "<ul>" + "".join(
-            f'<li><a href="#{anchor}">{escape(title)}</a></li>'
-            for anchor, title in self.toc_entries
-        ) + "</ul>"
 
     def evidence_grid(self, images):
         figures = "".join(self.figure(image, plain_caption=True) for image in images)
         return f'<div class="image-grid evidence-grid" data-lightbox-group>{figures}</div>'
 
-    def evidence(self, lines):
-        lines = [line.strip() for line in lines if line.strip()]
-        rendered, singles = [], []
-        visible = 0
-        index = 0
-        while index < len(lines):
-            line = lines[index]
-            index += 1
-            image = IMAGE.fullmatch(line)
-            if image:
-                visible += 1
-                singles.append(image)
-                continue
-            if line not in (":::truoc-sau", ":::xem-them"):
-                self.warn("mục Bằng chứng chỉ chấp nhận mỗi dòng một ảnh hoặc khối ảnh")
-                continue
-            if singles:
-                rendered.append(self.evidence_grid(singles))
-                singles.clear()
-            start = index
-            while index < len(lines) and lines[index] not in (":::", ":::truoc-sau", ":::xem-them"):
-                index += 1
-            block = lines[start:index]
-            if index < len(lines) and lines[index] == ":::":
-                index += 1
-            else:
-                self.warn(f"thiếu dòng đóng ::: cho khối {line[3:]}")
-            if line == ":::truoc-sau":
-                visible += sum(bool(IMAGE.fullmatch(item)) for item in block)
-                rendered.append(self.compare(block))
-            else:
-                more = [IMAGE.fullmatch(item) for item in block]
-                if not all(more):
-                    self.warn("mục Bằng chứng chỉ chấp nhận mỗi dòng một ảnh")
-                more = [item for item in more if item]
-                if more:
-                    summary = self.ui["more_evidence"].format(count=len(more))
-                    rendered.append(f'<details class="more-evidence"><summary>{summary}</summary>'
-                                    f'{self.evidence_grid(more)}</details>')
-        if singles:
-            rendered.append(self.evidence_grid(singles))
-        if not 3 <= visible <= 4:
-            self.warn("mục Bằng chứng cần 3–4 ảnh hiện sẵn")
-        return "\n".join(rendered)
+    def more_evidence(self, lines):
+        images = [IMAGE.fullmatch(line.strip()) for line in lines if line.strip()]
+        if not images or not all(images):
+            self.warn("khối :::xem-them cần ít nhất một ảnh và mỗi dòng một ảnh")
+        valid = [image for image in images if image]
+        if not valid:
+            return ""
+        summary = self.ui["more_evidence"].format(count=len(valid))
+        return f'<details class="more-evidence"><summary>{summary}</summary>{self.evidence_grid(valid)}</details>'
+
 
 def image_dimensions(size):
     return f' width="{size[0]}" height="{size[1]}"' if size else ""
 
 
-def tag_html(data):
-    tag = escape(data.get("tag", ""))
-    style = " bank" if data.get("tag_style") == "bank" else ""
-    return f'<span class="tag{style}">{tag}</span>' if tag else ""
-
-
-def project_meta(data):
-    parts = [escape(data[key]) for key in ("role", "org", "period") if data.get(key)]
-    return " · ".join(f'<span class="nowrap">{part}</span>' for part in parts)
-
-
-def project_card(page, project, compact=False, show_cover=True):
-    data, _, _, output = project
-    heading = escape(data.get("title", ""))
-    headline = escape(data.get("headline", ""))
-    subtitle = f'<p class="card-headline">{headline}</p>' if headline else ""
-    cover = ""
-    if data.get("cover") and show_cover:
-        url, target = page.link(data["cover"])
-        diagram = ' class="diagram"' if data["cover"].lower().endswith(".svg") else ""
-        alt = escape(data.get("cover_alt", ""))
-        dimensions = image_dimensions(page.image_size(target, data["cover"]))
-        cover = f'<div class="cover"><img{diagram} src="{url}" alt="{alt}"{dimensions}></div>'
-    result = f'<p class="result">{page.inline(data["result"])}</p>' if show_cover and data.get("result") else ""
-    card_class = "card card-compact" if compact else "card card-featured"
-    heading_tag = "h4" if show_cover else "h3"
+def project_card(page, project, heading="h4"):
+    data, lines, _, output = project
+    role = data.get("card_role") or data.get("role", "")
+    thumb, alt = data.get("thumb", ""), data.get("thumb_alt", "")
+    if not thumb:
+        evidence_title = page.ui["sections"][3]
+        evidence = next((block for title, block in sections(lines) if title == evidence_title), [])
+        first_image = IMAGE.search("\n".join(evidence))
+        if first_image:
+            alt, thumb = first_image.groups()
+    thumb_html = ""
+    if thumb:
+        url, size = page.image_source(thumb)
+        dimensions = image_dimensions(size or (16, 10))
+        thumb_html = (f'<div class="card-thumb"><img src="{url}" loading="lazy"{dimensions} '
+                      f'alt="{escape(alt)}"></div>')
+    # The card itself is a link. Keep any Markdown link label as text inside it.
+    result = re.sub(LINK, r"\1", data.get("result", ""))
+    skills = "".join(f"<li>{escape(skill)}</li>" for skill in split_field(data.get("skills", ""))[:4])
+    skill_list = f'<ul class="card-skills">{skills}</ul>' if skills else ""
     return (
-        f'<a class="{card_class}" href="{page.root}{output.as_posix()}">\n{cover}'
-        f'<div class="card-body">{tag_html(data)}<{heading_tag}>{heading}</{heading_tag}>{subtitle}{result}'
-        f'<div class="card-meta"><span>{project_meta(data)}</span>'
-        f'<span class="more">{page.ui["more"]}'
-        '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'
-        '<path d="m12 5 7 7-7 7m7-7H5"/></svg></span></div></div></a>'
+        f'<a class="card" href="{page.path(output)}">\n{thumb_html}'
+        f'<div class="card-body"><p class="card-role">{escape(role)}</p>'
+        f'<{heading}>{escape(data.get("title", ""))}</{heading}>'
+        f'<p class="card-result">{page.inline(result)}</p>{skill_list}</div></a>'
     )
 
 
 def project_groups(page, projects):
     groups = {"bank_group": [], "upbase_group": []}
     for project in projects:
-        group = project[0].get("group")
-        groups[PROJECT_GROUPS.get(group, "upbase_group")].append(project)
-
+        group = PROJECT_GROUPS.get(project[0].get("group"), "upbase_group")
+        groups[group].append(project)
     rendered = []
     for group, entries in groups.items():
-        if not entries:
-            continue
-        compact = group == "upbase_group"
-        cards = "\n".join(project_card(page, project, compact) for project in entries)
-        grid_class = "grid grid-three" if compact else "grid featured-grid"
-        rendered.append(
-            f'<section class="project-group"><h3>{page.ui[group]}</h3>'
-            f'<div class="{grid_class}">{cards}</div></section>'
-        )
+        if entries:
+            cards = "\n".join(project_card(page, project) for project in entries)
+            grid = "card-grid bank-grid" if group == "bank_group" else "card-grid"
+            rendered.append(f'<section class="project-group"><h3>{page.ui[group]}</h3>'
+                            f'<div class="{grid}">{cards}</div></section>')
     return "\n".join(rendered)
 
 
-def project_intro(page, data):
-    role = " · ".join(data[key] for key in ("role", "org") if data.get(key))
-    ai = escape(data.get("ai", ""))
+def project_downloads(page, data):
     buttons = []
     for item in split_field(data.get("downloads", "")):
         label, equals, path = item.partition("=")
         if not equals or not label.strip() or not path.strip():
             page.warn(f"mục tải xuống sai định dạng: {item}")
             continue
-        path = path.strip()
-        href, _ = page.link(path)
-        html_page = unquote(path.partition("#")[0].partition("?")[0]).lower().endswith(".html")
+        href, _ = page.link(path.strip())
+        html_page = unquote(path.partition("#")[0].partition("?")[0].strip()).lower().endswith(".html")
         action = 'target="_blank" rel="noopener"' if html_page else "download"
-        buttons.append(f'<a class="btn btn-primary" href="{href}" {action}>{escape(label.strip())}</a>')
-    tools = "".join(f'<li>{escape(tool)}</li>' for tool in split_field(data.get("tools", "")))
+        buttons.append(f'<a class="btn btn-secondary" href="{href}" {action}>{escape(label.strip())}</a>')
+    return '<div class="actions">' + " ".join(buttons) + "</div>" if buttons else ""
+
+
+def project_intro(data):
+    role = " · ".join(data[key] for key in ("role", "org") if data.get(key))
+    tools = " · ".join(split_field(data.get("tools", "")))
     return {
-        "tag": tag_html(data),
         "title": escape(data.get("title", "")),
         "headline": escape(data.get("headline", "")),
         "role": escape(role or "—"),
         "period": escape(data.get("period") or "—"),
         "scope": escape(data.get("scope") or "—"),
-        "tools": f'<ul class="tool-list">{tools}</ul>' if tools else "—",
-        "ai_note": f'<aside class="ai-note"><strong>{page.ui["ai_label"]}</strong> {ai}</aside>' if ai else "",
-        "downloads": '<div class="actions">' + " ".join(buttons) + "</div>" if buttons else "",
+        "tools": escape(tools or "—"),
     }
 
 
@@ -626,9 +606,7 @@ def labels(page):
 
 
 def layout(page, template, site, body, title, description, scripts="", *, pending=False):
-    cv, _ = page.link(site.get("cv", ""))
-    home_output = (Path() if pending else page.prefix) / "index.html"
-    home = page.path(home_output)
+    home = page.path((Path() if pending else page.prefix) / "index.html")
     other_lang = "en" if page.lang == "vi" else "vi"
     alternate = page.path(page.alternate)
     switches = []
@@ -649,8 +627,8 @@ def layout(page, template, site, body, title, description, scripts="", *, pendin
         "name": escape(site.get("name", "")),
         "email": escape(site.get("email", "")),
         "contact_text": escape(site.get("contact_text", "")),
-        "cv": cv,
-        "root": page.root,
+        "cv": page.path(CV),
+        "stylesheet": page.path(Path("assets/css/site.css")),
         "home": home,
         "page": body,
         "page_title": escape(title),
@@ -675,27 +653,75 @@ def paired_field(page, data, key, count):
     return pairs
 
 
+def figure_strip(page, figures, label=None):
+    cells = []
+    for number, detail, source in figures:
+        split = re.search(r"\s(?=(?:so với|vs\.?)\s)", number)
+        number_html = escape(number) if not split else (
+            escape(number[:split.start()])
+            + f' <span class="figure-compare">{escape(number[split.end():])}</span>')
+        cells.append(f'<div class="figure-cell"><p class="figure-number">{number_html}</p>'
+                     f'<p class="figure-label">{page.inline(detail)}</p>{source}</div>')
+    aria = f' role="group" aria-label="{escape(label)}"' if label else ""
+    return f'<div class="figure-strip"{aria}>{"".join(cells)}</div>' if cells else ""
+
+
+def project_figures(page, data):
+    items = split_field(data.get("figures", ""))
+    figures = []
+    for item in items:
+        pair = [part.strip() for part in item.split("=")]
+        if len(pair) != 2 or not all(pair) or not re.search(r"\d", pair[0]):
+            page.warn(f"figures: cần dạng số=nhãn: {item}")
+            continue
+        figures.append((*pair, ""))
+    if data.get("figures") and not 2 <= len(figures) <= 3:
+        page.warn("figures: cần 2–3 mục")
+    return figure_strip(page, figures[:3])
+
+
+def home_stats(page, site, projects):
+    figures = []
+    entries = split_field(site.get("stats", ""))
+    if len(entries) != 3:
+        page.warn("stats: cần đúng 3 mục dạng số=nhãn=slug")
+    for entry in entries:
+        parts = [part.strip() for part in entry.split("=")]
+        if len(parts) != 3 or not all(parts) or not re.search(r"\d", parts[0]):
+            page.warn(f"stats: cần dạng số=nhãn=slug: {entry}")
+            if len(parts) == 2 and all(parts) and re.search(r"\d", parts[0]):
+                figures.append((*parts, ""))
+            continue
+        number, label, slug = parts
+        source = ""
+        if slug not in projects:
+            page.warn(f"stats: không tìm thấy slug {slug}")
+        else:
+            data, _, _, output = projects[slug]
+            title = escape(data.get("title", ""))
+            source = (f'<p class="figure-source"><a href="{page.path(output)}">'
+                      f'{page.ui["source_label"]}: {title}</a></p>')
+        figures.append((number, label, source))
+    return figure_strip(page, figures[:3], page.ui["stats_label"])
+
+
 def render_home(page, templates, site, skills, projects, *, pending=False):
     page.check_text("\n".join([*site.values(), *skills]))
     page.check_self_praise("\n".join(site.get(key, "") for key in (
         "lead", "contact_text", "ai_title", "ai_lead", "ai_items", "ai_result",
     )))
-    cv, _ = page.link(site.get("cv", ""))
-    stats = "".join(f'<div><dt>{page.inline(label)}</dt><dd>{escape(number)}</dd></div>'
-                    for number, label in paired_field(page, site, "stats", 3))
-    stats = f'<dl class="stats" aria-label="{page.ui["stats_label"]}">{stats}</dl>' if stats else ""
     ai_items = "".join(
         f'<li><h3>{page.inline(label)}</h3><p>{page.inline(detail)}</p></li>'
         for label, detail in paired_field(page, site, "ai_items", 4)
     )
     values = labels(page) | {key: escape(site.get(key, "")) for key in (
-        "name", "eyebrow", "role", "lead", "projects_title", "projects_note", "email", "ai_title",
+        "name", "eyebrow", "lead", "projects_title", "projects_note", "ai_title",
     )}
     values |= {
-        "cv": cv,
-        "stats": stats,
+        "cv": page.path(CV),
+        "stats": home_stats(page, site, projects) if not pending else "",
         "facts": "".join(f"<span>{page.inline(fact)}</span>" for fact in split_field(site.get("facts", ""))),
-        "groups": project_groups(page, projects),
+        "groups": project_groups(page, projects.values()),
         "skills": "\n".join(
             f'<div class="skill"><h3>{page.inline(title)}</h3>{page.markdown(block)}</div>'
             for title, block in sections(skills)
@@ -706,16 +732,16 @@ def render_home(page, templates, site, skills, projects, *, pending=False):
     }
     body = fill(templates["home"], **values)
     if pending:
-        body = f'<section class="hero"><div class="wrap"><h1>{values["name"]}</h1><p>{page.ui["pending"]}</p></div></section>'
+        body = f'<section class="hero wrap"><h1>{values["name"]}</h1><p>{page.ui["pending"]}</p></section>'
     redirect = ""
     loan = page.prefix / "du-an/vay-tin-chap-so/index.html"
-    if loan in page.outputs:
-        redirect = """<script>
-    if (location.hash === '#vay-so') {
-      location.replace(location.protocol === 'file:'
-        ? 'du-an/vay-tin-chap-so/index.html'
-        : 'du-an/vay-tin-chap-so/');
-    }
+    if loan in (project[3] for project in projects.values()):
+        target = page.path(loan)
+        file_url, web_url = json.dumps(target), json.dumps(target.removesuffix("index.html"))
+        redirect = f"""<script>
+    if (location.hash === '#vay-so') {{
+      location.replace(location.protocol === 'file:' ? {file_url} : {web_url});
+    }}
   </script>"""
     title = page.ui["site_title"].format(name=site.get("name", ""))
     return layout(page, templates["base"], site, body, title, site.get("lead", ""), redirect, pending=pending)
@@ -731,102 +757,12 @@ def load_projects(content, prefix, warnings, *, slugs=None):
         if not SLUG.fullmatch(slug):
             slug = re.sub(r"[^a-z0-9]+", "-", source.stem.lower()).strip("-") or "du-an"
         if slug in projects:
-            warnings.append(f"{source.relative_to(ROOT)}: slug bị trùng: {slug}")
+            warnings.append(f"{display_path(source)}: slug bị trùng: {slug}")
             continue
         if slugs is not None and slug not in slugs:
             continue
         projects[slug] = (data, lines, source, prefix / "du-an" / slug / "index.html")
-    return dict(sorted(projects.items(), key=lambda item: order_value(item[1][0])))
-
-
-def render_project(page, project, templates, site, projects):
-    data, lines, _, _ = project
-    for key in PROJECT_KEYS:
-        if not data.get(key):
-            page.warn(f"thiếu khoá front matter bắt buộc: {key}")
-    if data.get("slug") and not SLUG.fullmatch(data["slug"]):
-        page.warn(f"slug không hợp lệ, dùng {page.output.parent.name}")
-    if data.get("order") and order_value(data) == float("inf"):
-        page.warn("order phải là số nguyên")
-    if data.get("group") and data["group"] not in PROJECT_GROUPS:
-        page.warn("group phải là ngan-hang, fintech hoặc upbase")
-    visible_keys = ("title", "headline", "tag", "role", "org", "period", "scope", "result",
-                    "cover_alt", "tools", "ai")
-    download_labels = [item.partition("=")[0] for item in split_field(data.get("downloads", ""))]
-    page.check_text("\n".join([data.get(key, "") for key in visible_keys] + download_labels + lines))
-    praise_keys = visible_keys if page.lang == "en" else ("headline", "result")
-    page.check_self_praise("\n".join([data.get(key, "") for key in praise_keys] + download_labels + lines))
-    check_body = page.project_body(lines)
-    body = fill(
-        templates["project"],
-        **(labels(page) | project_intro(page, data)),
-        home=page.path(page.prefix / "index.html"),
-        body=check_body,
-        toc_links=page.toc(),
-        cards="\n".join(project_card(page, other, compact=True, show_cover=False)
-                        for other in projects if other is not project),
-    )
-    title = page.ui["project_title"].format(title=data.get("title", ""), name=site.get("name", ""))
-    lightbox_labels = json.dumps(page.ui["lightbox"], ensure_ascii=False).replace("<", "\\u003c")
-    scripts = (
-        f'<script type="application/json" id="lightbox-labels">{lightbox_labels}</script>\n'
-        f'  <script src="{page.root}assets/js/lightbox.js" defer></script>\n'
-        f'  <script src="{page.root}assets/js/project-toc.js" defer></script>'
-    )
-    return layout(page, templates["base"], site, body, title, data.get("headline", ""), scripts)
-
-
-def build():
-    content = ROOT / "content"
-    vi_source, en_source = content / "site.md", content / "en/site.md"
-    vi_site, vi_skills = read_content(vi_source)
-    warnings = []
-    pending = not en_source.is_file()
-    if pending:
-        warnings.append("content/en/site.md: thiếu bản tiếng Anh: trang chủ")
-        en_site = {key: vi_site.get(key, "") for key in ("name", "email")}
-        en_site["lead"] = STRINGS["en"]["pending"]
-        en_skills = []
-    else:
-        en_site, en_skills = read_content(en_source)
-    en_site["cv"] = en_site.get("cv") or vi_site.get("cv", "")
-
-    vi_projects = load_projects(content, Path(), warnings)
-    en_projects = load_projects(content / "en", Path("en"), warnings, slugs=vi_projects)
-    for slug in vi_projects:
-        if slug not in en_projects:
-            warnings.append(f"thiếu bản tiếng Anh: {slug}")
-    templates = {
-        name: (ROOT / f"templates/{name}.html").read_text(encoding="utf-8")
-        for name in ("base", "home", "project", "ai")
-    }
-    vi_home, en_home = Path("index.html"), Path("en/index.html")
-    outputs = {vi_home, en_home, *(project[3] for project in vi_projects.values()),
-               *(project[3] for project in en_projects.values())}
-    pages = {}
-    for lang, source, data, skills, projects, other in (
-        ("vi", vi_source, vi_site, vi_skills, vi_projects, en_projects),
-        ("en", en_source, en_site, en_skills, en_projects, vi_projects),
-    ):
-        home_output, alt_home = (vi_home, en_home) if lang == "vi" else (en_home, vi_home)
-        home = Page(source, home_output, outputs, warnings, lang)
-        home.alternate = alt_home
-        pages[home_output] = render_home(home, templates, data, skills, projects.values(),
-                                         pending=pending and lang == "en")
-        for slug, project in projects.items():
-            _, _, project_source, output = project
-            page = Page(project_source, output, outputs, warnings, lang)
-            page.alternate = other[slug][3] if slug in other else alt_home
-            pages[output] = render_project(page, project, templates, data, projects.values())
-
-    for output, html in pages.items():
-        target = ROOT / output
-        target.parent.mkdir(parents=True, exist_ok=True)
-        clean_html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
-        target.write_text(clean_html, encoding="utf-8")
-    for warning in warnings:
-        print(f"CẢNH BÁO: {warning}")
-    print(f"{len(pages)} trang, {len(warnings)} cảnh báo")
+    return projects
 
 
 def order_value(data):
@@ -836,9 +772,243 @@ def order_value(data):
         return float("inf")
 
 
-if __name__ == "__main__":
+def render_project(page, project, templates, site, projects):
+    data, lines, _, _ = project
+    for key in PROJECT_KEYS:
+        if not data.get(key):
+            page.warn(f"thiếu khoá front matter bắt buộc: {key}")
+    if len(split_field(data.get("skills", ""))) > 4:
+        page.warn("skills: tối đa 4 mục")
+    if data.get("result") and not re.search(r"\d", data["result"]):
+        page.warn("result: cần một câu có số")
+    if data.get("slug") and not SLUG.fullmatch(data["slug"]):
+        page.warn(f"slug không hợp lệ, dùng {page.output.parent.name}")
+    if data.get("order") and order_value(data) == float("inf"):
+        page.warn("order phải là số nguyên")
+    if data.get("group") and data["group"] not in PROJECT_GROUPS:
+        page.warn("group phải là ngan-hang, fintech hoặc upbase")
+    visible_keys = ("title", "headline", "role", "org", "period", "scope", "result",
+                    "card_role", "thumb_alt", "skills", "figures", "tools", "ai")
+    download_labels = [item.partition("=")[0] for item in split_field(data.get("downloads", ""))]
+    page.check_text("\n".join([data.get(key, "") for key in visible_keys] + download_labels + lines))
+    praise_keys = visible_keys if page.lang == "en" else ("headline", "result", "card_role", "thumb_alt", "skills", "figures")
+    page.check_self_praise("\n".join([data.get(key, "") for key in praise_keys] + download_labels + lines))
+    toc_links = "\n".join(f'<li><a href="#{anchor}">{escape(title)}</a></li>'
+                          for anchor, title in zip((*SECTION_IDS, RELATED_ID), (*page.ui["sections"], page.ui["related"])))
+    group = PROJECT_GROUPS.get(data.get("group"), "upbase_group")
+    related = sorted(
+        (other for other in projects if other is not project),
+        key=lambda other: (PROJECT_GROUPS.get(other[0].get("group"), "upbase_group") != group,
+                           order_value(other[0])),
+    )[:3]
+    body = fill(
+        templates["project"], **(labels(page) | project_intro(data)),
+        body=page.project_body(lines, data),
+        toc_links=toc_links,
+        related_id=RELATED_ID,
+        cards="\n".join(project_card(page, other, heading="h3") for other in related),
+    )
+    title = page.ui["project_title"].format(title=data.get("title", ""), name=site.get("name", ""))
+    lightbox_labels = json.dumps(page.ui["lightbox"], ensure_ascii=False).replace("<", "\\u003c")
+    lightbox = page.path(Path("assets/js/lightbox.js"))
+    toc = page.path(Path("assets/js/project-toc.js"))
+    scripts = (
+        f'<script type="application/json" id="lightbox-labels">{lightbox_labels}</script>\n'
+        f'  <script src="{lightbox}" defer></script>\n'
+        f'  <script src="{toc}" defer></script>'
+    )
+    return layout(page, templates["base"], site, body, title, data.get("headline", ""), scripts)
+
+
+class HTMLDocument(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.lang = None
+        self.ids = set()
+        self.links = []
+        self.text = {"h1": [], "title": [], "script": []}
+        self.capture = None
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        self.links.extend(attrs[key] for key in ("href", "src") if attrs.get(key) is not None)
+        if tag in self.text:
+            self.capture = tag
+            self.text[tag].append("")
+
+    def handle_data(self, data):
+        if self.capture:
+            self.text[self.capture][-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == self.capture:
+            self.capture = None
+
+
+def check_locked(documents, project_titles):
     try:
-        build()
-    except FrontMatterError as error:
+        lock = json.loads((ROOT / "duong-dan-khoa.json").read_text(encoding="utf-8"))
+        for entry in lock["pages"]:
+            path, lang, slug = entry["path"], entry["lang"], entry["slug"]
+            document = documents.get(Path(path))
+            if document is None:
+                raise FrontMatterError(f"đường dẫn khoá {path}: thiếu trang HTML vừa dựng")
+            if document.lang != lang:
+                raise FrontMatterError(f"đường dẫn khoá {path}: html lang phải là {lang}")
+            if slug is not None:
+                content = project_titles.get((lang, slug))
+                if content is None or content[0] != Path(path) or not content[1]:
+                    raise FrontMatterError(f"đường dẫn khoá {path}: thiếu nội dung của slug {slug}")
+                if document.text["h1"] != [content[1]]:
+                    raise FrontMatterError(f"đường dẫn khoá {path}: h1 khác title của {slug}")
+                if document.text["title"] != [content[2]]:
+                    raise FrontMatterError(f"đường dẫn khoá {path}: title HTML khác title của {slug}")
+        for path, anchors in lock["anchors"].items():
+            document = documents.get(Path(path))
+            for anchor in anchors:
+                if not document or anchor not in document.ids:
+                    raise FrontMatterError(f"đường dẫn khoá {path}: thiếu #{anchor}")
+        for path, expected in lock["files"].items():
+            target = ROOT / path
+            if not target.is_file():
+                raise FrontMatterError(f"đường dẫn khoá {path}: thiếu file")
+            with target.open("rb") as source:
+                actual = file_digest(source, "sha256").hexdigest()
+            if actual != expected:
+                raise FrontMatterError(f"đường dẫn khoá {path}: sai SHA-256 (thực tế {actual})")
+        redirect = documents[Path("index.html")].text["script"]
+        if not any("#vay-so" in script and "location.replace(" in script and "du-an/vay-tin-chap-so/" in script
+                   for script in redirect):
+            raise FrontMatterError("đường dẫn khoá index.html: thiếu chuyển trang #vay-so")
+    except (AttributeError, KeyError, TypeError, json.JSONDecodeError) as error:
+        raise FrontMatterError(f"duong-dan-khoa.json sai cấu trúc: {error}") from error
+    anchors = sum(map(len, lock["anchors"].values()))
+    print(f'Đường dẫn khoá: {len(lock["pages"])} trang, {anchors} anchor, {len(lock["files"])} file – đạt')
+
+
+def check_links(documents, output_root, warnings):
+    external_links = set()
+    by_path = {output_root / path: document for path, document in documents.items()}
+    for page, document in documents.items():
+        for link in dict.fromkeys(document.links):
+            try:
+                url = urlsplit(link)
+            except ValueError:
+                warnings.append(f"{page}: liên kết không hợp lệ: {link}")
+                continue
+            if url.scheme or url.netloc:
+                if url.scheme.lower() not in {"data"}:
+                    external_links.add(link)
+                path = url.path.lower().rstrip("/")
+                if url.hostname == "github.com" and (path == PRIVATE_REPO or path.startswith(PRIVATE_REPO + "/")):
+                    warnings.append(f"{page}: liên kết GitHub của nội dung cũ cần thay: {link}")
+                continue
+            path = unquote(url.path)
+            if not path:
+                target = output_root / page
+            elif path.startswith("/"):
+                target = (output_root / path.lstrip("/")).resolve()
+            else:
+                target = (output_root / page.parent / path).resolve()
+            if target.is_relative_to(ROOT) or target.is_relative_to(output_root):
+                if target.is_dir():
+                    target /= "index.html"
+                if target.is_file():
+                    fragment = unquote(url.fragment)
+                    if not fragment:
+                        continue
+                    if target.suffix.lower() in {".htm", ".html", ".svg"}:
+                        if target not in by_path:
+                            by_path[target] = HTMLDocument(target)
+                        if fragment in by_path[target].ids:
+                            continue
+                    warnings.append(f"{page}: liên kết nội bộ thiếu anchor #{fragment}: {link}")
+                    continue
+            warnings.append(f"{page}: liên kết nội bộ thiếu file đích: {link}")
+    print(f"Liên kết ngoài ({len(external_links)}):")
+    for link in sorted(external_links):
+        print(f"- {link}")
+
+
+def build(content, output_root):
+    preview = content != CONTENT
+    warnings = []
+    catalogs, sources = {}, {}
+    for lang, prefix in (("vi", Path()), ("en", Path("en"))):
+        selected = load_projects(content / prefix, prefix, warnings, slugs=sources.get("vi") if not preview else None)
+        # A sparse preview renders only its own pages and links to the existing site for the rest.
+        catalog = load_projects(CONTENT / prefix, prefix, warnings) | selected if preview else selected
+        catalogs[lang] = dict(sorted(catalog.items(), key=lambda item: order_value(item[1][0])))
+        sources[lang] = selected
+
+    for slug in catalogs["vi"]:
+        if slug not in catalogs["en"]:
+            warnings.append(f"thiếu bản tiếng Anh: {slug}")
+    templates = {
+        name: (ROOT / f"templates/{name}.html").read_text(encoding="utf-8")
+        for name in ("base", "home", "project", "ai")
+    }
+    homes = {"vi": Path("index.html"), "en": Path("en/index.html")}
+    outputs = set(homes.values()) | {project[3] for entries in sources.values() for project in entries.values()}
+    pages = {}
+    project_titles = {}
+    vi_site = {}
+    for lang, home_output in homes.items():
+        opposite = "en" if lang == "vi" else "vi"
+        source = content / home_output.parent / "site.md"
+        pending = lang == "en" and not source.is_file()
+        if pending:
+            warnings.append(f"{display_path(source)}: thiếu bản tiếng Anh: trang chủ")
+            site = {key: vi_site.get(key, "") for key in ("name", "email")}
+            site["lead"] = STRINGS["en"]["pending"]
+            skills = []
+        else:
+            site, skills = read_content(source)
+        if lang == "vi":
+            vi_site = site
+        home = Page(source, home_output, outputs, output_root, warnings, lang)
+        home.alternate = homes[opposite]
+        pages[home_output] = render_home(home, templates, site, skills, catalogs[lang], pending=pending)
+        for slug, project in sources[lang].items():
+            data, _, project_source, output = project
+            page = Page(project_source, output, outputs, output_root, warnings, lang)
+            other = catalogs[opposite].get(slug)
+            page.alternate = other[3] if other else homes[opposite]
+            pages[output] = render_project(page, project, templates, site, catalogs[lang].values())
+            title = data.get("title", "")
+            html_title = page.ui["project_title"].format(title=title, name=site.get("name", ""))
+            project_titles[lang, slug] = (output, title, html_title)
+
+    for output, html in pages.items():
+        target = output_root / output
+        target.parent.mkdir(parents=True, exist_ok=True)
+        clean_html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
+        target.write_text(clean_html, encoding="utf-8")
+    documents = {output: HTMLDocument(output_root / output) for output in pages}
+    if not preview:
+        check_locked(documents, project_titles)
+    check_links(documents, output_root, warnings)
+    for warning in warnings:
+        print(f"CẢNH BÁO: {warning}")
+    print(f"{len(pages)} trang, {len(warnings)} cảnh báo")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Dựng các trang HTML của portfolio.")
+    parser.add_argument("--content", type=Path, default=CONTENT, help="thư mục nội dung dựng thử")
+    parser.add_argument("--out", type=Path, default=ROOT, help="thư mục nhận các trang HTML")
+    args = parser.parse_args()
+    content, output_root = args.content.resolve(), args.out.resolve()
+    try:
+        if content != CONTENT and output_root == ROOT:
+            raise FrontMatterError("--content dùng để dựng thử, cần --out riêng")
+        build(content, output_root)
+    except (FrontMatterError, OSError) as error:
         print(f"LỖI: {error}", file=sys.stderr)
         sys.exit(1)

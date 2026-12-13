@@ -1,38 +1,23 @@
-<section class="hero">
-  <div class="wrap home-hero">
-    <div>
-      <p class="eyebrow">{{ eyebrow }}</p>
-      <h1>{{ name }}</h1>
-      <p class="role">{{ role }}</p>
-      <p class="lead">{{ lead }}</p>
-      <div class="facts">{{ facts }}</div>
-      <div class="actions">
-        <a class="btn btn-primary" href="{{ cv }}" download>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-          {{ cv_label }}
-        </a>
-        <a class="btn btn-ghost" href="mailto:{{ email }}">{{ email_label }}</a>
-      </div>
-    </div>
-    {{ stats }}
-  </div>
+<section class="wrap hero">
+  <p class="eyebrow">{{ eyebrow }}</p>
+  <h1>{{ name }}</h1>
+  <p class="lead">{{ lead }}</p>
+  <div class="actions"><a class="btn btn-primary" href="{{ cv }}" download>{{ cv_label }}</a></div>
+  <p class="facts">{{ facts }}</p>
+  {{ stats }}
 </section>
 
-<section class="block" id="du-an">
-  <div class="wrap">
-    <div class="section-heading">
-      <h2>{{ projects_title }}</h2>
-      <p>{{ projects_note }}</p>
-    </div>
-    {{ groups }}
+<section class="wrap block" id="du-an">
+  <div class="section-heading">
+    <h2>{{ projects_title }}</h2>
+    <p>{{ projects_note }}</p>
   </div>
+  {{ groups }}
 </section>
 
 {{ ai_section }}
 
-<section class="block skills" id="ky-nang">
-  <div class="wrap">
-    <div class="section-heading"><h2>{{ skills_label }}</h2></div>
-    <div class="grid grid-three">{{ skills }}</div>
-  </div>
+<section class="wrap block skills" id="ky-nang">
+  <h2>{{ skills_label }}</h2>
+  <div class="skill-grid">{{ skills }}</div>
 </section>

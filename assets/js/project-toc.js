@@ -1,38 +1,28 @@
-const tocLinks = Array.from(document.querySelectorAll(".project-toc a[href^='#']"));
-const sectionsByAnchor = new Map();
+const tocLinks = [...document.querySelectorAll(".project-toc a[href^='#']")];
+const headings = tocLinks.map((link) => document.getElementById(link.hash.slice(1)));
 
-for (const link of tocLinks) {
-  const heading = document.getElementById(link.hash.slice(1));
-  if (heading) sectionsByAnchor.set(link.hash, heading.closest(".article-section"));
-}
+if (headings.length && headings.every(Boolean)) {
+  let pendingFrame = false;
 
-if (sectionsByAnchor.size && "IntersectionObserver" in window) {
-  const sections = [...sectionsByAnchor];
-  let activeAnchor;
-  let observer;
-
-  function highlight(anchor) {
-    if (!sectionsByAnchor.has(anchor) || activeAnchor === anchor) return;
-    activeAnchor = anchor;
+  function updateCurrent() {
+    pendingFrame = false;
+    const readingLine = window.innerHeight * 0.25;
+    const position = headings.findLastIndex((heading) => heading.getBoundingClientRect().top <= readingLine);
+    const active = tocLinks[Math.max(position, 0)];
     for (const link of tocLinks) {
-      if (link.hash === anchor) link.setAttribute("aria-current", "location");
+      if (link === active) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
   }
 
-  function observeReadingLine() {
-    observer?.disconnect();
-    const readingLine = Math.floor(window.innerHeight * 0.25);
-    const belowLine = window.innerHeight - readingLine - 1;
-    observer = new IntersectionObserver(() => {
-      const visible = sections.findLast(([, section]) => section.getBoundingClientRect().top <= readingLine + 1);
-      highlight((visible ?? sections[0])[0]);
-    }, { rootMargin: `-${readingLine}px 0px -${belowLine}px 0px` });
-    for (const [, section] of sections) observer.observe(section);
+  function scheduleUpdate() {
+    if (pendingFrame) return;
+    pendingFrame = true;
+    requestAnimationFrame(updateCurrent);
   }
 
-  observeReadingLine();
-  window.addEventListener("resize", observeReadingLine);
-  window.addEventListener("hashchange", () => highlight(location.hash));
-  highlight(location.hash || sections[0][0]);
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("hashchange", scheduleUpdate);
+  updateCurrent();
 }

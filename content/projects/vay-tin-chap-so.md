@@ -4,30 +4,32 @@ headline: Phân tích và đề xuất luồng vay tín chấp trên app ngân h
 slug: vay-tin-chap-so
 order: 2
 group: ngan-hang
-tag: Ngân hàng · Dự án cá nhân
-tag_style: bank
 role: Business Analyst
 period: 12/2026
 scope: Dự án cá nhân; luồng phía khách từ nguồn công khai, phần xử lý nội bộ là giả định
 org:
-result: Sơ đồ quy trình, **BRD 22 yêu cầu chức năng**, **15 user story** trên Jira và **30 test case** UAT; bộ test chưa chạy thực tế.
-cover: assets/img/covers/vay-tin-chap-so.svg
-cover_alt: Màn đề nghị vay và tiến trình bốn bước
+result: Bộ đặc tả gồm BRD với 22 yêu cầu chức năng, 15 user story trên Jira và 30 test case UAT.
 tools: BPMN 2.0 (bpmn.io) | draw.io | Jira | Confluence | Word | Excel
 downloads: BRD (Word)=files/vay-tin-chap-so/brd.docx | Deck (PowerPoint)=files/vay-tin-chap-so/deck.pptx
 ai: AI (Claude, Codex) hỗ trợ soạn nháp tài liệu, dựng wireframe và deck theo đặc tả. Tôi chốt phạm vi, các đánh đổi và duyệt từng sản phẩm.
+card_role: Business Analyst · dự án cá nhân
+thumb: assets/img/vay-tin-chap-so/bpmn-l1-moi.png
+thumb_alt: Sơ đồ BPMN luồng vay đề xuất với các thay đổi được đánh dấu
+skills: BPMN | Jira | Confluence
+figures: 22=Yêu cầu chức năng trong BRD | 15=User story trên Jira | 30=Test case UAT
 ---
-## Tóm tắt
-- **Bối cảnh.** Bài tập rèn luyện kỹ năng BA trên quy trình vay tín chấp hoàn toàn trên app, từ lúc mở mục Vay đến lúc nhận tiền.
-- **Vai trò.** Dự án cá nhân: phân tích quy trình, viết BRD, backlog Jira, wireframe và bộ test.
-- **Kết quả.** Mỗi yêu cầu truy được tới user story, test case và chỉ số đo. Bộ test chưa chạy thực tế.
 
-## Bối cảnh
+## Bài toán
+
+Bài tập rèn luyện kỹ năng BA trên quy trình vay tín chấp hoàn toàn trên app, từ lúc mở mục Vay đến lúc nhận tiền.
+Dự án cá nhân: phân tích quy trình, viết BRD, backlog Jira, wireframe và bộ test.
+
 Dự án luyện bốn kỹ năng thường gặp trong tin tuyển BA ngân hàng: phân tích yêu cầu, mô hình hoá quy trình, kiểm thử và Agile.
 
 Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBank, theo góc nhìn khách hàng, không có dữ liệu nội bộ. Phần xử lý phía sau (chấm điểm, thẩm định, tra CIC, giải ngân) là thiết kế giả định cho một "Ngân hàng X". CIC là Trung tâm Thông tin tín dụng quốc gia.
 
-## Cách tiếp cận
+## Cách làm
+
 **1. Quy trình hiện tại.** Dựng 13 bước từ năm bài hướng dẫn công khai; bước nào nguồn không nêu thì ghi rõ. Xác định 9 điểm có thể cải thiện từ góc nhìn khách hàng. Mỗi điểm kèm lý do ngân hàng có thể đang duy trì cách làm hiện tại, vì nhiều điểm là bước kiểm soát rủi ro.
 
 **2. Quy trình đề xuất.** 9 thay đổi, vẽ bằng BPMN 2.0 (ký hiệu chuẩn cho sơ đồ quy trình). Mỗi thay đổi ghi rõ điều ngân hàng phải đánh đổi. Ví dụ: hiện hạn mức sơ bộ sớm thì khách có thể hiểu nhầm là cam kết cho vay.
@@ -36,7 +38,13 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 
 **4. Wireframe và kiểm thử.** Wireframe 8 màn bấm thử được, mỗi màn có trạng thái chờ và lỗi. 30 test case UAT (kiểm thử chấp nhận người dùng) phủ cả 15 story, gồm 13 luồng lỗi như sai OTP hay CIC không phản hồi.
 
+## Kết quả
+
+- **Sản phẩm.** Sơ đồ quy trình, BRD (Word và Confluence), backlog Jira, wireframe 8 màn, 30 test case, deck 10 slide.
+- **Truy vết.** Mỗi yêu cầu truy được tới user story, test case và chỉ số đo.
+
 ## Bằng chứng
+
 :::truoc-sau
 ![Trước: BPMN cấp 1 quy trình hiện tại; phần giả định vẽ nét đứt.](assets/img/vay-tin-chap-so/bpmn-l1-hien-tai.png)
 ![Sau: BPMN cấp 1 quy trình đề xuất; nhãn số đánh dấu 9 thay đổi.](assets/img/vay-tin-chap-so/bpmn-l1-moi.png)
@@ -54,11 +62,9 @@ Luồng phía khách dựng từ hướng dẫn công khai về app MB và VPBan
 ![Danh sách yêu cầu trong BRD bản 1.2 trên Confluence.](assets/img/vay-tin-chap-so/confluence-brd.png)
 :::
 
-## Kết quả
-- **Sản phẩm.** Sơ đồ quy trình, BRD (Word và Confluence), backlog Jira, wireframe 8 màn, 30 test case, deck 10 slide.
-- **Giới hạn.** Quy trình hiện tại chỉ dựa trên nguồn công khai; ngưỡng và mục tiêu chỉ số là giả định (dự án [Rủi ro tín dụng](du-an/rui-ro-tin-dung/) chọn ngưỡng từ dữ liệu); bộ test chưa chạy.
+## Giới hạn và hướng học tiếp
 
-## Bài học và hướng học tiếp
+- **Giới hạn.** Quy trình hiện tại chỉ dựa trên nguồn công khai; ngưỡng và mục tiêu chỉ số là giả định (dự án [Rủi ro tín dụng](du-an/rui-ro-tin-dung/) chọn ngưỡng từ dữ liệu); bộ test chưa chạy.
 - **Bài học.** Mỗi đề xuất cần kèm điều ngân hàng phải đánh đổi; nhờ đó người duyệt cân nhắc được cả lợi ích và rủi ro.
 - **Bài học.** Khi chỉ có nguồn công khai, các điểm chưa biết cần được ghi lại; chúng thành danh sách câu hỏi cho dự án thật.
 - **Sẽ làm khác.** Hỏi một số người đã vay qua app trước khi chốt các điểm có thể cải thiện.
