@@ -1,5 +1,5 @@
 import argparse
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -765,6 +765,18 @@ def load_projects(content, prefix, warnings, *, slugs=None):
     return projects
 
 
+TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".sql", ".txt", ".yaml", ".yml", ".csv", ".svg"}
+
+
+def locked_digest(target):
+    """SHA-256 của file khoá. File văn bản đổi CRLF thành LF trước khi băm, để mã khớp bản trong git
+    và trên GitHub Pages, bất kể thiết lập core.autocrlf của máy dựng."""
+    if target.suffix.lower() in TEXT_SUFFIXES:
+        return sha256(target.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    with target.open("rb") as source:
+        return file_digest(source, "sha256").hexdigest()
+
+
 def order_value(data):
     try:
         return int(data.get("order", ""))
@@ -878,8 +890,7 @@ def check_locked(documents, project_titles):
             target = ROOT / path
             if not target.is_file():
                 raise FrontMatterError(f"đường dẫn khoá {path}: thiếu file")
-            with target.open("rb") as source:
-                actual = file_digest(source, "sha256").hexdigest()
+            actual = locked_digest(target)
             if actual != expected:
                 raise FrontMatterError(f"đường dẫn khoá {path}: sai SHA-256 (thực tế {actual})")
         redirect = documents[Path("index.html")].text["script"]
